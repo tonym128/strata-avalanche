@@ -1,0 +1,12 @@
+base_start replies 8 tokens 6657 ms 23318 tok/s 285.5 text a2e8e427e69b
+df2_g7_notree replies 8 tokens 6598 ms 23432 tok/s 281.6 text e07321238503
+df2_g7_notree_c8 replies 8 tokens 6595 ms 23677 tok/s 278.5 text ed04347f0bcc
+moe_hybrid replies 8 tokens 6708 ms 23003 tok/s 291.6 text 44324ca490de
+q8_wmma_dpp replies 8 tokens 6657 ms 26117 tok/s 254.9 text 0bf4cc2ed496
+rdna_mmvq replies 8 tokens 6657 ms 23663 tok/s 281.3 text 70a786c90175
+attn_flash replies 8 tokens 6657 ms 23647 tok/s 281.5 text 70a786c90175
+attn_slots_wmma replies 8 tokens 6657 ms 23642 tok/s 281.6 text 05fda0b5c9fb
+attn_lanecell replies 8 tokens 6657 ms 23531 tok/s 282.9 text 05fda0b5c9fb
+gdn_split8 replies 8 tokens 6518 ms 22713 tok/s 287.0 text 3c29b4f5e838
+base_end replies 8 tokens 6657 ms 23287 tok/s 285.9 text a2e8e427e69b
+=== SWEEP DONE ===

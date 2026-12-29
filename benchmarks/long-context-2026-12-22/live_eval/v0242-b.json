@@ -1,0 +1,52 @@
+{
+ "load_s": 44.7,
+ "replies": {
+  "replies": 8,
+  "tok_s": 226.9,
+  "ms_round": 12.79,
+  "read_tok_s": 366,
+  "read_tokens": 286,
+  "read_s": 0.8,
+  "write_s": 30.4,
+  "pauses": 0,
+  "pause_s": 0.0
+ },
+ "doc14k": {
+  "replies": 1,
+  "tok_s": 216.6,
+  "ms_round": 14.27,
+  "read_tok_s": 4620,
+  "read_tokens": 13718,
+  "read_s": 3.0,
+  "write_s": 0.2,
+  "pauses": 0,
+  "pause_s": 0.0,
+  "facts": "3/3"
+ },
+ "doc105k": {
+  "replies": 1,
+  "tok_s": 207.4,
+  "ms_round": 15.84,
+  "read_tok_s": 5317,
+  "read_tokens": 104939,
+  "read_s": 19.7,
+  "write_s": 1.2,
+  "pauses": 0,
+  "pause_s": 0.0,
+  "facts": "20/20"
+ },
+ "agent": {
+  "replies": 61,
+  "tok_s": 242.9,
+  "ms_round": 13.48,
+  "read_tok_s": 4119,
+  "read_tokens": 121681,
+  "read_s": 29.5,
+  "write_s": 53.1,
+  "pauses": 0,
+  "pause_s": 0.0,
+  "solved": "10/10",
+  "total_s": 224.3,
+  "tokens": 12900
+ }
+}

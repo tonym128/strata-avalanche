@@ -1,0 +1,99 @@
+diff --git a/engine/include/strata/core/kqp_amd.hpp b/engine/include/strata/core/kqp_amd.hpp
+index c795d08..be25fbd 100644
+--- a/engine/include/strata/core/kqp_amd.hpp
++++ b/engine/include/strata/core/kqp_amd.hpp
+@@ -12,6 +12,7 @@
+ // Both switches are OFF by default. Exact mode keeps only optimizations whose temp=0 greedy output
+ // matches switch OFF identically; fast mode enables the full fused prefill & wide-batch kernels.
+ #pragma once
++#include "strata/core/r9700_16g.hpp"
+ 
+ #include <atomic>
+ #include <cstdint>
+@@ -59,7 +60,7 @@ inline bool arch_eq(const char* gcn, const char* target, size_t len) {
+ }
+ 
+ inline bool r9700_props_ok(const char* gcn, int integrated, uint64_t vram, int mp_count) {
+-    return arch_eq(gcn, "gfx1201", 7) && integrated == 0 && vram >= kKqpR9700MinVramBytes &&
++    return arch_eq(gcn, "gfx1201", 7) && integrated == 0 && vram >= r9700_min_vram(8, kKqpR9700MinVramBytes) &&
+            (mp_count == 64 || mp_count == 32);
+ }
+ 
+diff --git a/engine/include/strata/core/r9700_16g.hpp b/engine/include/strata/core/r9700_16g.hpp
+new file mode 100644
+index 0000000..28927b6
+--- /dev/null
++++ b/engine/include/strata/core/r9700_16g.hpp
+@@ -0,0 +1,11 @@
++// STRATA_R9700_16G=BITS (opt-in, default off): let the 16 GB RX 9070 XT (gfx1201, 64 CUs, the R9700's chip) through the
++// R9700 card guards. 1 = r9700_q4 (verify), 2 = r9700_q4_draft, 4 = r9700_q4_pf (prompt), 8 = kqp_amd.
++#pragma once
++#include <cstdint>
++#include <cstdlib>
++namespace strata::core {
++inline uint64_t r9700_min_vram(int bit, uint64_t stock) {
++    const char* v = std::getenv("STRATA_R9700_16G");
++    return (v && (std::atoi(v) & bit)) ? (15ULL << 30) : stock;
++}
++}  // namespace strata::core
+diff --git a/engine/include/strata/core/r9700_q4.hpp b/engine/include/strata/core/r9700_q4.hpp
+index 1967bc3..bf9f32a 100644
+--- a/engine/include/strata/core/r9700_q4.hpp
++++ b/engine/include/strata/core/r9700_q4.hpp
+@@ -14,6 +14,7 @@
+ // r9700_q4_resolve below). strata-q4-lite has its own (src/q4lite/q4_r9700.hpp): off unless STRATA_R9700_Q4=1 there.
+ #pragma once
+ 
++#include "strata/core/r9700_16g.hpp"
+ #include <atomic>
+ #include <cstdint>
+ #include <cstdio>
+@@ -82,7 +83,7 @@ inline bool is_gfx1201(const char* gcn) {
+ /// The card guard's rule (pure): a discrete Radeon AI PRO R9700 = gfx1201, not integrated, >= 30 GiB, 64 CUs (Linux) or
+ /// 32 WGPs (Windows). RX 9070 / 9070 XT (16 GB) and gfx1151 fail it.
+ inline bool r9700_card_props_ok(const char* gcn_arch, int integrated, uint64_t total_mem, int mp_count) {
+-    return r9700_detail::is_gfx1201(gcn_arch) && integrated == 0 && total_mem >= kR9700MinVramBytes &&
++    return r9700_detail::is_gfx1201(gcn_arch) && integrated == 0 && total_mem >= r9700_min_vram(1, kR9700MinVramBytes) &&
+            (mp_count == 64 || mp_count == 32);
+ }
+ 
+diff --git a/engine/include/strata/core/r9700_q4_draft.hpp b/engine/include/strata/core/r9700_q4_draft.hpp
+index bc79ff5..3750d68 100644
+--- a/engine/include/strata/core/r9700_q4_draft.hpp
++++ b/engine/include/strata/core/r9700_q4_draft.hpp
+@@ -17,6 +17,7 @@
+ #include "strata/core/halo_env.hpp"
+ #include "strata/core/kqp_amd.hpp"
+ #include "strata/core/r9700_q4.hpp"
++#include "strata/core/r9700_16g.hpp"
+ #include "strata/kernels/window_limits.hpp"
+ 
+ #if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+@@ -41,7 +42,7 @@ inline bool r9700_q4_draft_card(int dev) {
+     if (cudaGetDeviceProperties(&p, dev) != cudaSuccess) { (void)cudaGetLastError(); return false; }
+     const bool is_gfx1201 = p.gcnArchName[0] != '\0' && std::strstr(p.gcnArchName, "gfx1201") != nullptr;
+     const bool cu_ok = (p.multiProcessorCount == 64 || p.multiProcessorCount == 32);
+-    const bool vram_ok = static_cast<uint64_t>(p.totalGlobalMem) >= (30ULL << 30);
++    const bool vram_ok = static_cast<uint64_t>(p.totalGlobalMem) >= r9700_min_vram(2, 30ULL << 30);
+     return is_gfx1201 && cu_ok && vram_ok && (p.integrated == 0);
+ }
+ #endif
+diff --git a/engine/include/strata/core/r9700_q4_pf.hpp b/engine/include/strata/core/r9700_q4_pf.hpp
+index 1e986f7..a7d2f9b 100644
+--- a/engine/include/strata/core/r9700_q4_pf.hpp
++++ b/engine/include/strata/core/r9700_q4_pf.hpp
+@@ -1,4 +1,5 @@
+ #pragma once
++#include "strata/core/r9700_16g.hpp"
+ // engine/include/strata/core/r9700_q4_pf.hpp
+ // R9700 (gfx1201, discrete, >= 30 GiB VRAM) Qwen4 prefill switch & card guard.
+ // Umbrella (resolved once for the whole main engine by r9700_q4_resolve, strata/core/r9700_q4.hpp):
+@@ -47,7 +48,7 @@ inline bool r9700_pf_device_ok(int dev = -1) {
+             const size_t alen = colon ? static_cast<size_t>(colon - p.gcnArchName) : std::strlen(p.gcnArchName);
+             const bool is_g1201 = (alen == 7 && std::strncmp(p.gcnArchName, "gfx1201", 7) == 0);
+             const bool is_disc = (p.integrated == 0);
+-            const bool is_32g = (p.totalGlobalMem >= (size_t(30) << 30));
++            const bool is_32g = (p.totalGlobalMem >= ::strata::core::r9700_min_vram(4, uint64_t(30) << 30));
+             const bool is_64cu = (p.multiProcessorCount == 64 || p.multiProcessorCount == 32);
+             ok = is_g1201 && is_disc && is_32g && is_64cu;
+         } else {

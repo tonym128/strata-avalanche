@@ -1,0 +1,16 @@
+UD-IQ2_M ready
+experts of layers 0-39: 11.47 GiB; file 13.84 GiB
+wrote /home/tonym/Projects/strata/docker/strata-qwen4/data/mix/MIX-S-Q3L0/Qwen4-35B-A3B-MIX-S-Q3L0-00001-of-00002.gguf, verified 911 tensors against their sources
+MIX-S-Q3L0 ready
+experts of layers 0-39: 11.47 GiB; file 13.84 GiB
+wrote /home/tonym/Projects/strata/docker/strata-qwen4/data/mix/MIX-S-Q3L8/Qwen4-35B-A3B-MIX-S-Q3L8-00001-of-00002.gguf, verified 911 tensors against their sources
+MIX-S-Q3L8 ready
+experts of layers 0-39: 11.47 GiB; file 13.84 GiB
+wrote /home/tonym/Projects/strata/docker/strata-qwen4/data/mix/MIX-S-Q3L16/Qwen4-35B-A3B-MIX-S-Q3L16-00001-of-00002.gguf, verified 911 tensors against their sources
+MIX-S-Q3L16 ready
+experts of layers 0-39: 11.78 GiB; file 14.16 GiB
+wrote /home/tonym/Projects/strata/docker/strata-qwen4/data/mix/MIX-S-Q3L24/Qwen4-35B-A3B-MIX-S-Q3L24-00001-of-00002.gguf, verified 911 tensors against their sources
+MIX-S-Q3L24 ready
+experts of layers 0-39: 11.53 GiB; file 13.91 GiB
+wrote /home/tonym/Projects/strata/docker/strata-qwen4/data/mix/MIX-S-Q3L32/Qwen4-35B-A3B-MIX-S-Q3L32-00001-of-00002.gguf, verified 911 tensors against their sources
+MIX-S-Q3L32 ready

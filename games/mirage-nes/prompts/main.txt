@@ -1,0 +1,53 @@
+Write a complete, assemble-clean **ca65 6502 assembly** source file `main.s` for the NES game **"MIRAGE: Echo of the Glass Citadel"** (Mapper 3 **CNROM**: 32 KB PRG, 32 KB CHR = 4 switchable 8 KB banks).
+
+Exact linker/memory contract (`cnrom.cfg`):
+- Segments: `ZEROPAGE` ($0000-$00FF), `BSS` ($0300-$07FF), `HEADER` ($0000, 16 B), `CODE` ($8000-$FFF9), `RODATA` ($8000-$FFF9), `VECTORS` ($FFFA-$FFFF), `CHARS` ($0000, 32768 B via `.incbin "chr.bin"`).
+- iNES Header (16 bytes): `"NES",$1A, 2 (2x16KB=32KB PRG), 4 (4x8KB=32KB CHR), $31 (Mapper 3 CNROM + vertical mirroring), $00, 0,0,0,0,0,0,0,0`.
+- Include `.include "levels.inc"` inside `RODATA` (which provides `NUM_LEVELS=10`, `LEVEL_W=16`, `LEVEL_H=12`, `level_ptrs_lo/hi`, `level_meta_spawn_x/y`, `level_meta_shards`, `level_meta_pal_a/c`, `level_meta_e1_*`, `level_meta_e2_*`, `level_names_lo/hi`, `lvl_0..lvl_9`).
+
+Exact hardware rules (must be 100% bug-free on real Mesen!):
+- **CNROM Bus-conflict-safe bank switch:** Define `bank_tbl: .byte 0, 1, 2, 3`. To switch CHR bank `X` (0..3): `sta bank_tbl, x` with `A = X`!
+  - Bank 0 = Amber timeline (`phase = 0`)
+  - Bank 1 = Cobalt timeline (`phase = 1`)
+  - Bank 2 = Title / Story / Ending screen
+  - Bank 3 = Level 10 Boss Core climax flash
+- **Tile IDs (matching `chr.py`):**
+  - `$00` air, `$01` solid stone, `$02` Amber-solid block, `$03` Cobalt-solid block, `$04` Amber spike, `$05` Cobalt spike, `$06` Shard, `$07` Closed Gate, `$08` Open Gate, `$09` Pillar, `$0A` Boss Core crystal, `$0B` Lantern sconce.
+  - HUD/Font: `$10-$19` = `0-9`, `$1A` full heart, `$1B` empty heart, `$1C` mini shard, `$1D` Amber gem, `$1E` Cobalt gem, `$1F` dash, `$20` space, `$21-$3A` = `A-Z`, `$3B` `:`, `$3C` `-`, `$3D` `!`, `$3E` `.`, `$3F` `/`.
+  - Sprites (pattern table `$1000`, `PPUCTRL = %10001000` so BG uses `$0000` and Sprites use `$1000`!):
+    - KILN 16x16 meta-sprite (4 sprites: TL, TR, BL, BR, offset `(0,0),(8,0),(0,8),(8,8)`): `$80-$83` idle, `$84-$87` run1, `$88-$8B` run2, `$8C-$8F` jump, `$90-$93` hurt.
+    - `$94` lantern spark, `$95/$96` Wisp Sentinel (2 frames), `$97` boss orb, `$98` phase-shift ring, `$99` shard sparkle.
+- **No external macros or missing symbols.** Define every constant, variable, label, and helper inside `main.s`. Be careful with **ca65 branch range** (use `beq + / jmp target / +` for long branches!). Always wait for vblank properly before PPU writes; keep rendering off during full nametable reloads, then reset scroll `$2005 = 0, 0` and enable NMI+BG+Sprites cleanly in NMI.
+- **Avoid illegal 6502 opcodes** and keep NMI fast & register-preserving (`pha / txa / pha / tya / pha`).
+
+Complete game states (`game_state`):
+- `0` **TITLE:** Switch to CHR bank 2, dark indigo/gold palette, render ornate border (`$40-$4F`), big clean centered text:
+  - `MIRAGE`
+  - `ECHO OF THE`
+  - `GLASS CITADEL`
+  - `PRESS START` (blinking!)
+  - Animated lantern spark sprites drifting on the title screen.
+  - Press `START` -> state `1` (Story intro) or straight to level 0.
+- `1` **SECTOR CARD (Story / Level intro):** Shows `LEVEL 01`..`LEVEL 10`, level name from `level_names_lo/hi`, concise one-line story beat (at least on Levels 1, 5, 10!), holds ~90 frames or skips on `START`/`A`, then loads level -> state `2`.
+- `2` **PLAYING:**
+  - **RAM copy of active level** (`cur_map` = 192 bytes at `$0300-$03BF` in BSS!) so collecting shards (`6 -> 0`), opening gate (`7 -> 8`), and shattering boss crystals (`10 -> 0`) update BOTH `cur_map` AND the live PPU nametable immediately!
+  - Each `16x12` metatile renders as a **2x2 block of identical 8x8 tiles** (e.g. solid stone = four `$01` tiles) at nametable rows `4..27` (Y=32..223), with rows `0..3` = crisp HUD:
+    - Row 1: `LV:01` | heart icons (`$1A`/`$1B`) | shard icon + `0/3` | phase gem (`$1D`/`$1E`)
+    - Row 2: active level name or `AMBER` / `COBALT`
+    - Row 28-29: solid bedrock floor border (`$01`)!
+  - **Tight, joyful platformer physics:**
+    - D-pad Left/Right: snappy movement (2 px/frame), smooth gravity, terminal velocity.
+    - **A button:** Jump with **coyote time** (6 frames after leaving ledge) and **jump buffer** (6 frames before landing)! Variable jump height (release A early to cut upward velocity).
+    - **B or SELECT button:** **INSTANT LIVE PHASE SHIFT** (`phase ^= 1`, switch CNROM CHR bank 0/1 via `sta bank_tbl, x`, update live palette in PPU on next NMI, brief 4-frame hitstop + 6-frame screen shake + phase ring sprite burst + crisp APU swoosh SFX!).
+    - **Collision:** Player hitbox 12x14 px inside 16x16 sprite. Solid tiles: `1` (always), `2` (only when `phase == 0`), `3` (only when `phase == 1`). If player shifts inside a newly-solid block, gently eject upward or hurt (never permanently stuck!).
+    - **Hazards:** Tile `4` deadly when `phase == 0`; Tile `5` deadly when `phase == 1`. Hurt gives 60 frames invulnerability, decrements HP (3 hearts), knocks back; at 0 HP -> respawn level (or Game Over if lives=0, pressing START restarts cleanly!).
+    - **Shards (`6`):** On overlap, clear in `cur_map`, clear 2x2 tiles in PPU queue, play bright APU chime, increment `shards_got`. When `shards_got == shards_need`, open Gate (`7 -> 8`) in `cur_map` and PPU queue!
+    - **Citadel Gate (`8`):** Touching an open gate advances `level` (`0..9`). After level 9 -> state `4` (VICTORY)!
+    - **Level 10 Boss (`10` = 3 Core Crystals):** Touching/jumping into a Core Crystal while in the matching phase (`phase == 0` for crystal 1, `phase == 1` for crystal 2, `phase == 0` for crystal 3 — OR any phase shift flash next to it!) shatters that crystal with screen shake, SFX, and counts toward `shards_got` (`3/3` triggers VICTORY!).
+    - **Wisp Sentinels (2 patrolling enemies per level):** Move smoothly between `e*_min` and `e*_max`. Render using sprites `$95/$96` toggling animation. Only solid/harmful when `e*_phase == 2` OR `e*_phase == phase`! (In the opposite phase, KILN can phase safely right through them!)
+- `3` **GAME OVER:** Clean screen `GAME OVER` / `PRESS START` -> resets to level 0, 3 HP.
+- `4` **VICTORY:** Switch to CHR bank 2 (or 3), celebratory palette, `CITADEL RESTORED` / `KILN IS FREE` / `PRESS START`!
+- **APU Sound & Music:** Initialize APU (`$4015 = $0F`). Drive a catchy looping chiptune motif in NMI (Pulse 1 lead, Triangle bassline — transpose/shift chord color when `phase == 1`!) plus SFX triggers for: Jump, Phase Shift, Shard Collect, Gate Open, Hurt, Crystal Shatter!
+- **OAM DMA:** Buffer all sprites at `$0200-$02FF`, clear unused sprites to `$FE` every frame, trigger `$4014 = $02` inside NMI.
+
+Keep code clean, well-commented, compact (fits comfortably inside 32 KB PRG), and verify every label/variable is defined so `ca65 -g main.s -o main.o && ld65 -C cnrom.cfg -o mirage.nes main.o` succeeds with zero errors!

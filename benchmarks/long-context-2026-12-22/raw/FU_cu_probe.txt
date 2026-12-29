@@ -1,0 +1,3 @@
+probe: name=AMD Radeon RX 9070 XT arch=gfx1201
+probe: multiProcessorCount=32 maxThreadsPerMP=2048 clockRate_kHz=2460000 mem_GiB=15.9
+probe: hipRuntime=71700000 hipDriver=71700000

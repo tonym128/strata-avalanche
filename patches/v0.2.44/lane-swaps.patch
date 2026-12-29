@@ -1,0 +1,44 @@
+diff --git a/engine/include/strata/hip_compat/intrinsics.hpp b/engine/include/strata/hip_compat/intrinsics.hpp
+index 6e650fd..50f7f10 100644
+--- a/engine/include/strata/hip_compat/intrinsics.hpp
++++ b/engine/include/strata/hip_compat/intrinsics.hpp
+@@ -108,9 +108,39 @@ __device__ __forceinline__ void syncwarp(uint32_t mask = 0xffffffffu) {
+ }
+ #endif
+ 
++#if !defined(STRATA_NO_DPP_SHFL) && (defined(__gfx1200__) || defined(__gfx1201__))
++// A lane exchange with a compile-time power-of-two mask (every warp_sum / warp_max butterfly) in registers: DPP16 row_xmask inside a
++// 16-lane row, v_permlanex16 across the two rows. HIP's __shfl_xor is ds_bpermute_b32, a round trip through the LDS unit. The same
++// value moves, and a lane whose partner is inactive reads 0 as ds_bpermute gives it, so results are bitwise the same.
++__device__ __forceinline__ uint32_t dpp_xor_u32(uint32_t v, int m) {
++    switch (m) {
++        case 1:  return (uint32_t) __builtin_amdgcn_update_dpp(0, (int) v, 0x161, 0xf, 0xf, false);
++        case 2:  return (uint32_t) __builtin_amdgcn_update_dpp(0, (int) v, 0x162, 0xf, 0xf, false);
++        case 4:  return (uint32_t) __builtin_amdgcn_update_dpp(0, (int) v, 0x164, 0xf, 0xf, false);
++        case 8:  return (uint32_t) __builtin_amdgcn_update_dpp(0, (int) v, 0x168, 0xf, 0xf, false);
++        default: return __builtin_amdgcn_permlanex16(0u, v, 0x76543210u, 0xfedcba98u, false, false);
++    }
++}
++#define STRATA_DPP_SHFL 1
++#endif
++
+ template <typename T>
+ __device__ __forceinline__ T shfl_xor_sync(uint32_t mask, T value, int lane_mask, int width = 32) {
+     require_full_wave_mask(mask);
++#if defined(STRATA_DPP_SHFL)
++    if constexpr (sizeof(T) == 4 || sizeof(T) == 8) {
++        // constant once the butterfly's loop is unrolled; anything else keeps the general path
++        if (__builtin_constant_p(lane_mask) && (lane_mask == 1 || lane_mask == 2 || lane_mask == 4 || lane_mask == 8 || lane_mask == 16)) {
++            uint32_t w[sizeof(T) / 4];
++            __builtin_memcpy(w, &value, sizeof(T));
++#pragma unroll
++            for (unsigned i = 0; i < sizeof(T) / 4; ++i) w[i] = dpp_xor_u32(w[i], lane_mask);
++            T out;
++            __builtin_memcpy(&out, w, sizeof(T));
++            return out;
++        }
++    }
++#endif
+     return __shfl_xor(value, lane_mask, width);
+ }
+ 

@@ -1,0 +1,12 @@
+base_1 replies 8 tokens 6656 ms 23321 tok/s 285.4 text 962c74dc5b5d
+moe_hybrid_1 replies 8 tokens 6590 ms 22575 tok/s 291.9 text 4fa4dc588a39
+moe_hybrid_2 replies 8 tokens 6644 ms 22988 tok/s 289.0 text 0b544926bd58
+base_2 replies 8 tokens 6657 ms 23242 tok/s 286.4 text d9fdab4d347a
+gdn_split8_1 replies 8 tokens 6518 ms 22763 tok/s 286.3 text 3c29b4f5e838
+moe_plus_gdn replies 8 tokens 6662 ms 23366 tok/s 285.1 text 469cf10df316
+moe_tc_min8 replies 8 tokens 6657 ms 23492 tok/s 283.4 text 70a786c90175
+moe_tc_min6 replies 8 tokens 6657 ms 23298 tok/s 285.7 text a2e8e427e69b
+win_tc_min4 replies 8 tokens 6657 ms 23317 tok/s 285.5 text a2e8e427e69b
+win_ns1 replies 8 tokens 6657 ms 23224 tok/s 286.6 text d9fdab4d347a
+base_3 replies 8 tokens 6657 ms 23273 tok/s 286.0 text a2e8e427e69b
+=== ROUND 2 DONE ===

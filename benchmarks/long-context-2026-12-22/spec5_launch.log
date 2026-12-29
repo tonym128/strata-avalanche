@@ -1,0 +1,41 @@
+2026-12-25 19:21:26 clean: stage spec5: waiting for an idle CPU and 10m without chat
+2026-12-25 19:21:37 clean: stage spec5: 3 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+I2M+new5 {'task': 0, 'turns': 6, 'tokens': 671, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13475, 'fixed': 3, 'broke': 0, 's': 18.4, 'solved': True}
+I2M+new5 {'task': 1, 'turns': 8, 'tokens': 7069, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 19947, 'fixed': 3, 'broke': 0, 's': 45.1, 'solved': True}
+I2M+new5 {'task': 2, 'turns': 6, 'tokens': 758, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12667, 'fixed': 3, 'broke': 0, 's': 19.6, 'solved': True}
+I2M+new5 {'task': 3, 'turns': 6, 'tokens': 855, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13928, 'fixed': 3, 'broke': 0, 's': 18.8, 'solved': True}
+I2M+new5 {'task': 4, 'turns': 6, 'tokens': 670, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12771, 'fixed': 3, 'broke': 0, 's': 16.7, 'solved': True}
+I2M+new5 {'task': 5, 'turns': 6, 'tokens': 777, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15013, 'fixed': 3, 'broke': 0, 's': 20.6, 'solved': True}
+I2M+new5 {'task': 6, 'turns': 6, 'tokens': 1151, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14089, 'fixed': 3, 'broke': 0, 's': 21.5, 'solved': True}
+I2M+new5 {'task': 7, 'turns': 6, 'tokens': 1067, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12823, 'fixed': 3, 'broke': 0, 's': 24.5, 'solved': True}
+I2M+new5 {'task': 8, 'turns': 6, 'tokens': 780, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13353, 'fixed': 3, 'broke': 0, 's': 29.7, 'solved': True}
+I2M+new5 {'task': 9, 'turns': 6, 'tokens': 703, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12435, 'fixed': 3, 'broke': 0, 's': 20.0, 'solved': True}
+2026-12-25 19:25:57 agent_eval I2M+new5: solved 10/10, bugs fixed 30/30
+I2M+new.c {'task': 0, 'turns': 6, 'tokens': 671, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13475, 'fixed': 3, 'broke': 0, 's': 19.5, 'solved': True}
+I2M+new.c {'task': 1, 'turns': 8, 'tokens': 7069, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 19947, 'fixed': 3, 'broke': 0, 's': 48.3, 'solved': True}
+I2M+new.c {'task': 2, 'turns': 6, 'tokens': 758, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12667, 'fixed': 3, 'broke': 0, 's': 19.8, 'solved': True}
+I2M+new.c {'task': 3, 'turns': 6, 'tokens': 855, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13928, 'fixed': 3, 'broke': 0, 's': 19.7, 'solved': True}
+I2M+new.c {'task': 4, 'turns': 6, 'tokens': 670, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12771, 'fixed': 3, 'broke': 0, 's': 17.2, 'solved': True}
+I2M+new.c {'task': 5, 'turns': 6, 'tokens': 777, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15013, 'fixed': 3, 'broke': 0, 's': 20.3, 'solved': True}
+I2M+new.c {'task': 6, 'turns': 6, 'tokens': 1151, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14089, 'fixed': 3, 'broke': 0, 's': 19.6, 'solved': True}
+I2M+new.c {'task': 7, 'turns': 6, 'tokens': 1067, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12823, 'fixed': 3, 'broke': 0, 's': 20.3, 'solved': True}
+I2M+new.c {'task': 8, 'turns': 6, 'tokens': 780, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13353, 'fixed': 3, 'broke': 0, 's': 18.1, 'solved': True}
+I2M+new.c {'task': 9, 'turns': 6, 'tokens': 703, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12435, 'fixed': 3, 'broke': 0, 's': 19.8, 'solved': True}
+2026-12-25 19:30:10 agent_eval I2M+new.c: solved 10/10, bugs fixed 30/30
+I2M+new5.b {'task': 0, 'turns': 6, 'tokens': 671, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13475, 'fixed': 3, 'broke': 0, 's': 20.7, 'solved': True}
+I2M+new5.b {'task': 1, 'turns': 8, 'tokens': 7069, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 19947, 'fixed': 3, 'broke': 0, 's': 47.9, 'solved': True}
+I2M+new5.b {'task': 2, 'turns': 6, 'tokens': 758, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12667, 'fixed': 3, 'broke': 0, 's': 17.3, 'solved': True}
+I2M+new5.b {'task': 3, 'turns': 6, 'tokens': 855, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13928, 'fixed': 3, 'broke': 0, 's': 19.6, 'solved': True}
+I2M+new5.b {'task': 4, 'turns': 6, 'tokens': 670, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12771, 'fixed': 3, 'broke': 0, 's': 23.7, 'solved': True}
+I2M+new5.b {'task': 5, 'turns': 6, 'tokens': 777, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15013, 'fixed': 3, 'broke': 0, 's': 22.3, 'solved': True}
+I2M+new5.b {'task': 6, 'turns': 6, 'tokens': 1151, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14089, 'fixed': 3, 'broke': 0, 's': 23.6, 'solved': True}
+I2M+new5.b {'task': 7, 'turns': 6, 'tokens': 1067, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12823, 'fixed': 3, 'broke': 0, 's': 18.0, 'solved': True}
+I2M+new5.b {'task': 8, 'turns': 6, 'tokens': 780, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13353, 'fixed': 3, 'broke': 0, 's': 19.6, 'solved': True}
+I2M+new5.b {'task': 9, 'turns': 6, 'tokens': 703, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12435, 'fixed': 3, 'broke': 0, 's': 18.8, 'solved': True}
+2026-12-25 19:34:26 agent_eval I2M+new5.b: solved 10/10, bugs fixed 30/30
+2026-12-25 19:34:26 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 19:34:30 clean: window complete; power profile back to power-saver

@@ -1,0 +1,17 @@
+2026-12-25 10:25:36 clean: stage pad2: waiting for an idle CPU and 10m without chat
+2026-12-25 10:25:47 clean: stage pad2: 9 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 10:26:44 OK  P2_I2M_32k_base_r1                 slots=10240 prefill=   1260 decode= 200.6 acc=0.61 wall=43.9s rc=0
+2026-12-25 10:27:39 OK  P2_I2M_32k_pad_r1                  slots=10240 prefill=   1254 decode= 202.4 acc=0.61 wall=44.1s rc=0
+2026-12-25 10:28:35 OK  P2_I2M_32k_padpair_r1              slots=10240 prefill=   1258 decode= 204.8 acc=0.61 wall=44.8s rc=0
+2026-12-25 10:29:31 OK  P2_I2M_32k_padpair_r2              slots=10240 prefill=   1259 decode= 205.0 acc=0.61 wall=45.0s rc=0
+2026-12-25 10:30:25 OK  P2_I2M_32k_pad_r2                  slots=10240 prefill=   1261 decode= 201.1 acc=0.61 wall=44.0s rc=0
+2026-12-25 10:31:20 OK  P2_I2M_32k_base_r2                 slots=10240 prefill=   1260 decode= 195.5 acc=0.61 wall=44.2s rc=0
+2026-12-25 10:32:15 OK  P2_I2M_32k_base_r3                 slots=10240 prefill=   1260 decode= 197.2 acc=0.61 wall=44.0s rc=0
+2026-12-25 10:33:09 OK  P2_I2M_32k_pad_r3                  slots=10240 prefill=   1260 decode= 202.8 acc=0.61 wall=43.8s rc=0
+2026-12-25 10:34:03 OK  P2_I2M_32k_padpair_r3              slots=10240 prefill=   1260 decode= 204.4 acc=0.61 wall=43.7s rc=0
+2026-12-25 10:34:03 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 10:34:06 clean: window complete; power profile back to power-saver

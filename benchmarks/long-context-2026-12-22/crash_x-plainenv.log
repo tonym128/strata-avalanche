@@ -1,0 +1,87 @@
+21:12:19 doc    74.7 s free 35 MiB 
+21:12:25 doc     6.0 s free 35 MiB 
+21:12:28 same    2.6 s free 35 MiB 
+21:12:54 doc    26.4 s free 304 MiB 
+21:13:02 pair    7.3 s free 304 MiB BAD text changed
+21:13:05 same    3.8 s free 304 MiB BAD text changed
+21:13:11 pair    6.1 s free 304 MiB BAD text changed; text changed
+21:13:22 doc    10.9 s free 304 MiB 
+21:13:39 doc    16.6 s free 304 MiB 
+21:13:47 pair    8.6 s free 304 MiB BAD text changed; text changed
+21:13:52 doc     4.2 s free 304 MiB 
+21:14:19 doc    27.4 s free 144 MiB 
+21:14:28 pair    8.4 s free 144 MiB BAD text changed; text changed
+21:14:28 tool    0.8 s free 144 MiB 
+21:14:30 think   2.2 s free 144 MiB 
+21:14:32 think   1.5 s free 144 MiB 
+21:14:49 doc    16.9 s free 142 MiB 
+21:14:52 same    3.5 s free 142 MiB BAD text changed
+21:15:17 doc    24.4 s free 142 MiB 
+21:15:22 same    5.4 s free 142 MiB BAD text changed
+21:15:33 doc    11.0 s free 142 MiB 
+21:15:44 doc    10.5 s free 142 MiB 
+21:15:51 pair    7.7 s free 142 MiB BAD text changed; text changed
+21:15:55 same    3.8 s free 142 MiB 
+21:16:16 doc    20.6 s free 142 MiB 
+21:16:44 doc    28.0 s free 142 MiB 
+21:17:08 doc    23.9 s free 142 MiB 
+21:17:10 think   2.7 s free 142 MiB 
+21:17:15 same    4.7 s free 142 MiB BAD text changed
+21:17:22 pair    6.7 s free 142 MiB BAD text changed; text changed
+21:17:40 doc    18.5 s free 142 MiB 
+21:17:43 doc     2.7 s free 142 MiB 
+21:17:50 pair    7.2 s free 84 MiB BAD text changed; text changed
+21:18:11 doc    20.5 s free 148 MiB 
+21:18:13 think   2.6 s free 148 MiB 
+21:18:18 same    4.3 s free 148 MiB BAD text changed
+21:18:32 doc    14.5 s free 148 MiB 
+21:18:36 same    3.7 s free 148 MiB 
+21:18:43 pair    7.0 s free 148 MiB BAD text changed; text changed
+21:18:43 doc     0.0 s free 148 MiB 
+21:19:00 doc    16.9 s free 141 MiB 
+21:19:03 same    3.3 s free 148 MiB BAD text changed
+21:19:05 same    2.2 s free 148 MiB BAD text changed
+21:19:09 same    3.8 s free 148 MiB BAD text changed
+21:19:16 pair    6.8 s free 148 MiB BAD text changed; text changed
+21:19:17 tool    1.1 s free 148 MiB 
+21:19:24 doc     7.1 s free 148 MiB 
+21:19:28 same    4.0 s free 148 MiB BAD text changed
+21:19:28 tool    0.6 s free 148 MiB 
+21:19:29 tool    0.3 s free 148 MiB 
+21:19:36 pair    6.8 s free 148 MiB BAD text changed; text changed
+21:19:50 doc    14.8 s free 148 MiB 
+21:20:11 doc    20.9 s free 148 MiB 
+21:20:17 same    5.2 s free 148 MiB BAD text changed
+21:20:21 doc     4.2 s free 148 MiB 
+21:20:23 think   2.3 s free 148 MiB 
+21:20:24 think   1.4 s free 148 MiB 
+21:20:29 same    4.3 s free 148 MiB BAD text changed
+21:20:33 same    3.8 s free 148 MiB BAD text changed
+21:20:36 same    3.9 s free 148 MiB BAD text changed
+21:20:43 pair    6.5 s free 148 MiB BAD text changed; text changed
+21:20:45 think   2.2 s free 148 MiB 
+21:21:06 doc    21.2 s free 148 MiB 
+21:21:26 doc    19.9 s free 148 MiB 
+21:21:30 same    3.4 s free 148 MiB BAD text changed
+21:21:33 same    3.0 s free 148 MiB BAD text changed
+21:21:40 pair    6.8 s free 148 MiB BAD text changed; text changed
+21:21:43 same    3.6 s free 148 MiB BAD text changed
+21:21:47 same    3.9 s free 148 MiB BAD text changed
+21:21:51 same    4.3 s free 148 MiB BAD text changed
+21:21:55 same    3.4 s free 148 MiB BAD text changed
+21:21:57 think   2.1 s free 148 MiB 
+21:22:00 same    3.0 s free 148 MiB BAD text changed
+21:22:02 same    2.0 s free 148 MiB BAD text changed
+21:22:02 tool    0.6 s free 148 MiB 
+21:22:03 tool    0.2 s free 148 MiB 
+21:22:05 think   2.1 s free 148 MiB 
+21:22:09 same    4.0 s free 148 MiB BAD text changed
+21:22:12 doc     3.7 s free 148 MiB 
+21:22:16 same    3.3 s free 148 MiB BAD text changed
+21:22:19 same    3.0 s free 148 MiB BAD text changed
+21:22:22 same    3.2 s free 148 MiB BAD text changed
+21:22:25 same    2.6 s free 148 MiB BAD text changed
+21:22:29 doc     4.0 s free 148 MiB 
+21:22:37 doc     8.0 s free 148 MiB 
+21:22:39 think   2.4 s free 148 MiB 
+21:22:42 same    3.2 s free 148 MiB BAD text changed

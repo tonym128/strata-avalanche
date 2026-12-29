@@ -1,0 +1,10 @@
+2026-12-25 20:47:24 clean: stage ex42: waiting for 10m without chat
+2026-12-25 20:47:24 clean: stage ex42: 1 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 20:52:40 exam_eval I2M+v42lt mmlu: 641/1200 in 305 s
+2026-12-25 21:04:33 exam_eval I2M+v42lt math: 135/150 in 713 s
+2026-12-25 21:04:35 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 21:04:38 clean: window complete; power profile back to power-saver

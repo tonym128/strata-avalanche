@@ -1,0 +1,47 @@
+diff --git a/engine/src/core/verify.cpp b/engine/src/core/verify.cpp
+index 100fc56..5478245 100644
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -4852,7 +4852,18 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+             // IQ1_M, --spec 4): the routing 3.34 -> 1.39 ms a window, decode +9%.  STRATA_ROUTE_PER_TOKEN=1 or
+             // STRATA_ROUTE_WIN=0: the per-token calls.
+             if (scratch_ss.meta_only) { err = "verify: moe_route_window cannot run on a metadata-only session"; return false; }
+-            if (!moe_route_window(wt, g, l, K, scratch_ss.moe, mixed_ + tb * N, logits_ + tb * NE, ids_ + tb * K, w_ + tb * K, n,
++            // STRATA_ROUTE_GATE=1 (with STRATA_LFUSE and STRATA_MMVF_ROWS): the shared expert's gate rides in the router projection's launch
++            // here too, as it does for the 512 x 10 router; the combine then applies it.  Two launches fewer a layer, the same values.
++            static const bool route_gate = [] { const char* v = std::getenv("STRATA_ROUTE_GATE"); return v != nullptr && v[0] == '1'; }();
++            if (route_gate && n > 1 && w_sgi != nullptr && w_sgi->kind == WeightKind::Bf16InF32 && w_sgi->data != nullptr &&
++                w_router != nullptr && w_router->kind == WeightKind::Bf16InF32 && w_router->data != nullptr) {
++                try {
++                    sg_ready = bf16_gemv_fp32_mmvf_multi_aux(mixed_ + tb * N, N, (const uint16_t*) w_router->data, logits_ + tb * NE, NE, N,
++                                                             NE, n, (const uint16_t*) w_sgi->data, sh_g_ + tb, 1, cs);
++                    if (sg_ready) router_top10(logits_ + tb * NE, n, (int) NE, (int) K, ids_ + tb * K, w_ + tb * K, cs);
++                } catch (const std::exception& e) { err = "verify router (gate): " + std::string(e.what()); return false; }
++            }
++            if (!sg_ready && !moe_route_window(wt, g, l, K, scratch_ss.moe, mixed_ + tb * N, logits_ + tb * NE, ids_ + tb * K, w_ + tb * K, n,
+                                   cs, err))
+                 return false;
+         } else {
+diff --git a/engine/src/kernels/cuda/native_moe.cu b/engine/src/kernels/cuda/native_moe.cu
+index 776bd66..aa6779d 100644
+--- a/engine/src/kernels/cuda/native_moe.cu
++++ b/engine/src/kernels/cuda/native_moe.cu
+@@ -29,6 +29,7 @@
+ #include "strata/core/wide_lfuse_16.hpp"
+ #include "strata/kernels/verify_kernels.hpp"
+ #include "strata/core/geometry.hpp"
++#include <cstdlib>
+ #include <cuda_runtime.h>
+ #include <atomic>
+ #include <cstddef>
+@@ -253,8 +254,9 @@ bool launch_combine(const float* parts, const float* weights, const float* share
+     // Opt-in STRATA_WIDE_LFUSE_16=1 at T=9..16 keeps combine_k_vec4<ZADD,true> so non-nv8211 CUDA / HIP never demote 4x to scalar.
+     const bool wide_gated_vec4 =
+         strata::core::wide_lfuse_16_gated_vec4_allowed(strata::core::wide_lfuse_16_enabled(), GATED, n_tok);
++    static const bool route_gate = [] { const char* v = std::getenv("STRATA_ROUTE_GATE"); return v != nullptr && v[0] == '1'; }();
+     const bool vector = (vec4_combine_supported(parts, shared, output, n_embd, k) && (!GATED || shared != nullptr) &&
+-        ((!ZADD && !GATED) || strata::nv8211_current() || wide_gated_vec4));
++        ((!ZADD && !GATED) || strata::nv8211_current() || wide_gated_vec4 || route_gate));
+     return launch_selected<ZADD, GATED>(vector, parts, weights, shared, output, n_embd, k, n_tok, s, sg);
+ }
+ }

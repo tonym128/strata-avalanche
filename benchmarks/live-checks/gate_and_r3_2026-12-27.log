@@ -1,0 +1,12 @@
+=== CODING GATE (20 tasks, greedy) ===
+base_v0.2.42f: solved 20/20, fixed 60/60, broke 0, turns 126, tokens 25726, calls 221, errors {}, time 228.6s (11.4s/task)
+moe_hybrid: solved 20/20, fixed 60/60, broke 0, turns 127, tokens 30732, calls 225, errors {}, time 281.2s (14.1s/task)
+=== ROUND 3 SWEEP (ab.py) ===
+moeh_ab replies 8 tokens 6708 ms 23176 tok/s 289.4 text b65a7e76269a
+graph_prio replies 8 tokens 6657 ms 23268 tok/s 286.1 text d9fdab4d347a
+hc_persist replies 8 tokens 6657 ms 23219 tok/s 286.7 text d9fdab4d347a
+gdn_deferred replies 8 tokens 6657 ms 23220 tok/s 286.7 text d9fdab4d347a
+moeh_graph_prio replies 8 tokens 6650 ms 22873 tok/s 290.7 text 5504cac2a000
+moeh_hc_persist replies 8 tokens 6590 ms 22553 tok/s 292.2 text 4fa4dc588a39
+base_end replies 8 tokens 6657 ms 23249 tok/s 286.3 text d9fdab4d347a
+=== GATE + R3 DONE ===

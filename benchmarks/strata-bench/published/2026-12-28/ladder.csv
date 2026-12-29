@@ -1,0 +1,182 @@
+rung,label,strata,patch,metric,description,value,unit,detail
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,gen,"Generation (tok/s, client)",142.66884735348174,tok/s,"median of 24, 124.1-162.3"
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,gen_engine,"Generation (tok/s, engine log)",141.3232740052652,tok/s,"2 visits, 141.0-141.6"
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,pp512,"Prompt processing, ~512 tokens (tok/s)",1130.3562406588935,tok/s,"median of 6, prompts of 556 tokens"
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",2913.156195720434,tok/s,"median of 6, prompts of 3,769 tokens"
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",5161.990624120206,tok/s,"median of 6, prompts of 31,181 tokens"
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,ttft32768,"Time to first token, ~32,768-token prompt (s)",6.040499300928786,s,
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,ttft,"Time to first token, short prompt (ms)",183.04551008623093,ms,median of 6
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.747007369995117,GiB,
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,vram_peak_gib,VRAM peak during the tests (GiB),15.811805725097656,GiB,
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,gen_power_avg_w,Board power while generating (W),240.71469880453344,W,
+3bit-stock,"3-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,tok_per_j,Generation per watt (tok/s per W),0.5926885564613258,tok/J,
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,gen,"Generation (tok/s, client)",141.9560595233146,tok/s,"median of 24, 131.0-164.1"
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,gen_engine,"Generation (tok/s, engine log)",142.96571754701125,tok/s,"2 visits, 142.7-143.2"
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,pp512,"Prompt processing, ~512 tokens (tok/s)",651.4903352677493,tok/s,"median of 6, prompts of 556 tokens"
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",1494.0722498688397,tok/s,"median of 6, prompts of 3,769 tokens"
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",2609.970636371162,tok/s,"median of 6, prompts of 31,181 tokens"
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,ttft32768,"Time to first token, ~32,768-token prompt (s)",11.946877754060552,s,
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,ttft,"Time to first token, short prompt (ms)",187.09347594995052,ms,median of 6
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.75117301940918,GiB,
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,vram_peak_gib,VRAM peak during the tests (GiB),15.83211898803711,GiB,
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,gen_power_avg_w,Board power while generating (W),240.85425595238095,W,
+3bit-stock-tuned,"3-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,tok_per_j,Generation per watt (tok/s per W),0.5893857219254642,tok/J,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,gen,"Generation (tok/s, client)",145.85383450929405,tok/s,"median of 24, 126.5-166.8"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,gen_engine,"Generation (tok/s, engine log)",145.1515651316509,tok/s,"2 visits, 143.9-146.4"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,pp512,"Prompt processing, ~512 tokens (tok/s)",649.3017435460204,tok/s,"median of 6, prompts of 556 tokens"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",1550.2496039752,tok/s,"median of 6, prompts of 3,769 tokens"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",2850.6179115096584,tok/s,"median of 6, prompts of 31,181 tokens"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,ttft32768,"Time to first token, ~32,768-token prompt (s)",10.938330227392726,s,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,ttft,"Time to first token, short prompt (ms)",191.5271650068462,ms,median of 6
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.759525299072266,GiB,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,vram_peak_gib,VRAM peak during the tests (GiB),15.831180572509766,GiB,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,gen_power_avg_w,Board power while generating (W),238.22121547187584,W,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,tok_per_j,Generation per watt (tok/s per W),0.6122621539831469,tok/J,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,ppl,Wikitext-2 perplexity (lower is better),7.1902,,"± 0.049, ctx 512, chunks all"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,humaneval,HumanEval pass@1 (%),93.29268292682927,%,153/164
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,gsm8k,GSM8K accuracy (%),97.6,%,244/250
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",v0.2.42 (64056e7d),build n,contest,Autumn 2026 contest problems solved (%),57.4468085106383,%,"27/47 in 307 min, 13 cut short"
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,gen,"Generation (tok/s, client)",182.1111327626793,tok/s,"median of 24, 154.4-199.4"
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,gen_engine,"Generation (tok/s, engine log)",178.49622856557576,tok/s,"2 visits, 177.5-179.5"
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,pp512,"Prompt processing, ~512 tokens (tok/s)",1975.968740518614,tok/s,"median of 6, prompts of 556 tokens"
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",3324.320090798212,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",4687.7420829072535,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,ttft32768,"Time to first token, ~32,768-token prompt (s)",6.651608882122673,s,
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,ttft,"Time to first token, short prompt (ms)",169.49482762720436,ms,median of 6
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.740335464477539,GiB,
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,vram_peak_gib,VRAM peak during the tests (GiB),15.84732437133789,GiB,
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,gen_power_avg_w,Board power while generating (W),261.6117041198502,W,
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,tok_per_j,Generation per watt (tok/s per W),0.6961123294363394,tok/J,
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,humaneval,HumanEval pass@1 (%),92.07317073170732,%,151/164
+2bit-stock,"2-bit, stock Strata, basic settings",v0.2.42 (64056e7d),none,gsm8k,GSM8K accuracy (%),97.6,%,244/250
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,gen,"Generation (tok/s, client)",252.48134329130866,tok/s,"median of 24, 186.9-310.6"
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,gen_engine,"Generation (tok/s, engine log)",241.64241925824138,tok/s,"2 visits, 241.6-241.7"
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,pp512,"Prompt processing, ~512 tokens (tok/s)",2200.028346110852,tok/s,"median of 6, prompts of 556 tokens"
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",3502.4796134012713,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",4640.231685132671,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,ttft32768,"Time to first token, ~32,768-token prompt (s)",6.719708630000241,s,
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,ttft,"Time to first token, short prompt (ms)",116.10809853300452,ms,median of 6
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.889772415161133,GiB,
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,vram_peak_gib,VRAM peak during the tests (GiB),15.889873504638672,GiB,
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,gen_power_avg_w,Board power while generating (W),301.45864661654133,W,
+2bit-stock-tuned,"2-bit, stock Strata, our settings",v0.2.42 (64056e7d),none,tok_per_j,Generation per watt (tok/s per W),0.8375322656193958,tok/J,
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,gen,"Generation (tok/s, client)",235.23591181700905,tok/s,"median of 24, 183.1-265.1"
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,gen_engine,"Generation (tok/s, engine log)",224.2996441644941,tok/s,"2 visits, 223.9-224.7"
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,pp512,"Prompt processing, ~512 tokens (tok/s)",2231.6861360436624,tok/s,"median of 6, prompts of 556 tokens"
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",4017.9155533899902,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",5209.598318473878,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,ttft32768,"Time to first token, ~32,768-token prompt (s)",5.9853046964854,s,
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,ttft,"Time to first token, short prompt (ms)",127.95812753029168,ms,median of 6
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.910598754882812,GiB,
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,vram_peak_gib,VRAM peak during the tests (GiB),15.91170883178711,GiB,
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,gen_power_avg_w,Board power while generating (W),286.4545454545455,W,
+2bit-v0.2.42b,"2-bit, our kernels, first v0.2.42 build",v0.2.42 (64056e7d),build b,tok_per_j,Generation per watt (tok/s per W),0.8211980418873689,tok/J,
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,gen,"Generation (tok/s, client)",252.12056348269334,tok/s,"median of 24, 185.0-280.0"
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,gen_engine,"Generation (tok/s, engine log)",236.13983109359128,tok/s,"2 visits, 235.9-236.3"
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,pp512,"Prompt processing, ~512 tokens (tok/s)",2241.6893428657654,tok/s,"median of 6, prompts of 556 tokens"
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",3998.0508124160797,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",4828.96138497931,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,ttft32768,"Time to first token, ~32,768-token prompt (s)",6.457096901605837,s,
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,ttft,"Time to first token, short prompt (ms)",120.95261109061539,ms,median of 6
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.907487869262695,GiB,
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,vram_peak_gib,VRAM peak during the tests (GiB),15.909793853759766,GiB,
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,gen_power_avg_w,Board power while generating (W),295.6507352941177,W,
+2bit-v0.2.42n,"2-bit, + route gate, Q4 arch, conv merge",v0.2.42 (64056e7d),build n,tok_per_j,Generation per watt (tok/s per W),0.8527648789098398,tok/J,
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,gen,"Generation (tok/s, client)",270.28707676574504,tok/s,"median of 24, 197.2-323.3"
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,gen_engine,"Generation (tok/s, engine log)",256.14409985509053,tok/s,"2 visits, 256.1-256.2"
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,pp512,"Prompt processing, ~512 tokens (tok/s)",2210.2523573210656,tok/s,"median of 6, prompts of 556 tokens"
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",3523.913741503685,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",4670.970149764125,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,ttft32768,"Time to first token, ~32,768-token prompt (s)",6.675487566040829,s,
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,ttft,"Time to first token, short prompt (ms)",110.1602700073272,ms,median of 6
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.88985824584961,GiB,
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,vram_peak_gib,VRAM peak during the tests (GiB),15.890480041503906,GiB,
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,gen_power_avg_w,Board power while generating (W),301.41044444444447,W,
+2bit-v0.2.42d,"2-bit, + DFlash2 drafter",v0.2.42 (64056e7d),build n,tok_per_j,Generation per watt (tok/s per W),0.8967409117621469,tok/J,
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,gen,"Generation (tok/s, client)",291.73031703820004,tok/s,"median of 24, 203.2-392.1"
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,gen_engine,"Generation (tok/s, engine log)",277.9147975103384,tok/s,"2 visits, 277.8-278.0"
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,pp512,"Prompt processing, ~512 tokens (tok/s)",2229.084225938808,tok/s,"median of 6, prompts of 556 tokens"
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",3529.845044618991,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",4674.699960411424,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,ttft32768,"Time to first token, ~32,768-token prompt (s)",6.670164333540015,s,
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,ttft,"Time to first token, short prompt (ms)",90.28392739128321,ms,median of 6
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.875032424926758,GiB,
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,vram_peak_gib,VRAM peak during the tests (GiB),15.875072479248047,GiB,
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,gen_power_avg_w,Board power while generating (W),290.1913043478261,W,
+2bit-v0.2.42r,"2-bit, + R9700 verify paths",v0.2.42 (64056e7d),build r,tok_per_j,Generation per watt (tok/s per W),1.0053034417893145,tok/J,
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,gen,"Generation (tok/s, client)",293.5339255402142,tok/s,"median of 24, 204.4-395.0"
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,gen_engine,"Generation (tok/s, engine log)",279.0000694097241,tok/s,"2 visits, 279.0-279.0"
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,pp512,"Prompt processing, ~512 tokens (tok/s)",2584.43706758623,tok/s,"median of 6, prompts of 556 tokens"
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",4657.839608160259,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",6395.757876843454,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,ttft32768,"Time to first token, ~32,768-token prompt (s)",4.875279730535112,s,
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,ttft,"Time to first token, short prompt (ms)",86.61280258093029,ms,median of 6
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.87898063659668,GiB,
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,vram_peak_gib,VRAM peak during the tests (GiB),15.886260986328125,GiB,
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,gen_power_avg_w,Board power while generating (W),289.165179252479,W,
+2bit-v0.2.42f,"2-bit, + R9700 prompt paths",v0.2.42 (64056e7d),build r,tok_per_j,Generation per watt (tok/s per W),1.0151081340396133,tok/J,
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,gen,"Generation (tok/s, client)",284.10391972914744,tok/s,"median of 24, 200.4-396.0"
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,gen_engine,"Generation (tok/s, engine log)",274.0960562910767,tok/s,"2 visits, 274.1-274.1"
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,pp512,"Prompt processing, ~512 tokens (tok/s)",2579.4326599035508,tok/s,"median of 6, prompts of 556 tokens"
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",4667.644423839083,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",6448.00690868845,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,ttft32768,"Time to first token, ~32,768-token prompt (s)",4.835760044166818,s,
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,ttft,"Time to first token, short prompt (ms)",92.57592703215778,ms,median of 6
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.861595153808594,GiB,
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,vram_peak_gib,VRAM peak during the tests (GiB),15.862251281738281,GiB,
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,gen_power_avg_w,Board power while generating (W),297.0128205128205,W,
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,tok_per_j,Generation per watt (tok/s per W),0.9565375637274356,tok/J,
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,ppl,Wikitext-2 perplexity (lower is better),7.0733,,"± 0.047, ctx 512, chunks all"
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,humaneval,HumanEval pass@1 (%),92.6829268292683,%,152/164
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,gsm8k,GSM8K accuracy (%),97.2,%,243/250
+2bit-live,"2-bit, live engine (v0.2.42g)",v0.2.42 (64056e7d),build r,contest,Autumn 2026 contest problems solved (%),57.4468085106383,%,"27/47 in 180 min, 16 cut short"
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,gen,"Generation (tok/s, client)",138.45053761303092,tok/s,"median of 48, 91.2-163.4"
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,gen_engine,"Generation (tok/s, engine log)",138.07333408823644,tok/s,"4 visits, 126.5-144.3"
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,pp512,"Prompt processing, ~512 tokens (tok/s)",1100.2268496838446,tok/s,"median of 12, prompts of 556 tokens"
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",2624.1288282939167,tok/s,"median of 12, prompts of 3,769 tokens"
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",5075.198507734691,tok/s,"median of 12, prompts of 31,181 tokens"
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,ttft32768,"Time to first token, ~32,768-token prompt (s)",6.144391682581045,s,
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,ttft,"Time to first token, short prompt (ms)",218.97108608391136,ms,median of 12
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.86020278930664,GiB,
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,vram_peak_gib,VRAM peak during the tests (GiB),15.90264892578125,GiB,
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,gen_power_avg_w,Board power while generating (W),234.70807453416148,W,
+3bit-v44-stock,"3-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,tok_per_j,Generation per watt (tok/s per W),0.5898839990393241,tok/J,
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,gen,"Generation (tok/s, client)",178.12471218604958,tok/s,"median of 48, 138.8-204.0"
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,gen_engine,"Generation (tok/s, engine log)",173.9524550725307,tok/s,"4 visits, 162.9-181.7"
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,pp512,"Prompt processing, ~512 tokens (tok/s)",1896.1818935991678,tok/s,"median of 12, prompts of 556 tokens"
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",3301.0915017383477,tok/s,"median of 12, prompts of 3,769 tokens"
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",4718.782336370907,tok/s,"median of 12, prompts of 31,181 tokens"
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,ttft32768,"Time to first token, ~32,768-token prompt (s)",6.607853896450251,s,
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,ttft,"Time to first token, short prompt (ms)",186.5739154163748,ms,median of 12
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.82095718383789,GiB,
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,vram_peak_gib,VRAM peak during the tests (GiB),15.879447937011719,GiB,
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,gen_power_avg_w,Board power while generating (W),257.55327820085677,W,
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,tok_per_j,Generation per watt (tok/s per W),0.6916033584598227,tok/J,
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,humaneval,HumanEval pass@1 (%),92.07317073170732,%,151/164
+2bit-v44-stock,"2-bit, latest Strata, default settings",v0.2.44 (464a7bde),none,gsm8k,GSM8K accuracy (%),98.0,%,245/250
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,gen,"Generation (tok/s, client)",234.57955922561797,tok/s,"median of 48, 180.5-310.1"
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,gen_engine,"Generation (tok/s, engine log)",240.79052002633838,tok/s,"4 visits, 233.7-241.4"
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,pp512,"Prompt processing, ~512 tokens (tok/s)",2156.19612254018,tok/s,"median of 12, prompts of 556 tokens"
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,pp4096,"Prompt processing, ~4,096 tokens (tok/s)",3477.45288028972,tok/s,"median of 12, prompts of 3,769 tokens"
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,pp32768,"Prompt processing, ~32,768 tokens (tok/s)",4642.988598592626,tok/s,"median of 12, prompts of 31,181 tokens"
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,ttft32768,"Time to first token, ~32,768-token prompt (s)",6.715731089469045,s,
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,ttft,"Time to first token, short prompt (ms)",144.8895710054785,ms,median of 12
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,vram_loaded_gib,"VRAM used, model loaded (GiB)",15.9013671875,GiB,
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,vram_peak_gib,VRAM peak during the tests (GiB),15.910736083984375,GiB,
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,gen_power_avg_w,Board power while generating (W),301.6578947368421,W,
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,tok_per_j,Generation per watt (tok/s per W),0.777634410762757,tok/J,
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,humaneval,HumanEval pass@1 (%),92.07317073170732,%,151/164
+2bit-v44-stock-tuned,"2-bit, latest Strata, our settings",v0.2.44 (464a7bde),none,gsm8k,GSM8K accuracy (%),97.2,%,243/250
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",gen,"Generation (tok/s, client)",284.3153964011459,tok/s,"median of 24, 200.7-396.3"
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",gen_engine,"Generation (tok/s, engine log)",274.29185340854576,tok/s,"2 visits, 274.2-274.4"
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",pp512,"Prompt processing, ~512 tokens (tok/s)",2572.665701531112,tok/s,"median of 6, prompts of 556 tokens"
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",pp4096,"Prompt processing, ~4,096 tokens (tok/s)",4693.496336785833,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",pp32768,"Prompt processing, ~32,768 tokens (tok/s)",6469.799699600058,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",ttft32768,"Time to first token, ~32,768-token prompt (s)",4.819469784502871,s,
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",ttft,"Time to first token, short prompt (ms)",92.3707279143855,ms,median of 6
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",vram_loaded_gib,"VRAM used, model loaded (GiB)",15.900777816772461,GiB,
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",vram_peak_gib,VRAM peak during the tests (GiB),15.903556823730469,GiB,
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",gen_power_avg_w,Board power while generating (W),297.1150530503979,W,
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",tok_per_j,Generation per watt (tok/s per W),0.9569202013905339,tok/J,
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",humaneval,HumanEval pass@1 (%),91.46341463414635,%,150/164
+2bit-v44-ours,"2-bit, latest Strata, our settings and patch",v0.2.44 (464a7bde),"build r, on v0.2.44",gsm8k,GSM8K accuracy (%),96.8,%,242/250

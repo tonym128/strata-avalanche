@@ -1,0 +1,13 @@
+--- SAMPLE (base_1) ---
+TCP slow start begins by sending only a small amount of data (typically one segment) when a connection is established, then doubles the congestion window size after each successfully acknowledged round trip. This exponential growth continues until the window reaches a threshold or packet loss is detected, at which point the algorithm switches to congestion avoidance. The purpose is to prevent overwhelming the network with too much data at once while still allowing the connection to eventually reach high throughput.
+--- END SAMPLE ---
+AB  base_1       tokens 6672 ms 22490 tok/s 296.7 text e65db0ee0809
+--- SAMPLE (xxs_1) ---
+TCP slow start begins by sending a small number of segments (typically one) and doubles the congestion window each round-trip time until it reaches a threshold or detects packet loss. This exponential growth allows the sender to quickly probe the network's available bandwidth without overwhelming it from the start. Once loss is detected or the threshold is reached, the algorithm switches to a more conservative congestion avoidance phase to maintain stable throughput.
+--- END SAMPLE ---
+AB  xxs_1        tokens 6219 ms 20483 tok/s 303.6 text 724a81086d49
+AGT xxs_1        solved 19/20 fixed 57/60 broke 0 turns 152 tokens 97386 errors {} time 421.8s
+AB  xxs_2        tokens 6245 ms 20577 tok/s 303.5 text 862ddf5d5225
+AB  base_2       tokens 6635 ms 22417 tok/s 296.0 text 21e073f55240
+AGT base_2       solved 19/20 fixed 57/60 broke 0 turns 141 tokens 80120 errors {} time 380.9s
+=== QUALITY CHECK DONE ===

@@ -1,0 +1,19 @@
+2026-12-25 20:44:09 clean: stage ag42lt: waiting for an idle CPU and 10m without chat
+2026-12-25 20:44:19 clean: stage ag42lt: 1 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+I2M+v42lt {'task': 0, 'turns': 6, 'tokens': 695, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13499, 'fixed': 3, 'broke': 0, 's': 10.0, 'solved': True}
+I2M+v42lt {'task': 1, 'turns': 6, 'tokens': 1544, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14387, 'fixed': 3, 'broke': 0, 's': 13.1, 'solved': True}
+I2M+v42lt {'task': 2, 'turns': 6, 'tokens': 1088, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12997, 'fixed': 3, 'broke': 0, 's': 11.0, 'solved': True}
+I2M+v42lt {'task': 3, 'turns': 6, 'tokens': 2385, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15458, 'fixed': 3, 'broke': 0, 's': 17.6, 'solved': True}
+I2M+v42lt {'task': 4, 'turns': 6, 'tokens': 702, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12803, 'fixed': 3, 'broke': 0, 's': 9.4, 'solved': True}
+I2M+v42lt {'task': 5, 'turns': 6, 'tokens': 742, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14978, 'fixed': 3, 'broke': 0, 's': 10.5, 'solved': True}
+I2M+v42lt {'task': 6, 'turns': 7, 'tokens': 6556, 'calls': 12, 'errors': {}, 'end': 'stopped', 'context': 19547, 'fixed': 3, 'broke': 0, 's': 29.3, 'solved': True}
+I2M+v42lt {'task': 7, 'turns': 6, 'tokens': 886, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12642, 'fixed': 3, 'broke': 0, 's': 9.8, 'solved': True}
+I2M+v42lt {'task': 8, 'turns': 6, 'tokens': 1341, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13914, 'fixed': 3, 'broke': 0, 's': 12.6, 'solved': True}
+I2M+v42lt {'task': 9, 'turns': 6, 'tokens': 791, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12523, 'fixed': 3, 'broke': 0, 's': 9.9, 'solved': True}
+2026-12-25 20:46:57 agent_eval I2M+v42lt: solved 10/10, bugs fixed 30/30
+2026-12-25 20:46:57 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 20:46:59 clean: window complete; power profile back to power-saver

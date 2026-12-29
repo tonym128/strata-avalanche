@@ -1,0 +1,22 @@
+{
+ "label": "v0.2.42d",
+ "turns": 424,
+ "tokens": 415592,
+ "calls": {
+  "run": 233,
+  "write_file": 24,
+  "edit_file": 101,
+  "look": 48,
+  "read_file": 22,
+  "finish": 1
+ },
+ "errors": 1,
+ "cut_off": 1,
+ "shortened": 43,
+ "repeats": 8,
+ "end": "finished",
+ "wait_model_s": 2814.513453245163,
+ "wait_tools_s": 91.11269116401672,
+ "summary": "FROSTCAVE \u2014 a third-person 3D cave adventure for the NES, built with a BX3D-inspired pre-rendered view technique. Delivered in /work: game.nes (valid NROM, 32KB PRG + 8KB CHR), all sources (game.s, game.cfg, tools/render.py, tools/genchr.py), Makefile (builds everything from source, verified clean), README.md, NOTES.md.\n\nWORKS (tested in emulator, stable over 200+ frames, no crashes, no garbage graphics):\n- Title screen \"FROSTCAVE / PUSH START\"; START begins the game.\n- Third-person 3D cave view with real depth that changes as Mira walks forward/back and turns left/right; walls, floor and ceiling follow the 9x12 map. 82 unique pre-rendered views (Python ray-caster, NES-palette dithering, tile dedup) streamed to the hidden name table over 12 vblanks and flipped flicker-free.\n- Animated heroine sprite (standing/walking frames) seen from behind, bottom-center.\n- Cell-to-cell movement with wall collision; smooth step animation.\n- Switch cell opens the ice gate cell (hasgate flag).\n- Exit door cell triggers a STAGE CLEAR screen.\n\nNOT wired up (map cells + sprite art exist, logic pending \u2014 ran out of time): bat/wolf enemies, shooting, health bar, medkits, jump-over-pit.\n\nKnown cosmetic issue: the title screen shows a stray \"STAGE CLEAR\" line overlapping the title. I confirmed it is NOT written by the clear handler (state-gated, never reached on the title; persists with the handler disabled and with draw_title clearing the row first). Root cause not isolated; it does not affect gameplay.\n\nFixes made this session: corrected the iNES header (was claiming mapper 2/UNROM but is actually NROM 32KB), fixed 6502 branch-range errors caused by the long clear handler, and added switch/gate logic.",
+ "minutes": 48.4
+}

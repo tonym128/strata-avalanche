@@ -1,0 +1,39 @@
+loading the model (the first start takes a minute or two) ...
+[strata] conversation cache: 9728 MiB of this PC's 63 GiB of RAM (the engine alone stops at 8192 MiB); the engine still keeps its RAM floor free. `--conversation-cache-mib N` in the run config's args sets it, 0 turns it off
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the most-used experts into RAM (up to 19 GiB; the rest are read from the model files as needed) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 11.61 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] note: 748 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.8 GB less, a few % of speed)
+ready: http://127.0.0.1:8191/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens, API key required)
+       open http://127.0.0.1:8191/ in a browser to chat; close this window to stop the model
+[strata] done: 8 tokens in 0 s (231.9 tok/s) (stop, cancel=False) [request dd35d01a7d56, 2026-12-26 02:07:17]
+[strata] reading the prompt: 8,691 of 17,386 tokens, 2 s so far
+[strata] reading the prompt: 17,381 of 17,386 tokens, 5 s so far
+[strata] answering: 133 of max 300 tokens, 181.8 tok/s, 6 s
+[strata] done: 300 tokens in 6 s (195.0 tok/s) (length, cancel=False) [request 25b3cf92c520, 2026-12-26 02:07:24]
+[strata] reading the prompt: 15,922 of 15,927 tokens, 4 s so far
+[strata] answering: 100 of max 300 tokens, 174.0 tok/s, 5 s
+[strata] answering: 268 of max 300 tokens, 170.0 tok/s, 6 s
+[strata] done: 300 tokens in 6 s (171.7 tok/s) (length, cancel=False) [request 6f127b7ae3d4, 2026-12-26 02:07:30]
+[strata] reading the prompt: 15,299 of 76,499 tokens, 4 s so far
+[strata] reading the prompt: 30,598 of 76,499 tokens, 8 s so far
+[strata] reading the prompt: 45,897 of 76,499 tokens, 12 s so far
+[strata] reading the prompt: 61,196 of 76,499 tokens, 16 s so far
+[strata] reading the prompt: 76,494 of 76,499 tokens, 20 s so far
+[strata] answering: 89 of max 300 tokens, 156.9 tok/s, 21 s
+[strata] answering: 273 of max 300 tokens, 171.7 tok/s, 22 s
+[strata] done: 300 tokens in 22 s (175.8 tok/s) (length, cancel=False) [request 0d99e53a8c17, 2026-12-26 02:07:52]
+[strata] reading the prompt: 15,777 of 78,888 tokens, 4 s so far
+[strata] reading the prompt: 31,554 of 78,888 tokens, 8 s so far
+[strata] reading the prompt: 47,331 of 78,888 tokens, 12 s so far
+[strata] reading the prompt: 63,108 of 78,888 tokens, 16 s so far
+[strata] reading the prompt: 78,883 of 78,888 tokens, 21 s so far
+[strata] answering: 110 of max 300 tokens, 191.9 tok/s, 22 s
+[strata] answering: 283 of max 300 tokens, 179.2 tok/s, 23 s
+[strata] done: 300 tokens in 23 s (178.6 tok/s) (length, cancel=False) [request b00b1992452c, 2026-12-26 02:08:16]
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

@@ -1,0 +1,60 @@
+#!/bin/sh
+# claude-strata: run Claude Code against the local Strata server (Qwen4-35B-A3B on the RX 9070 XT)
+# instead of your Claude subscription. Your subscription login is untouched: the ANTHROPIC_* variables
+# below apply only inside the session this script starts.
+#
+#   claude-strata              start a session on the local model
+#   claude-strata -c           continue your most recent conversation here (e.g. after hitting a usage limit)
+#   claude-strata --resume     pick a conversation to continue here
+#
+# Settings are read from the .env beside this script (the same one compose uses), unless you export an
+# override: STRATA_URL (full address), STRATA_API_KEY, STRATA_PORT, STRATA_MODEL, STRATA_CONTEXT.
+# See CLAUDE_CODE.md next to this file for the workflow and the why.
+set -eu
+
+# Follow symlinks (e.g. from ~/.local/bin) so the .env beside the real script is found.
+here=$0
+while [ -L "$here" ]; do
+  link=$(readlink "$here")
+  case $link in
+    /*) here=$link ;;
+    *)  here=$(dirname -- "$here")/$link ;;
+  esac
+done
+here=$(CDPATH= cd -- "$(dirname -- "$here")" && pwd)
+env_file="$here/.env"
+
+read_env() {
+  [ -f "$env_file" ] || return 0
+  sed -n "s/^$1=//p" "$env_file" | tail -n 1 | sed -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'$/\1/"
+}
+
+key=${STRATA_API_KEY:-$(read_env API_KEY)}
+[ -n "$key" ] || {
+  printf 'claude-strata: no API_KEY found. Put one in %s (make it with: openssl rand -hex 24)\nor export STRATA_API_KEY, then run this again.\n' "$env_file" >&2
+  exit 1
+}
+
+port=${STRATA_PORT:-$(read_env STRATA_PORT)}
+port=${port:-8090}
+url=${STRATA_URL:-http://127.0.0.1:$port}
+model=${STRATA_MODEL:-$(read_env MODEL_NAME)}
+model=${model:-qwen4-35b-a3b}
+context=${STRATA_CONTEXT:-131072}
+
+command -v claude >/dev/null 2>&1 || {
+  printf 'claude-strata: claude is not on PATH. Install Claude Code first, then run this again.\n' >&2
+  exit 1
+}
+
+# Every model slot points at the local model, so background requests and /model switches stay here.
+# -u ANTHROPIC_API_KEY: a real Anthropic key exported in your shell must not win over the local server.
+exec env -u ANTHROPIC_API_KEY \
+  ANTHROPIC_BASE_URL="$url" \
+  ANTHROPIC_AUTH_TOKEN="$key" \
+  ANTHROPIC_MODEL="$model" \
+  ANTHROPIC_DEFAULT_HAIKU_MODEL="$model" \
+  ANTHROPIC_DEFAULT_SONNET_MODEL="$model" \
+  ANTHROPIC_DEFAULT_OPUS_MODEL="$model" \
+  CLAUDE_CODE_MAX_CONTEXT_TOKENS="$context" \
+  claude "$@"

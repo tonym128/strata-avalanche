@@ -1,0 +1,44 @@
+loading the model (the first start takes a minute or two) ...
+[strata] conversation cache: 9984 MiB of this PC's 63 GiB of RAM (the engine alone stops at 8192 MiB); the engine still keeps its RAM floor free. `--conversation-cache-mib N` in the run config's args sets it, 0 turns it off
+[strata] starting the engine: reading the model's weights ...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/server.py", line 12684, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/server.py", line 11590, in main
+    return _main(argv, lifecycle_event=lifecycle_event, interrupt_exit_code=interrupt_exit_code)
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/server.py", line 12248, in _main
+    engine = start_engine_or_fallback(cfg, exe, effort_end, env, lazy, tok, offline=a.offline, batch_telemetry=a.batch_telemetry)
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/server.py", line 11361, in start_engine_or_fallback
+    return StrataEngine(exe, engine_args(cfg, exe) + extra, cwd=cfg.get("cwd"), log=cfg.get("log"), env=env, lazy=lazy,
+                        retry_args=mtp_retry_args(cfg, exe, extra or None), retry_vram_args=nodraft_retry_args(cfg, exe, extra or None),
+                        inkling=inkling_kind.is_inkling(cfg), muse=muse_kind.is_muse(cfg))
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/server.py", line 1114, in __init__
+    self.proc = popen("the Strata engine", [exe, "--serve", *args], cwd=cwd, stdin=subprocess.PIPE,
+                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      stdout=subprocess.PIPE, stderr=self.log, text=True, encoding="utf-8", errors="replace",
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      bufsize=1, env=env, **pin)    # (#5044: a byte that is not UTF-8 killed the reader thread)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/server.py", line 467, in popen
+    return lifeline.popen(args, role, **kw)       # a child that cannot outlive this server (serve/lifeline.py)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/lifeline.py", line 295, in popen
+    child = _the_anchor().call(lambda: subprocess.Popen(args, **kw))
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/lifeline.py", line 70, in call
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 449, in result
+    self._condition.wait(timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/threading.py", line 369, in wait
+    waiter.acquire()
+    ~~~~~~~~~~~~~~^^
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/lifeline.py", line 329, in handler
+    request_stop(reason)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/home/tonym/Projects/strata/build-42/src-ours/terminal/serve/server.py", line 11979, in request_stop
+    raise KeyboardInterrupt
+KeyboardInterrupt

@@ -1,0 +1,15 @@
+2026-12-25 23:57:09 clean: stage b642: waiting for an idle CPU and 10m without chat
+2026-12-25 23:57:20 clean: stage b642: 7 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 23:58:03 OK  B642_I2M_32k_n_r1                  slots=10240 prefill=   3765 decode= 211.7 acc=0.60 wall=29.8s rc=0
+2026-12-25 23:58:46 OK  B642_I2M_32k_dedup_r1              slots=10240 prefill=   3758 decode= 210.7 acc=0.60 wall=31.7s rc=0
+2026-12-25 23:59:30 OK  B642_I2M_32k_b2_r1                 slots=10240 prefill=   3761 decode= 211.1 acc=0.60 wall=34.2s rc=0
+2026-12-26 00:00:12 OK  B642_I2M_32k_b4_r1                 slots=10240 prefill=   3763 decode= 209.6 acc=0.59 wall=31.3s rc=0
+2026-12-26 00:00:54 OK  B642_I2M_32k_n2_r1                 slots=10240 prefill=   3761 decode= 209.2 acc=0.60 wall=31.3s rc=0
+2026-12-26 00:01:36 OK  B642_I2M_32k_dedup2_r1             slots=10240 prefill=   3760 decode= 213.7 acc=0.60 wall=31.3s rc=0
+2026-12-26 00:02:18 OK  B642_I2M_32k_b2b_r1                slots=10240 prefill=   3762 decode= 210.7 acc=0.60 wall=31.3s rc=0
+2026-12-26 00:02:18 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-26 00:02:20 clean: window complete; power profile back to power-saver

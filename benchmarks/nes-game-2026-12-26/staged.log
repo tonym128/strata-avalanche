@@ -1,0 +1,3 @@
+MODEL_GGUF=UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf
+MAX_CONTEXT=131072
+{"label": "v0.2.42f-staged", "turns": 108, "tokens": 130659, "calls": {"run": 71, "write_file": 10, "edit_file": 16, "look": 13, "read_file": 7}, "errors": 2, "cut_off": 0, "shortened": 2, "repeats": 4, "end": "stage 1 not passed within 130000 tokens", "wait_model_s": 553.7530999183655, "wait_tools_s": 11.05471658706665, "stages": [], "reached": 1, "minutes": 9.4}

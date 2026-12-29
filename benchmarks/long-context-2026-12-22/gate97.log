@@ -1,0 +1,59 @@
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+I2M+v42drs8 98526db4fb
+   17386 0 17386 2478 7017.2 300 1477 170 of 314
+   15927 0 15927 2419 6584.8 300 1552 158 of 260
+   76499 0 76499 10360 7384.2 300 1714 157 of 324
+   78888 0 78888 10837 7279.5 300 1677 151 of 258
+I2M+v42drs8 {'task': 0, 'turns': 8, 'tokens': 11088, 'calls': 16, 'errors': {'edit_mismatch': 1}, 'end': 'stopped', 'context': 26964, 'fixed': 3, 'broke': 0, 's': 57.3, 'solved': True}
+I2M+v42drs8 {'task': 1, 'turns': 6, 'tokens': 2727, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15570, 'fixed': 3, 'broke': 0, 's': 29.2, 'solved': True}
+I2M+v42drs8 {'task': 2, 'turns': 6, 'tokens': 1145, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13054, 'fixed': 3, 'broke': 0, 's': 23.4, 'solved': True}
+I2M+v42drs8 {'task': 3, 'turns': 8, 'tokens': 1052, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14135, 'fixed': 3, 'broke': 0, 's': 25.5, 'solved': True}
+I2M+v42drs8 {'task': 4, 'turns': 14, 'tokens': 45538, 'calls': 36, 'errors': {'edit_mismatch': 1}, 'end': 'stopped', 'context': 75797, 'fixed': 3, 'broke': 0, 's': 123.5, 'solved': True}
+I2M+v42drs8 {'task': 5, 'turns': 8, 'tokens': 11456, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 35467, 'fixed': 3, 'broke': 0, 's': 45.5, 'solved': True}
+I2M+v42drs8 {'task': 6, 'turns': 6, 'tokens': 1960, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 19520, 'fixed': 3, 'broke': 0, 's': 15.0, 'solved': True}
+I2M+v42drs8 {'task': 7, 'turns': 7, 'tokens': 10261, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 28736, 'fixed': 3, 'broke': 0, 's': 44.2, 'solved': True}
+I2M+v42drs8 {'task': 8, 'turns': 6, 'tokens': 14750, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 31945, 'fixed': 3, 'broke': 0, 's': 37.3, 'solved': True}
+I2M+v42drs8 {'task': 9, 'turns': 9, 'tokens': 12816, 'calls': 18, 'errors': {}, 'end': 'stopped', 'context': 26604, 'fixed': 3, 'broke': 0, 's': 44.8, 'solved': True}
+I2M+v42drs8 {'task': 10, 'turns': 10, 'tokens': 15872, 'calls': 15, 'errors': {'edit_mismatch': 2}, 'end': 'stopped', 'context': 31396, 'fixed': 3, 'broke': 0, 's': 51.0, 'solved': True}
+I2M+v42drs8 {'task': 11, 'turns': 6, 'tokens': 1238, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 18236, 'fixed': 3, 'broke': 0, 's': 41.0, 'solved': True}
+I2M+v42drs8 {'task': 12, 'turns': 6, 'tokens': 10099, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 27453, 'fixed': 3, 'broke': 0, 's': 47.2, 'solved': True}
+I2M+v42drs8 {'task': 13, 'turns': 6, 'tokens': 6499, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 23129, 'fixed': 3, 'broke': 0, 's': 23.5, 'solved': True}
+I2M+v42drs8 {'task': 14, 'turns': 13, 'tokens': 27337, 'calls': 26, 'errors': {}, 'end': 'stopped', 'context': 51479, 'fixed': 3, 'broke': 0, 's': 125.0, 'solved': True}
+I2M+v42drs8 {'task': 15, 'turns': 6, 'tokens': 1735, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 18940, 'fixed': 3, 'broke': 0, 's': 86.5, 'solved': True}
+I2M+v42drs8 {'task': 16, 'turns': 9, 'tokens': 12959, 'calls': 15, 'errors': {}, 'end': 'stopped', 'context': 30331, 'fixed': 3, 'broke': 0, 's': 55.6, 'solved': True}
+I2M+v42drs8 {'task': 17, 'turns': 7, 'tokens': 5716, 'calls': 12, 'errors': {}, 'end': 'stopped', 'context': 22207, 'fixed': 3, 'broke': 0, 's': 36.1, 'solved': True}
+I2M+v42drs8 {'task': 18, 'turns': 6, 'tokens': 653, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13480, 'fixed': 3, 'broke': 0, 's': 26.9, 'solved': True}
+I2M+v42drs8 {'task': 19, 'turns': 21, 'tokens': 58164, 'calls': 30, 'errors': {'bad_args': 2}, 'end': 'stopped', 'context': 86479, 'fixed': 3, 'broke': 0, 's': 211.7, 'solved': True}
+2026-12-26 06:12:55 agent_eval I2M+v42drs8: solved 20/20, bugs fixed 60/60
+2026-12-26 06:17:36 exam_eval I2M+v42drs8 mmlu: 637/1200 in 263 s
+2026-12-26 06:25:43 exam_eval I2M+v42drs8 math: 134/150 in 487 s
+I2M+v42drs8.b {'chat': 201.4, 'code': 383.4, 'edit': 547.7, 'think': 451.5, 'json': 394.5, 'digest': 275.6, 'story': 156.5}
+Agent-style quality test: find and fix 3 planted bugs in a small project, through tool calls.
+
+Usage: agent_eval.py run QUANT [N]   (GPU must be free: run through `run_clean.py agent`)
+       agent_eval.py report | selftest
+Each task: 5 modules of 12 functions (HumanEval reference solutions), 3 of them mutated so their tests fail, and four
+tools: list_files, read_file, edit_file, run_tests. Greedy, thinking on, at most MAX_TURNS replies. Tasks are generated
+from a fixed seed, so every model gets the same ones. Counts bugs fixed, new breakage, and malformed or failed calls.
+
+mmlu  I2M+llama       52.8% of 1200   against I2M+v42n: -0.3 points (95% -1.9 to +1.2; lost 47, won 43)   cut off -
+mmlu  I2M+prod        54.1% of 1200   against I2M+v42n: +0.9 points (95% -0.6 to +2.4; lost 37, won 48)   cut off -
+mmlu  I2M+v42df6p50   53.2% of 1200   against I2M+v42n: +0.0 points (95% +0.0 to +0.0; lost 0, won 0)   cut off -
+mmlu  I2M+v42drs8     53.1% of 1200   against I2M+v42n: -0.1 points (95% -1.5 to +1.3; lost 37, won 36)   cut off -
+mmlu  I2M+v42live     53.5% of 1200   against I2M+v42n: +0.3 points (95% -0.9 to +1.6; lost 28, won 32)   cut off -
+mmlu  I2M+v42lt       53.4% of 1200   against I2M+v42n: +0.2 points (95% -1.0 to +1.5; lost 30, won 33)   cut off -
+mmlu  I2M+v42n        53.2% of 1200   against I2M+v42n: +0.0 points (95% +0.0 to +0.0; lost 0, won 0)   cut off -
+mmlu  Q3+mmvf         54.7% of 1200   against I2M+v42n: +1.5 points (95% -0.6 to +3.6; lost 75, won 93)   cut off -
+mmlu  Q4+q8llama      52.1% of 877   against I2M+v42n: +0.6 points (95% -1.9 to +3.0; lost 57, won 62)   cut off -
+mmlu  Q4              53.3% of 1200   against I2M+v42n: +0.2 points (95% -1.9 to +2.3; lost 82, won 84)   cut off -
+math  I2M+prod        90.7% of 150   against I2M+v42n: +0.7 points (95% -2.3 to +3.6; lost 2, won 3)   cut off 0
+math  I2M+v42df6p50   90.0% of 150   against I2M+v42n: +0.0 points (95% +0.0 to +0.0; lost 0, won 0)   cut off 0
+math  I2M+v42drs8     89.3% of 150   against I2M+v42n: -0.7 points (95% -3.6 to +2.3; lost 3, won 2)   cut off 1
+math  I2M+v42live     89.3% of 150   against I2M+v42n: -0.7 points (95% -4.1 to +2.8; lost 4, won 3)   cut off 0
+math  I2M+v42lt       90.0% of 150   against I2M+v42n: +0.0 points (95% -1.8 to +1.8; lost 1, won 1)   cut off 0
+math  I2M+v42n        90.0% of 150   against I2M+v42n: +0.0 points (95% +0.0 to +0.0; lost 0, won 0)   cut off 0
+math  Q3+mmvf         89.3% of 150   against I2M+v42n: -0.7 points (95% -4.6 to +3.3; lost 5, won 4)   cut off 1
+math  Q4              90.0% of 150   against I2M+v42n: +0.0 points (95% -3.2 to +3.2; lost 3, won 3)   cut off 1
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 

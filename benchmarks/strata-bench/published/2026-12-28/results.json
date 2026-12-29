@@ -1,0 +1,7022 @@
+{
+ "meta": {
+  "version": "1.0",
+  "suite": "strata-avalanche-ladder",
+  "started": "2026-12-28 19:06:16 AEDT",
+  "host": "cachiest 7.3.8-1-cachyos",
+  "gpu": "AMD Radeon RX 9070 XT",
+  "vram_total_gib": 15.921875,
+  "warnings": [],
+  "args": {
+   "suite": "/home/tonym/Projects/strata/benchmarks/strata-bench/suite.json",
+   "results": "/home/tonym/Projects/strata/benchmarks/strata-bench/results",
+   "fresh": false,
+   "report": false,
+   "no_build": false,
+   "stock_image": "strata-avalanche:stock",
+   "load_timeout": 1800,
+   "no_dashd": false,
+   "models": null,
+   "only": null,
+   "stages": [
+    "speed",
+    "humaneval",
+    "gsm8k",
+    "samples",
+    "ppl"
+   ],
+   "quick": false,
+   "out": null,
+   "url": "http://127.0.0.1:8090",
+   "env_file": "/home/tonym/Projects/strata-avalanche/.env",
+   "no_key": false,
+   "switch_cmd": "/home/tonym/Projects/strata-avalanche/scripts/switch_engine.sh {engine}",
+   "no_switch": false,
+   "restore": "v0.2.42g",
+   "keep_power_profile": false,
+   "container": "strata-avalanche-strata-1",
+   "engine_log": "/home/tonym/Projects/strata/docker/strata-qwen4/data/run/engine.log",
+   "abba": true,
+   "reps": 3,
+   "gen_tokens": 512,
+   "pp_sizes": [
+    512,
+    4096,
+    32768
+   ],
+   "thinking": false,
+   "humaneval_n": 0,
+   "gsm8k_n": 250,
+   "code_tokens": 1024,
+   "math_tokens": 1024,
+   "sample_tokens": 700,
+   "exec": "docker",
+   "wikitext": null,
+   "ppl_ctx": 512,
+   "ppl_chunks": 0,
+   "threads": 6,
+   "llama_perplexity": null,
+   "kld_ref": null,
+   "kld_ref_args": "--cpu-moe",
+   "kld_chunks": 40,
+   "dashd": "",
+   "dashd_exe": "dashd",
+   "dry_run": false,
+   "yes": true
+  },
+  "power_profile": "performance",
+  "first_start_ts": 1798445176.5748563,
+  "minutes": 637.0,
+  "minutes_before": 637.0
+ },
+ "models": [
+  {
+   "name": "3bit-stock",
+   "label": "3-bit, stock Strata, basic settings",
+   "image": "strata-avalanche:stock",
+   "base_engine": "v0.2.42q3s",
+   "env": {
+    "KV": "int8",
+    "EXPERT_CACHE": "auto",
+    "PREFILL": "auto",
+    "KV_RESIDENT": "32768",
+    "VRAM_RESERVE_MIB": "512",
+    "SPEC": "3",
+    "DRAFTING": "mtp",
+    "STRATA_ENV": "STRATA_PLE_AUTO_RAM=1 STRATA_PF_FEWROWS=1",
+    "EXTRA_ARGS": "",
+    "AUTO_Q40_HEAD": "1",
+    "HEAD_GGUF": ""
+   },
+   "stages": [
+    "speed"
+   ],
+   "history": "about 119 tok/s at 128k, 23 Dec (older Strata)"
+  },
+  {
+   "name": "3bit-stock-tuned",
+   "label": "3-bit, stock Strata, our settings",
+   "image": "strata-avalanche:stock",
+   "base_engine": "v0.2.42q3s",
+   "env": {},
+   "stages": [
+    "speed"
+   ],
+   "history": "127.7 tok/s with the first switches, 23 Dec"
+  },
+  {
+   "name": "3bit-ours",
+   "label": "3-bit, our engine (v0.2.42q3s, safe switches)",
+   "engine": "v0.2.42q3s",
+   "gguf": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-*.gguf",
+   "ppl": true,
+   "ppl_args": [
+    "--cpu-moe"
+   ],
+   "stages": [
+    "speed",
+    "humaneval",
+    "gsm8k",
+    "samples"
+   ],
+   "history": "143 tok/s, 26 Dec"
+  },
+  {
+   "name": "2bit-stock",
+   "label": "2-bit, stock Strata, basic settings",
+   "image": "strata-avalanche:stock",
+   "base_engine": "v0.2.42f",
+   "env": {
+    "KV": "int8",
+    "EXPERT_CACHE": "auto",
+    "PREFILL": "auto",
+    "KV_RESIDENT": "32768",
+    "VRAM_RESERVE_MIB": "512",
+    "SPEC": "3",
+    "DRAFTING": "mtp",
+    "STRATA_ENV": "STRATA_PLE_AUTO_RAM=1 STRATA_PF_FEWROWS=1",
+    "EXTRA_ARGS": "",
+    "AUTO_Q40_HEAD": "1",
+    "HEAD_GGUF": ""
+   },
+   "stages": [
+    "speed",
+    "humaneval",
+    "gsm8k"
+   ],
+   "history": "136.1 tok/s, 25 Dec (older Strata, 32k text)"
+  },
+  {
+   "name": "2bit-stock-tuned",
+   "label": "2-bit, stock Strata, our settings",
+   "image": "strata-avalanche:stock",
+   "base_engine": "v0.2.42f",
+   "env": {},
+   "stages": [
+    "speed"
+   ],
+   "history": "186.0 tok/s, 25 Dec (older Strata)"
+  },
+  {
+   "name": "2bit-v0.2.42b",
+   "label": "2-bit, our kernels, first v0.2.42 build",
+   "engine": "v0.2.42b",
+   "stages": [
+    "speed"
+   ],
+   "history": "224 tok/s live, 25 Dec"
+  },
+  {
+   "name": "2bit-v0.2.42n",
+   "label": "2-bit, + route gate, Q4 arch, conv merge",
+   "engine": "v0.2.42n",
+   "stages": [
+    "speed"
+   ],
+   "history": "240 tok/s live, 26 Dec"
+  },
+  {
+   "name": "2bit-v0.2.42d",
+   "label": "2-bit, + DFlash2 drafter",
+   "engine": "v0.2.42d",
+   "stages": [
+    "speed"
+   ],
+   "history": "259 tok/s live, 26 Dec"
+  },
+  {
+   "name": "2bit-v0.2.42r",
+   "label": "2-bit, + R9700 verify paths",
+   "engine": "v0.2.42r",
+   "stages": [
+    "speed"
+   ],
+   "history": "284 tok/s live, 26 Dec"
+  },
+  {
+   "name": "2bit-v0.2.42f",
+   "label": "2-bit, + R9700 prompt paths",
+   "engine": "v0.2.42f",
+   "stages": [
+    "speed"
+   ],
+   "history": "about 285 tok/s live, 26 Dec"
+  },
+  {
+   "name": "2bit-live",
+   "label": "2-bit, live engine (v0.2.42g)",
+   "engine": "v0.2.42g",
+   "gguf": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-*.gguf",
+   "ppl": true,
+   "ppl_args": [],
+   "stages": [
+    "speed",
+    "humaneval",
+    "gsm8k",
+    "samples"
+   ],
+   "history": "302 tok/s on the 7-kind drafter_eval, 27 Dec"
+  }
+ ],
+ "results": {
+  "3bit-stock": {
+   "load_s": 65.6,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.774421691894531,
+     "ttft_short_ms": [
+      226.63600486703217,
+      179.55876514315605,
+      172.91388101875782
+     ],
+     "gen_tok_s": [
+      151.96591443003283,
+      126.91462956505103,
+      144.37336721548508,
+      134.30680245288667,
+      155.10377805545502,
+      135.60019830922764,
+      143.45880728995445,
+      136.17158563844998,
+      159.61407831438362,
+      131.36138391222573,
+      149.36068571981545,
+      141.87888741700903
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 43380,
+      "gen_tok_s": 141.63208852005533,
+      "read_tokens": 429,
+      "read_ms": 1941,
+      "read_tok_s": 221.02009273570326
+     },
+     "gen_vram_peak_gib": 15.775123596191406,
+     "gen_power_avg_w": 240.9513274336283,
+     "gen_power_peak_w": 259.0,
+     "gen_busy_avg_pct": 99.35398230088495,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1113.2891686056566,
+        1127.2707627614222,
+        1164.3139115485037
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 60,
+        "gen_tok_s": 50.0,
+        "read_tokens": 1668,
+        "read_ms": 1398,
+        "read_tok_s": 1193.1330472103004
+       }
+      },
+      "4096": {
+       "tok_s": [
+        2912.8430225252887,
+        2908.038520035136,
+        2915.120828187018
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 60,
+        "gen_tok_s": 50.0,
+        "read_tokens": 11307,
+        "read_ms": 3794,
+        "read_tok_s": 2980.2319451765948
+       }
+      },
+      "32768": {
+       "tok_s": [
+        5161.186639621078,
+        5178.933011512481,
+        5143.872627901273
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 57,
+        "gen_tok_s": 52.63157894736842,
+        "read_tokens": 93543,
+        "read_ms": 17946,
+        "read_tok_s": 5212.470745570044
+       }
+      }
+     },
+     "vram_peak_gib": 15.811805725097656
+    },
+    {
+     "vram_loaded_gib": 15.719593048095703,
+     "ttft_short_ms": [
+      273.5293561127037,
+      186.53225502930582,
+      170.68863194435835
+     ],
+     "gen_tok_s": [
+      146.30577749076093,
+      124.06447245135594,
+      143.5920776188394,
+      135.71567373049987,
+      162.29568477635303,
+      130.0196604394153,
+      150.59366212133472,
+      135.413033053179,
+      157.93134129553684,
+      135.55322689970524,
+      148.9674901593339,
+      134.6564187498063
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 43570,
+      "gen_tok_s": 141.01445949047508,
+      "read_tokens": 429,
+      "read_ms": 2082,
+      "read_tok_s": 206.05187319884726
+     },
+     "gen_vram_peak_gib": 15.720294952392578,
+     "gen_power_avg_w": 240.4780701754386,
+     "gen_power_peak_w": 260.0,
+     "gen_busy_avg_pct": 99.17105263157895,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1126.7800478645609,
+        1133.441718556365,
+        1155.6620447303387
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 60,
+        "gen_tok_s": 50.0,
+        "read_tokens": 1668,
+        "read_ms": 1395,
+        "read_tok_s": 1195.6989247311828
+       }
+      },
+      "4096": {
+       "tok_s": [
+        2906.956951001172,
+        2913.4693689155797,
+        2928.636248126666
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 60,
+        "gen_tok_s": 50.0,
+        "read_tokens": 11307,
+        "read_ms": 3784,
+        "read_tok_s": 2988.107822410148
+       }
+      },
+      "32768": {
+       "tok_s": [
+        5181.020902398381,
+        5162.794608619335,
+        5142.7568735576
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 57,
+        "gen_tok_s": 52.63157894736842,
+        "read_tokens": 93543,
+        "read_ms": 17931,
+        "read_tok_s": 5216.83118621382
+       }
+      }
+     },
+     "vram_peak_gib": 15.757015228271484
+    }
+   ],
+   "stage_s": {
+    "speed1": 74,
+    "speed2": 75
+   }
+  },
+  "3bit-stock-tuned": {
+   "load_s": 64.8,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.776920318603516,
+     "ttft_short_ms": [
+      216.4414490107447,
+      190.06347586400807,
+      180.4455688688904
+     ],
+     "gen_tok_s": [
+      150.82158539284333,
+      133.7231670876971,
+      145.30310183026373,
+      133.17464662853496,
+      164.05292184711988,
+      133.62719988673342,
+      153.60796341168268,
+      137.83637970480316,
+      160.65023735699287,
+      130.9610130417157,
+      144.05566143339908,
+      136.71801564063728
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 43059,
+      "gen_tok_s": 142.6879398035254,
+      "read_tokens": 429,
+      "read_ms": 1959,
+      "read_tok_s": 218.989280245023
+     },
+     "gen_vram_peak_gib": 15.77762222290039,
+     "gen_power_avg_w": 240.29333333333332,
+     "gen_power_peak_w": 265.0,
+     "gen_busy_avg_pct": 99.03111111111112,
+     "pp": {
+      "512": {
+       "tok_s": [
+        646.0077884630775,
+        643.9036138997585,
+        671.046259649542
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 73,
+        "gen_tok_s": 41.0958904109589,
+        "read_tokens": 1668,
+        "read_ms": 2470,
+        "read_tok_s": 675.3036437246963
+       }
+      },
+      "4096": {
+       "tok_s": [
+        1500.5683380080573,
+        1483.6739334764238,
+        1496.2098428802972
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 73,
+        "gen_tok_s": 41.0958904109589,
+        "read_tokens": 11307,
+        "read_ms": 7478,
+        "read_tok_s": 1512.0353035571009
+       }
+      },
+      "32768": {
+       "tok_s": [
+        2614.8495294985555,
+        2607.5111331082376,
+        2590.1038391279512
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 69,
+        "gen_tok_s": 43.47826086956522,
+        "read_tokens": 93543,
+        "read_ms": 35752,
+        "read_tok_s": 2616.441038263594
+       }
+      }
+     },
+     "vram_peak_gib": 15.83211898803711
+    },
+    {
+     "vram_loaded_gib": 15.725425720214844,
+     "ttft_short_ms": [
+      215.4321970883757,
+      184.12347603589296,
+      176.28591018728912
+     ],
+     "gen_tok_s": [
+      151.06530160527817,
+      134.28908174640313,
+      146.7166566277432,
+      132.5573024856644,
+      156.7947293581614,
+      132.24466892669543,
+      153.1737063759283,
+      136.63700750494476,
+      162.96113727116975,
+      136.75799899116768,
+      146.66780773708192,
+      139.85645761323008
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 42892,
+      "gen_tok_s": 143.24349529049707,
+      "read_tokens": 429,
+      "read_ms": 1998,
+      "read_tok_s": 214.71471471471472
+     },
+     "gen_vram_peak_gib": 15.726123809814453,
+     "gen_power_avg_w": 241.41517857142858,
+     "gen_power_peak_w": 259.0,
+     "gen_busy_avg_pct": 99.22767857142857,
+     "pp": {
+      "512": {
+       "tok_s": [
+        647.4946709557508,
+        655.4859995797476,
+        685.4873176747286
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 75,
+        "gen_tok_s": 40.0,
+        "read_tokens": 1668,
+        "read_ms": 2433,
+        "read_tok_s": 685.5733662145499
+       }
+      },
+      "4096": {
+       "tok_s": [
+        1503.4982803948487,
+        1491.934656857382,
+        1490.8567360610184
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 72,
+        "gen_tok_s": 41.666666666666664,
+        "read_tokens": 11307,
+        "read_ms": 7467,
+        "read_tok_s": 1514.2627561269585
+       }
+      },
+      "32768": {
+       "tok_s": [
+        2616.948170100602,
+        2610.1419976454167,
+        2609.799275096907
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 69,
+        "gen_tok_s": 43.47826086956522,
+        "read_tokens": 93543,
+        "read_ms": 35639,
+        "read_tok_s": 2624.736945481074
+       }
+      }
+     },
+     "vram_peak_gib": 15.761783599853516
+    }
+   ],
+   "stage_s": {
+    "speed1": 97,
+    "speed2": 97
+   }
+  },
+  "3bit-ours": {
+   "load_s": 67.5,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.794780731201172,
+     "ttft_short_ms": [
+      207.38588692620397,
+      173.2486968394369,
+      176.52034503407776
+     ],
+     "gen_tok_s": [
+      151.816326456484,
+      135.76123598191572,
+      152.03722528067183,
+      139.0897353061702,
+      160.40561972192725,
+      126.506447475988,
+      151.26834147041515,
+      131.44340751064806,
+      163.02126442450984,
+      141.3909409812562,
+      150.8767312057071,
+      135.93075256482877
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 42707,
+      "gen_tok_s": 143.8640035591355,
+      "read_tokens": 429,
+      "read_ms": 1996,
+      "read_tok_s": 214.92985971943887
+     },
+     "gen_vram_peak_gib": 15.795482635498047,
+     "gen_power_avg_w": 238.02690582959642,
+     "gen_power_peak_w": 261.0,
+     "gen_busy_avg_pct": 99.07174887892377,
+     "pp": {
+      "512": {
+       "tok_s": [
+        651.2099699677516,
+        644.6808048786968,
+        672.1305464229254
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 72,
+        "gen_tok_s": 41.666666666666664,
+        "read_tokens": 1668,
+        "read_ms": 2460,
+        "read_tok_s": 678.048780487805
+       }
+      },
+      "4096": {
+       "tok_s": [
+        1566.775626330925,
+        1551.2298988651262,
+        1540.8756561103469
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 72,
+        "gen_tok_s": 41.666666666666664,
+        "read_tokens": 11307,
+        "read_ms": 7188,
+        "read_tok_s": 1573.0383973288815
+       }
+      },
+      "32768": {
+       "tok_s": [
+        2864.9946136095978,
+        2850.484581397235,
+        2848.453495042932
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 69,
+        "gen_tok_s": 43.47826086956522,
+        "read_tokens": 93543,
+        "read_ms": 32600,
+        "read_tok_s": 2869.4171779141107
+       }
+      }
+     },
+     "vram_peak_gib": 15.831180572509766
+    },
+    {
+     "vram_loaded_gib": 15.72426986694336,
+     "ttft_short_ms": [
+      305.3886129055172,
+      198.61692399717867,
+      184.4374060165137
+     ],
+     "gen_tok_s": [
+      161.83126972264745,
+      133.04786209429093,
+      154.40741212591237,
+      141.03867417995733,
+      166.78447329083286,
+      140.60576321413345,
+      150.9415516418762,
+      136.43875257512565,
+      159.15880350451107,
+      133.65701417609475,
+      149.42773323177676,
+      142.27993578681134
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 41956,
+      "gen_tok_s": 146.43912670416626,
+      "read_tokens": 429,
+      "read_ms": 1972,
+      "read_tok_s": 217.54563894523326
+     },
+     "gen_vram_peak_gib": 15.724964141845703,
+     "gen_power_avg_w": 238.41552511415526,
+     "gen_power_peak_w": 257.0,
+     "gen_busy_avg_pct": 98.91324200913242,
+     "pp": {
+      "512": {
+       "tok_s": [
+        642.7662937219868,
+        647.3935171242892,
+        678.7959359751883
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 72,
+        "gen_tok_s": 41.666666666666664,
+        "read_tokens": 1668,
+        "read_ms": 2459,
+        "read_tok_s": 678.324522163481
+       }
+      },
+      "4096": {
+       "tok_s": [
+        1558.0148676585004,
+        1541.0441261791987,
+        1549.2693090852736
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 72,
+        "gen_tok_s": 41.666666666666664,
+        "read_tokens": 11307,
+        "read_ms": 7192,
+        "read_tok_s": 1572.1635150166853
+       }
+      },
+      "32768": {
+       "tok_s": [
+        2850.813426245116,
+        2850.751241622081,
+        2824.02656847109
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 69,
+        "gen_tok_s": 43.47826086956522,
+        "read_tokens": 93543,
+        "read_ms": 32718,
+        "read_tok_s": 2859.0684027141024
+       }
+      }
+     },
+     "vram_peak_gib": 15.760658264160156
+    }
+   ],
+   "stage_s": {
+    "speed1": 93,
+    "humaneval1": 227,
+    "gsm8k1": 419,
+    "samples1": 16,
+    "speed2": 93,
+    "contest1": 18459
+   },
+   "humaneval": {
+    "passed": 153,
+    "total": 164,
+    "ids": {
+     "HumanEval/0": true,
+     "HumanEval/1": true,
+     "HumanEval/2": true,
+     "HumanEval/3": true,
+     "HumanEval/4": true,
+     "HumanEval/5": true,
+     "HumanEval/6": true,
+     "HumanEval/7": true,
+     "HumanEval/8": true,
+     "HumanEval/9": true,
+     "HumanEval/10": true,
+     "HumanEval/11": true,
+     "HumanEval/12": true,
+     "HumanEval/13": true,
+     "HumanEval/14": true,
+     "HumanEval/15": true,
+     "HumanEval/16": true,
+     "HumanEval/17": true,
+     "HumanEval/18": true,
+     "HumanEval/19": true,
+     "HumanEval/20": true,
+     "HumanEval/21": true,
+     "HumanEval/22": true,
+     "HumanEval/23": true,
+     "HumanEval/24": true,
+     "HumanEval/25": true,
+     "HumanEval/26": true,
+     "HumanEval/27": true,
+     "HumanEval/28": true,
+     "HumanEval/29": true,
+     "HumanEval/30": true,
+     "HumanEval/31": true,
+     "HumanEval/32": false,
+     "HumanEval/33": true,
+     "HumanEval/34": true,
+     "HumanEval/35": true,
+     "HumanEval/36": true,
+     "HumanEval/37": true,
+     "HumanEval/38": true,
+     "HumanEval/39": true,
+     "HumanEval/40": true,
+     "HumanEval/41": true,
+     "HumanEval/42": true,
+     "HumanEval/43": true,
+     "HumanEval/44": true,
+     "HumanEval/45": true,
+     "HumanEval/46": true,
+     "HumanEval/47": true,
+     "HumanEval/48": true,
+     "HumanEval/49": true,
+     "HumanEval/50": true,
+     "HumanEval/51": true,
+     "HumanEval/52": true,
+     "HumanEval/53": true,
+     "HumanEval/54": true,
+     "HumanEval/55": true,
+     "HumanEval/56": true,
+     "HumanEval/57": true,
+     "HumanEval/58": true,
+     "HumanEval/59": true,
+     "HumanEval/60": true,
+     "HumanEval/61": true,
+     "HumanEval/62": true,
+     "HumanEval/63": true,
+     "HumanEval/64": true,
+     "HumanEval/65": true,
+     "HumanEval/66": true,
+     "HumanEval/67": true,
+     "HumanEval/68": true,
+     "HumanEval/69": true,
+     "HumanEval/70": true,
+     "HumanEval/71": true,
+     "HumanEval/72": true,
+     "HumanEval/73": true,
+     "HumanEval/74": true,
+     "HumanEval/75": false,
+     "HumanEval/76": true,
+     "HumanEval/77": true,
+     "HumanEval/78": true,
+     "HumanEval/79": true,
+     "HumanEval/80": true,
+     "HumanEval/81": true,
+     "HumanEval/82": true,
+     "HumanEval/83": true,
+     "HumanEval/84": true,
+     "HumanEval/85": true,
+     "HumanEval/86": true,
+     "HumanEval/87": true,
+     "HumanEval/88": true,
+     "HumanEval/89": true,
+     "HumanEval/90": true,
+     "HumanEval/91": false,
+     "HumanEval/92": true,
+     "HumanEval/93": false,
+     "HumanEval/94": true,
+     "HumanEval/95": true,
+     "HumanEval/96": true,
+     "HumanEval/97": false,
+     "HumanEval/98": true,
+     "HumanEval/99": true,
+     "HumanEval/100": true,
+     "HumanEval/101": false,
+     "HumanEval/102": true,
+     "HumanEval/103": true,
+     "HumanEval/104": true,
+     "HumanEval/105": true,
+     "HumanEval/106": true,
+     "HumanEval/107": true,
+     "HumanEval/108": false,
+     "HumanEval/109": true,
+     "HumanEval/110": true,
+     "HumanEval/111": true,
+     "HumanEval/112": true,
+     "HumanEval/113": true,
+     "HumanEval/114": true,
+     "HumanEval/115": true,
+     "HumanEval/116": true,
+     "HumanEval/117": true,
+     "HumanEval/118": true,
+     "HumanEval/119": true,
+     "HumanEval/120": false,
+     "HumanEval/121": true,
+     "HumanEval/122": true,
+     "HumanEval/123": true,
+     "HumanEval/124": true,
+     "HumanEval/125": true,
+     "HumanEval/126": true,
+     "HumanEval/127": false,
+     "HumanEval/128": true,
+     "HumanEval/129": true,
+     "HumanEval/130": true,
+     "HumanEval/131": true,
+     "HumanEval/132": false,
+     "HumanEval/133": true,
+     "HumanEval/134": true,
+     "HumanEval/135": true,
+     "HumanEval/136": true,
+     "HumanEval/137": true,
+     "HumanEval/138": true,
+     "HumanEval/139": true,
+     "HumanEval/140": true,
+     "HumanEval/141": true,
+     "HumanEval/142": true,
+     "HumanEval/143": true,
+     "HumanEval/144": true,
+     "HumanEval/145": false,
+     "HumanEval/146": true,
+     "HumanEval/147": true,
+     "HumanEval/148": true,
+     "HumanEval/149": true,
+     "HumanEval/150": true,
+     "HumanEval/151": true,
+     "HumanEval/152": true,
+     "HumanEval/153": true,
+     "HumanEval/154": true,
+     "HumanEval/155": true,
+     "HumanEval/156": true,
+     "HumanEval/157": true,
+     "HumanEval/158": true,
+     "HumanEval/159": true,
+     "HumanEval/160": true,
+     "HumanEval/161": true,
+     "HumanEval/162": true,
+     "HumanEval/163": true
+    }
+   },
+   "gsm8k": {
+    "correct": 244,
+    "total": 250,
+    "ids": {
+     "gsm8k-8": true,
+     "gsm8k-9": true,
+     "gsm8k-35": true,
+     "gsm8k-36": true,
+     "gsm8k-42": true,
+     "gsm8k-44": true,
+     "gsm8k-48": true,
+     "gsm8k-53": true,
+     "gsm8k-56": true,
+     "gsm8k-60": true,
+     "gsm8k-63": true,
+     "gsm8k-64": true,
+     "gsm8k-68": true,
+     "gsm8k-77": true,
+     "gsm8k-84": true,
+     "gsm8k-87": true,
+     "gsm8k-88": true,
+     "gsm8k-95": true,
+     "gsm8k-103": true,
+     "gsm8k-106": true,
+     "gsm8k-108": true,
+     "gsm8k-116": true,
+     "gsm8k-118": true,
+     "gsm8k-123": true,
+     "gsm8k-138": true,
+     "gsm8k-139": true,
+     "gsm8k-150": true,
+     "gsm8k-152": true,
+     "gsm8k-158": true,
+     "gsm8k-161": true,
+     "gsm8k-164": true,
+     "gsm8k-185": true,
+     "gsm8k-191": true,
+     "gsm8k-192": true,
+     "gsm8k-193": true,
+     "gsm8k-197": true,
+     "gsm8k-198": true,
+     "gsm8k-205": true,
+     "gsm8k-209": true,
+     "gsm8k-213": true,
+     "gsm8k-220": true,
+     "gsm8k-221": true,
+     "gsm8k-237": true,
+     "gsm8k-238": true,
+     "gsm8k-254": true,
+     "gsm8k-257": true,
+     "gsm8k-260": true,
+     "gsm8k-262": true,
+     "gsm8k-265": true,
+     "gsm8k-268": true,
+     "gsm8k-276": true,
+     "gsm8k-284": true,
+     "gsm8k-287": true,
+     "gsm8k-296": true,
+     "gsm8k-297": true,
+     "gsm8k-299": true,
+     "gsm8k-307": true,
+     "gsm8k-309": true,
+     "gsm8k-311": true,
+     "gsm8k-317": true,
+     "gsm8k-319": true,
+     "gsm8k-320": true,
+     "gsm8k-329": true,
+     "gsm8k-339": true,
+     "gsm8k-340": true,
+     "gsm8k-346": true,
+     "gsm8k-347": true,
+     "gsm8k-352": true,
+     "gsm8k-353": true,
+     "gsm8k-357": true,
+     "gsm8k-374": true,
+     "gsm8k-377": true,
+     "gsm8k-379": true,
+     "gsm8k-387": true,
+     "gsm8k-392": true,
+     "gsm8k-393": true,
+     "gsm8k-396": true,
+     "gsm8k-397": true,
+     "gsm8k-398": true,
+     "gsm8k-401": true,
+     "gsm8k-405": true,
+     "gsm8k-406": true,
+     "gsm8k-409": true,
+     "gsm8k-412": true,
+     "gsm8k-423": false,
+     "gsm8k-427": true,
+     "gsm8k-436": true,
+     "gsm8k-439": true,
+     "gsm8k-442": true,
+     "gsm8k-443": true,
+     "gsm8k-448": true,
+     "gsm8k-451": true,
+     "gsm8k-452": true,
+     "gsm8k-453": true,
+     "gsm8k-459": true,
+     "gsm8k-466": true,
+     "gsm8k-475": true,
+     "gsm8k-476": true,
+     "gsm8k-487": true,
+     "gsm8k-489": true,
+     "gsm8k-492": true,
+     "gsm8k-498": true,
+     "gsm8k-501": true,
+     "gsm8k-508": true,
+     "gsm8k-509": true,
+     "gsm8k-510": true,
+     "gsm8k-511": true,
+     "gsm8k-512": true,
+     "gsm8k-517": true,
+     "gsm8k-519": true,
+     "gsm8k-538": true,
+     "gsm8k-539": false,
+     "gsm8k-541": true,
+     "gsm8k-542": true,
+     "gsm8k-546": true,
+     "gsm8k-554": true,
+     "gsm8k-557": true,
+     "gsm8k-558": true,
+     "gsm8k-560": true,
+     "gsm8k-561": false,
+     "gsm8k-565": true,
+     "gsm8k-569": true,
+     "gsm8k-572": true,
+     "gsm8k-579": true,
+     "gsm8k-582": true,
+     "gsm8k-587": true,
+     "gsm8k-591": true,
+     "gsm8k-592": true,
+     "gsm8k-621": true,
+     "gsm8k-622": true,
+     "gsm8k-626": true,
+     "gsm8k-630": true,
+     "gsm8k-633": true,
+     "gsm8k-642": true,
+     "gsm8k-650": true,
+     "gsm8k-651": true,
+     "gsm8k-663": true,
+     "gsm8k-665": true,
+     "gsm8k-678": true,
+     "gsm8k-686": true,
+     "gsm8k-694": true,
+     "gsm8k-696": true,
+     "gsm8k-703": true,
+     "gsm8k-710": true,
+     "gsm8k-722": true,
+     "gsm8k-723": true,
+     "gsm8k-724": true,
+     "gsm8k-732": true,
+     "gsm8k-733": true,
+     "gsm8k-737": true,
+     "gsm8k-742": true,
+     "gsm8k-744": true,
+     "gsm8k-747": true,
+     "gsm8k-756": true,
+     "gsm8k-759": true,
+     "gsm8k-767": true,
+     "gsm8k-775": true,
+     "gsm8k-785": true,
+     "gsm8k-786": true,
+     "gsm8k-789": true,
+     "gsm8k-791": true,
+     "gsm8k-802": true,
+     "gsm8k-803": true,
+     "gsm8k-804": true,
+     "gsm8k-806": true,
+     "gsm8k-817": true,
+     "gsm8k-820": true,
+     "gsm8k-837": true,
+     "gsm8k-841": true,
+     "gsm8k-848": true,
+     "gsm8k-851": true,
+     "gsm8k-855": true,
+     "gsm8k-858": true,
+     "gsm8k-860": true,
+     "gsm8k-864": true,
+     "gsm8k-867": true,
+     "gsm8k-868": true,
+     "gsm8k-873": true,
+     "gsm8k-875": true,
+     "gsm8k-878": true,
+     "gsm8k-880": true,
+     "gsm8k-881": true,
+     "gsm8k-889": true,
+     "gsm8k-897": true,
+     "gsm8k-921": true,
+     "gsm8k-923": true,
+     "gsm8k-928": true,
+     "gsm8k-944": true,
+     "gsm8k-945": true,
+     "gsm8k-952": false,
+     "gsm8k-953": true,
+     "gsm8k-954": true,
+     "gsm8k-967": true,
+     "gsm8k-971": true,
+     "gsm8k-986": true,
+     "gsm8k-988": true,
+     "gsm8k-989": true,
+     "gsm8k-1001": true,
+     "gsm8k-1004": true,
+     "gsm8k-1018": true,
+     "gsm8k-1025": true,
+     "gsm8k-1027": true,
+     "gsm8k-1043": true,
+     "gsm8k-1058": true,
+     "gsm8k-1059": true,
+     "gsm8k-1063": true,
+     "gsm8k-1066": true,
+     "gsm8k-1067": false,
+     "gsm8k-1071": true,
+     "gsm8k-1075": true,
+     "gsm8k-1078": true,
+     "gsm8k-1081": true,
+     "gsm8k-1083": true,
+     "gsm8k-1089": true,
+     "gsm8k-1099": true,
+     "gsm8k-1103": true,
+     "gsm8k-1107": true,
+     "gsm8k-1109": true,
+     "gsm8k-1111": true,
+     "gsm8k-1114": true,
+     "gsm8k-1116": true,
+     "gsm8k-1119": true,
+     "gsm8k-1121": true,
+     "gsm8k-1132": true,
+     "gsm8k-1136": true,
+     "gsm8k-1145": true,
+     "gsm8k-1149": true,
+     "gsm8k-1151": true,
+     "gsm8k-1152": true,
+     "gsm8k-1190": true,
+     "gsm8k-1194": true,
+     "gsm8k-1208": true,
+     "gsm8k-1213": true,
+     "gsm8k-1233": true,
+     "gsm8k-1238": true,
+     "gsm8k-1247": true,
+     "gsm8k-1249": true,
+     "gsm8k-1250": true,
+     "gsm8k-1258": true,
+     "gsm8k-1262": true,
+     "gsm8k-1264": true,
+     "gsm8k-1267": true,
+     "gsm8k-1270": true,
+     "gsm8k-1281": true,
+     "gsm8k-1282": true,
+     "gsm8k-1290": true,
+     "gsm8k-1294": true,
+     "gsm8k-1309": false,
+     "gsm8k-1310": true,
+     "gsm8k-1311": true
+    }
+   },
+   "samples": {
+    "count": 6
+   },
+   "ppl": {
+    "ppl": 7.1902,
+    "ppl_err": 0.04888,
+    "file": "Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 512,
+    "chunks": "all"
+   },
+   "contest": {
+    "solved": 27,
+    "total": 47,
+    "by_difficulty": {
+     "medium": [
+      7,
+      13
+     ],
+     "hard": [
+      3,
+      13
+     ],
+     "easy": [
+      17,
+      21
+     ]
+    },
+    "tokens": 2543320,
+    "minutes": 306.9,
+    "cut_off": 13,
+    "ids": {
+     "bapc2026-A-alternatingbranchcutting": true,
+     "bapc2026-C-circadianrhythm": false,
+     "bapc2026-D-discception": true,
+     "bapc2026-E-endurtakamig": false,
+     "bapc2026-F-flippincards": false,
+     "bapc2026-G-graphtheftauto": true,
+     "bapc2026-I-irritatinginterruptionii": true,
+     "bapc2026-J-juxtaposort": false,
+     "bapc2026-K-kaktuskourse": false,
+     "bapc2026-L-letterlottery": false,
+     "bapc2026-M-memorymanagement": true,
+     "dapc2026-A-ambagaata": false,
+     "dapc2026-B-buttercheeseandeggs": true,
+     "dapc2026-C-chaoticcrossing": true,
+     "dapc2026-D-diceydecision": true,
+     "dapc2026-E-exhaustedeconomist": true,
+     "dapc2026-F-footballforecast": true,
+     "dapc2026-G-grabbinggoods": false,
+     "dapc2026-H-handingover": false,
+     "dapc2026-I-irritatinginterruptioni": false,
+     "dapc2026-J-joyfuljogging": true,
+     "dapc2026-K-khoikhoidralinpome": false,
+     "dapc2026-M-manicceramic": true,
+     "nwerc2026-A-autobahn": true,
+     "nwerc2026-B-branchmanager": true,
+     "nwerc2026-C-castingspells": false,
+     "nwerc2026-D-dbadventures": true,
+     "nwerc2026-E-explosiveexperiment": true,
+     "nwerc2026-F-fightingfoodwaste": false,
+     "nwerc2026-G-germanbureaucracy": true,
+     "nwerc2026-H-haveyoubeen": true,
+     "nwerc2026-J-journeyingcontestantproblem": false,
+     "nwerc2026-K-karlsruhecommute": true,
+     "nwerc2026-L-longshot": false,
+     "ukiepc2026-A-austere": true,
+     "ukiepc2026-B-bustblasting": true,
+     "ukiepc2026-C-cryptlet": true,
+     "ukiepc2026-D-dire": false,
+     "ukiepc2026-E-elderberry": false,
+     "ukiepc2026-F-footnotes": true,
+     "ukiepc2026-G-gloucester": true,
+     "ukiepc2026-H-hoptimization": true,
+     "ukiepc2026-I-inverse": true,
+     "ukiepc2026-J-jammer": false,
+     "ukiepc2026-K-kiltpaint": false,
+     "ukiepc2026-L-lawnstripes": false,
+     "ukiepc2026-M-midclocking": true
+    }
+   }
+  },
+  "2bit-stock": {
+   "load_s": 39.6,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.776718139648438,
+     "ttft_short_ms": [
+      195.19235310144722,
+      178.77316707745194,
+      165.14171194285154
+     ],
+     "gen_tok_s": [
+      183.00128444441987,
+      158.8693887811095,
+      183.79602045232505,
+      180.0632307194327,
+      199.40394360841682,
+      160.27290972878515,
+      187.26002813993645,
+      178.88661896741246,
+      198.9823410717866,
+      154.97252269925966,
+      192.11596959047444,
+      171.0452562976398
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 34617,
+      "gen_tok_s": 177.48505069763414,
+      "read_tokens": 429,
+      "read_ms": 1462,
+      "read_tok_s": 293.43365253077974
+     },
+     "gen_vram_peak_gib": 15.77740478515625,
+     "gen_power_avg_w": 261.6166666666667,
+     "gen_power_peak_w": 272.0,
+     "gen_busy_avg_pct": 99.5,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1883.7120697586072,
+        1935.9948812204564,
+        2011.6512820958644
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 38,
+        "gen_tok_s": 78.94736842105263,
+        "read_tokens": 1668,
+        "read_ms": 810,
+        "read_tok_s": 2059.259259259259
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3287.905806896979,
+        3347.7088456498477,
+        3311.1993671326672
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 39,
+        "gen_tok_s": 76.92307692307693,
+        "read_tokens": 11307,
+        "read_ms": 3339,
+        "read_tok_s": 3386.3432165318955
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4576.281125180144,
+        4709.430276304761,
+        4692.094183539277
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 39,
+        "gen_tok_s": 76.92307692307693,
+        "read_tokens": 93543,
+        "read_ms": 19920,
+        "read_tok_s": 4695.933734939759
+       }
+      }
+     },
+     "vram_peak_gib": 15.84732437133789
+    },
+    {
+     "vram_loaded_gib": 15.70395278930664,
+     "ttft_short_ms": [
+      166.3849321193993,
+      172.6047231350094,
+      158.03250088356435
+     ],
+     "gen_tok_s": [
+      194.9321374414315,
+      154.416355411951,
+      195.25538805885606,
+      179.46653353373472,
+      197.08626805245493,
+      160.2428496343223,
+      194.431235707757,
+      181.22098108093874,
+      198.26780618687354,
+      156.55420309127015,
+      195.47806439536916,
+      169.98876972681012
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 34227,
+      "gen_tok_s": 179.5074064335174,
+      "read_tokens": 429,
+      "read_ms": 1460,
+      "read_tok_s": 293.83561643835617
+     },
+     "gen_vram_peak_gib": 15.704631805419922,
+     "gen_power_avg_w": 261.60674157303373,
+     "gen_power_peak_w": 279.0,
+     "gen_busy_avg_pct": 99.24719101123596,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1971.6401141253455,
+        2002.9387724175754,
+        1980.2973669118824
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 38,
+        "gen_tok_s": 78.94736842105263,
+        "read_tokens": 1668,
+        "read_ms": 792,
+        "read_tok_s": 2106.060606060606
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3334.2879683403394,
+        3314.352213256084,
+        3337.0522151762575
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 39,
+        "gen_tok_s": 76.92307692307693,
+        "read_tokens": 11307,
+        "read_ms": 3325,
+        "read_tok_s": 3400.601503759399
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4701.996415372378,
+        4683.38998227523,
+        4664.871142759389
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 39,
+        "gen_tok_s": 76.92307692307693,
+        "read_tokens": 93543,
+        "read_ms": 19817,
+        "read_tok_s": 4720.341121259525
+       }
+      }
+     },
+     "vram_peak_gib": 15.774574279785156
+    }
+   ],
+   "stage_s": {
+    "speed1": 66,
+    "humaneval1": 173,
+    "gsm8k1": 374,
+    "speed2": 65
+   },
+   "humaneval": {
+    "passed": 151,
+    "total": 164,
+    "ids": {
+     "HumanEval/0": true,
+     "HumanEval/1": true,
+     "HumanEval/2": true,
+     "HumanEval/3": true,
+     "HumanEval/4": true,
+     "HumanEval/5": true,
+     "HumanEval/6": true,
+     "HumanEval/7": true,
+     "HumanEval/8": true,
+     "HumanEval/9": false,
+     "HumanEval/10": true,
+     "HumanEval/11": true,
+     "HumanEval/12": true,
+     "HumanEval/13": true,
+     "HumanEval/14": true,
+     "HumanEval/15": true,
+     "HumanEval/16": true,
+     "HumanEval/17": true,
+     "HumanEval/18": true,
+     "HumanEval/19": true,
+     "HumanEval/20": true,
+     "HumanEval/21": true,
+     "HumanEval/22": true,
+     "HumanEval/23": true,
+     "HumanEval/24": true,
+     "HumanEval/25": true,
+     "HumanEval/26": true,
+     "HumanEval/27": true,
+     "HumanEval/28": true,
+     "HumanEval/29": true,
+     "HumanEval/30": true,
+     "HumanEval/31": true,
+     "HumanEval/32": true,
+     "HumanEval/33": true,
+     "HumanEval/34": true,
+     "HumanEval/35": true,
+     "HumanEval/36": true,
+     "HumanEval/37": true,
+     "HumanEval/38": true,
+     "HumanEval/39": true,
+     "HumanEval/40": true,
+     "HumanEval/41": true,
+     "HumanEval/42": true,
+     "HumanEval/43": true,
+     "HumanEval/44": true,
+     "HumanEval/45": true,
+     "HumanEval/46": true,
+     "HumanEval/47": true,
+     "HumanEval/48": true,
+     "HumanEval/49": true,
+     "HumanEval/50": true,
+     "HumanEval/51": true,
+     "HumanEval/52": true,
+     "HumanEval/53": true,
+     "HumanEval/54": true,
+     "HumanEval/55": true,
+     "HumanEval/56": true,
+     "HumanEval/57": true,
+     "HumanEval/58": true,
+     "HumanEval/59": true,
+     "HumanEval/60": true,
+     "HumanEval/61": true,
+     "HumanEval/62": true,
+     "HumanEval/63": true,
+     "HumanEval/64": true,
+     "HumanEval/65": true,
+     "HumanEval/66": true,
+     "HumanEval/67": true,
+     "HumanEval/68": true,
+     "HumanEval/69": true,
+     "HumanEval/70": true,
+     "HumanEval/71": true,
+     "HumanEval/72": true,
+     "HumanEval/73": true,
+     "HumanEval/74": true,
+     "HumanEval/75": false,
+     "HumanEval/76": true,
+     "HumanEval/77": true,
+     "HumanEval/78": true,
+     "HumanEval/79": true,
+     "HumanEval/80": true,
+     "HumanEval/81": true,
+     "HumanEval/82": true,
+     "HumanEval/83": true,
+     "HumanEval/84": true,
+     "HumanEval/85": true,
+     "HumanEval/86": true,
+     "HumanEval/87": true,
+     "HumanEval/88": true,
+     "HumanEval/89": true,
+     "HumanEval/90": true,
+     "HumanEval/91": false,
+     "HumanEval/92": true,
+     "HumanEval/93": true,
+     "HumanEval/94": true,
+     "HumanEval/95": true,
+     "HumanEval/96": true,
+     "HumanEval/97": false,
+     "HumanEval/98": true,
+     "HumanEval/99": true,
+     "HumanEval/100": true,
+     "HumanEval/101": false,
+     "HumanEval/102": true,
+     "HumanEval/103": true,
+     "HumanEval/104": true,
+     "HumanEval/105": true,
+     "HumanEval/106": true,
+     "HumanEval/107": true,
+     "HumanEval/108": false,
+     "HumanEval/109": true,
+     "HumanEval/110": true,
+     "HumanEval/111": true,
+     "HumanEval/112": true,
+     "HumanEval/113": true,
+     "HumanEval/114": true,
+     "HumanEval/115": true,
+     "HumanEval/116": true,
+     "HumanEval/117": true,
+     "HumanEval/118": true,
+     "HumanEval/119": false,
+     "HumanEval/120": false,
+     "HumanEval/121": true,
+     "HumanEval/122": true,
+     "HumanEval/123": true,
+     "HumanEval/124": true,
+     "HumanEval/125": true,
+     "HumanEval/126": false,
+     "HumanEval/127": false,
+     "HumanEval/128": true,
+     "HumanEval/129": true,
+     "HumanEval/130": false,
+     "HumanEval/131": true,
+     "HumanEval/132": false,
+     "HumanEval/133": true,
+     "HumanEval/134": true,
+     "HumanEval/135": true,
+     "HumanEval/136": true,
+     "HumanEval/137": true,
+     "HumanEval/138": true,
+     "HumanEval/139": true,
+     "HumanEval/140": true,
+     "HumanEval/141": true,
+     "HumanEval/142": true,
+     "HumanEval/143": true,
+     "HumanEval/144": true,
+     "HumanEval/145": false,
+     "HumanEval/146": true,
+     "HumanEval/147": true,
+     "HumanEval/148": true,
+     "HumanEval/149": true,
+     "HumanEval/150": true,
+     "HumanEval/151": true,
+     "HumanEval/152": true,
+     "HumanEval/153": true,
+     "HumanEval/154": true,
+     "HumanEval/155": true,
+     "HumanEval/156": true,
+     "HumanEval/157": true,
+     "HumanEval/158": true,
+     "HumanEval/159": true,
+     "HumanEval/160": true,
+     "HumanEval/161": true,
+     "HumanEval/162": true,
+     "HumanEval/163": true
+    }
+   },
+   "gsm8k": {
+    "correct": 244,
+    "total": 250,
+    "ids": {
+     "gsm8k-8": true,
+     "gsm8k-9": true,
+     "gsm8k-35": true,
+     "gsm8k-36": true,
+     "gsm8k-42": true,
+     "gsm8k-44": true,
+     "gsm8k-48": true,
+     "gsm8k-53": true,
+     "gsm8k-56": true,
+     "gsm8k-60": true,
+     "gsm8k-63": true,
+     "gsm8k-64": true,
+     "gsm8k-68": true,
+     "gsm8k-77": true,
+     "gsm8k-84": true,
+     "gsm8k-87": true,
+     "gsm8k-88": true,
+     "gsm8k-95": true,
+     "gsm8k-103": true,
+     "gsm8k-106": true,
+     "gsm8k-108": true,
+     "gsm8k-116": true,
+     "gsm8k-118": true,
+     "gsm8k-123": true,
+     "gsm8k-138": true,
+     "gsm8k-139": false,
+     "gsm8k-150": true,
+     "gsm8k-152": true,
+     "gsm8k-158": true,
+     "gsm8k-161": true,
+     "gsm8k-164": true,
+     "gsm8k-185": true,
+     "gsm8k-191": true,
+     "gsm8k-192": true,
+     "gsm8k-193": true,
+     "gsm8k-197": true,
+     "gsm8k-198": true,
+     "gsm8k-205": true,
+     "gsm8k-209": true,
+     "gsm8k-213": true,
+     "gsm8k-220": true,
+     "gsm8k-221": true,
+     "gsm8k-237": true,
+     "gsm8k-238": true,
+     "gsm8k-254": true,
+     "gsm8k-257": true,
+     "gsm8k-260": true,
+     "gsm8k-262": true,
+     "gsm8k-265": true,
+     "gsm8k-268": true,
+     "gsm8k-276": true,
+     "gsm8k-284": true,
+     "gsm8k-287": true,
+     "gsm8k-296": true,
+     "gsm8k-297": true,
+     "gsm8k-299": true,
+     "gsm8k-307": true,
+     "gsm8k-309": true,
+     "gsm8k-311": true,
+     "gsm8k-317": true,
+     "gsm8k-319": true,
+     "gsm8k-320": true,
+     "gsm8k-329": true,
+     "gsm8k-339": true,
+     "gsm8k-340": true,
+     "gsm8k-346": true,
+     "gsm8k-347": true,
+     "gsm8k-352": true,
+     "gsm8k-353": true,
+     "gsm8k-357": true,
+     "gsm8k-374": true,
+     "gsm8k-377": true,
+     "gsm8k-379": true,
+     "gsm8k-387": true,
+     "gsm8k-392": true,
+     "gsm8k-393": true,
+     "gsm8k-396": true,
+     "gsm8k-397": true,
+     "gsm8k-398": true,
+     "gsm8k-401": true,
+     "gsm8k-405": true,
+     "gsm8k-406": true,
+     "gsm8k-409": true,
+     "gsm8k-412": true,
+     "gsm8k-423": false,
+     "gsm8k-427": true,
+     "gsm8k-436": true,
+     "gsm8k-439": true,
+     "gsm8k-442": true,
+     "gsm8k-443": true,
+     "gsm8k-448": true,
+     "gsm8k-451": true,
+     "gsm8k-452": true,
+     "gsm8k-453": true,
+     "gsm8k-459": true,
+     "gsm8k-466": false,
+     "gsm8k-475": true,
+     "gsm8k-476": true,
+     "gsm8k-487": true,
+     "gsm8k-489": true,
+     "gsm8k-492": true,
+     "gsm8k-498": true,
+     "gsm8k-501": true,
+     "gsm8k-508": true,
+     "gsm8k-509": true,
+     "gsm8k-510": true,
+     "gsm8k-511": true,
+     "gsm8k-512": true,
+     "gsm8k-517": true,
+     "gsm8k-519": true,
+     "gsm8k-538": true,
+     "gsm8k-539": true,
+     "gsm8k-541": true,
+     "gsm8k-542": true,
+     "gsm8k-546": true,
+     "gsm8k-554": true,
+     "gsm8k-557": true,
+     "gsm8k-558": true,
+     "gsm8k-560": true,
+     "gsm8k-561": false,
+     "gsm8k-565": true,
+     "gsm8k-569": true,
+     "gsm8k-572": true,
+     "gsm8k-579": true,
+     "gsm8k-582": true,
+     "gsm8k-587": true,
+     "gsm8k-591": true,
+     "gsm8k-592": true,
+     "gsm8k-621": true,
+     "gsm8k-622": true,
+     "gsm8k-626": true,
+     "gsm8k-630": true,
+     "gsm8k-633": true,
+     "gsm8k-642": true,
+     "gsm8k-650": true,
+     "gsm8k-651": true,
+     "gsm8k-663": true,
+     "gsm8k-665": true,
+     "gsm8k-678": true,
+     "gsm8k-686": true,
+     "gsm8k-694": true,
+     "gsm8k-696": true,
+     "gsm8k-703": true,
+     "gsm8k-710": true,
+     "gsm8k-722": true,
+     "gsm8k-723": true,
+     "gsm8k-724": true,
+     "gsm8k-732": true,
+     "gsm8k-733": true,
+     "gsm8k-737": true,
+     "gsm8k-742": true,
+     "gsm8k-744": true,
+     "gsm8k-747": true,
+     "gsm8k-756": true,
+     "gsm8k-759": true,
+     "gsm8k-767": true,
+     "gsm8k-775": true,
+     "gsm8k-785": true,
+     "gsm8k-786": true,
+     "gsm8k-789": true,
+     "gsm8k-791": true,
+     "gsm8k-802": true,
+     "gsm8k-803": true,
+     "gsm8k-804": true,
+     "gsm8k-806": true,
+     "gsm8k-817": true,
+     "gsm8k-820": true,
+     "gsm8k-837": true,
+     "gsm8k-841": true,
+     "gsm8k-848": true,
+     "gsm8k-851": true,
+     "gsm8k-855": true,
+     "gsm8k-858": true,
+     "gsm8k-860": true,
+     "gsm8k-864": true,
+     "gsm8k-867": true,
+     "gsm8k-868": true,
+     "gsm8k-873": true,
+     "gsm8k-875": true,
+     "gsm8k-878": true,
+     "gsm8k-880": true,
+     "gsm8k-881": true,
+     "gsm8k-889": true,
+     "gsm8k-897": true,
+     "gsm8k-921": true,
+     "gsm8k-923": true,
+     "gsm8k-928": true,
+     "gsm8k-944": true,
+     "gsm8k-945": true,
+     "gsm8k-952": false,
+     "gsm8k-953": true,
+     "gsm8k-954": true,
+     "gsm8k-967": true,
+     "gsm8k-971": true,
+     "gsm8k-986": true,
+     "gsm8k-988": true,
+     "gsm8k-989": true,
+     "gsm8k-1001": true,
+     "gsm8k-1004": true,
+     "gsm8k-1018": true,
+     "gsm8k-1025": true,
+     "gsm8k-1027": true,
+     "gsm8k-1043": true,
+     "gsm8k-1058": true,
+     "gsm8k-1059": true,
+     "gsm8k-1063": true,
+     "gsm8k-1066": true,
+     "gsm8k-1067": true,
+     "gsm8k-1071": true,
+     "gsm8k-1075": true,
+     "gsm8k-1078": true,
+     "gsm8k-1081": true,
+     "gsm8k-1083": true,
+     "gsm8k-1089": true,
+     "gsm8k-1099": true,
+     "gsm8k-1103": true,
+     "gsm8k-1107": true,
+     "gsm8k-1109": true,
+     "gsm8k-1111": true,
+     "gsm8k-1114": true,
+     "gsm8k-1116": true,
+     "gsm8k-1119": true,
+     "gsm8k-1121": true,
+     "gsm8k-1132": true,
+     "gsm8k-1136": true,
+     "gsm8k-1145": true,
+     "gsm8k-1149": true,
+     "gsm8k-1151": true,
+     "gsm8k-1152": true,
+     "gsm8k-1190": true,
+     "gsm8k-1194": true,
+     "gsm8k-1208": true,
+     "gsm8k-1213": true,
+     "gsm8k-1233": true,
+     "gsm8k-1238": true,
+     "gsm8k-1247": true,
+     "gsm8k-1249": true,
+     "gsm8k-1250": true,
+     "gsm8k-1258": true,
+     "gsm8k-1262": true,
+     "gsm8k-1264": true,
+     "gsm8k-1267": true,
+     "gsm8k-1270": true,
+     "gsm8k-1281": true,
+     "gsm8k-1282": true,
+     "gsm8k-1290": true,
+     "gsm8k-1294": true,
+     "gsm8k-1309": false,
+     "gsm8k-1310": true,
+     "gsm8k-1311": true
+    }
+   }
+  },
+  "2bit-stock-tuned": {
+   "load_s": 15.4,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.889873504638672,
+     "ttft_short_ms": [
+      122.30260600335896,
+      116.22646008618176,
+      115.98973697982728
+     ],
+     "gen_tok_s": [
+      309.83687683617615,
+      188.76072701666683,
+      273.81978881430854,
+      234.76819323550507,
+      307.57432138872616,
+      187.31196029549838,
+      272.94515982064195,
+      233.69505849316286,
+      306.4384798918751,
+      186.8615529118934,
+      272.40417482679663,
+      232.976364701069
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 25422,
+      "gen_tok_s": 241.6804342695303,
+      "read_tokens": 429,
+      "read_ms": 1130,
+      "read_tok_s": 379.646017699115
+     },
+     "gen_vram_peak_gib": 15.889873504638672,
+     "gen_power_avg_w": 301.8646616541353,
+     "gen_power_peak_w": 334.0,
+     "gen_busy_avg_pct": 99.03007518796993,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2200.6000681420637,
+        2207.9496803250963,
+        2199.0237780020807
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 1668,
+        "read_ms": 725,
+        "read_tok_s": 2300.689655172414
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3542.951256576998,
+        3496.357026566247,
+        3508.602200236296
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3172,
+        "read_tok_s": 3564.627994955864
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4651.240708964539,
+        4642.071114826956,
+        4628.901092908932
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 20041,
+        "read_tok_s": 4667.581458011077
+       }
+      }
+     },
+     "vram_peak_gib": 15.889873504638672
+    },
+    {
+     "vram_loaded_gib": 15.889671325683594,
+     "ttft_short_ms": [
+      117.90735879912972,
+      115.45969592407346,
+      115.5735650099814
+     ],
+     "gen_tok_s": [
+      310.60228917806086,
+      188.85485693716015,
+      272.65789671619905,
+      235.49688580805463,
+      308.30852188989746,
+      187.29880249097485,
+      269.4658007745627,
+      233.47887873744253,
+      306.64267781763476,
+      186.97839204613226,
+      272.5602195465569,
+      233.47880705535738
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 25430,
+      "gen_tok_s": 241.6044042469524,
+      "read_tokens": 429,
+      "read_ms": 1126,
+      "read_tok_s": 380.9946714031972
+     },
+     "gen_vram_peak_gib": 15.889671325683594,
+     "gen_power_avg_w": 301.05263157894734,
+     "gen_power_peak_w": 321.0,
+     "gen_busy_avg_pct": 99.18045112781955,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2209.0587489384197,
+        2199.4566240796403,
+        2067.18860326618
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 1668,
+        "read_ms": 740,
+        "read_tok_s": 2254.054054054054
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3565.7187961221052,
+        3448.3260470149635,
+        3391.8842786238715
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3218,
+        "read_tok_s": 3513.6730888750776
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4651.739752523328,
+        4513.362451624955,
+        4638.392255438387
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 20217,
+        "read_tok_s": 4626.947618341
+       }
+      }
+     },
+     "vram_peak_gib": 15.889671325683594
+    }
+   ],
+   "stage_s": {
+    "speed1": 56,
+    "speed2": 56
+   }
+  },
+  "2bit-v0.2.42b": {
+   "load_s": 14.4,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.910755157470703,
+     "ttft_short_ms": [
+      130.29830600135028,
+      128.23598505929112,
+      127.68027000129223
+     ],
+     "gen_tok_s": [
+      265.1296166497906,
+      184.8147286306251,
+      256.3760113271903,
+      213.3632759248252,
+      262.91436738063175,
+      183.55910040178435,
+      259.17818619322867,
+      211.10665074481525,
+      261.1676291676236,
+      183.07207296275814,
+      258.9003198862677,
+      211.6283180090064
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 27436,
+      "gen_tok_s": 223.93934975944015,
+      "read_tokens": 429,
+      "read_ms": 1186,
+      "read_tok_s": 361.72006745362563
+     },
+     "gen_vram_peak_gib": 15.91170883178711,
+     "gen_power_avg_w": 286.76223776223776,
+     "gen_power_peak_w": 299.0,
+     "gen_busy_avg_pct": 99.16083916083916,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2227.6595533294308,
+        2230.177654720421,
+        2226.5683648695017
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 1668,
+        "read_ms": 712,
+        "read_tok_s": 2342.696629213483
+       }
+      },
+      "4096": {
+       "tok_s": [
+        4031.6588479549746,
+        3704.3512143299868,
+        3605.967350385898
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 2952,
+        "read_tok_s": 3830.284552845528
+       }
+      },
+      "32768": {
+       "tok_s": [
+        5229.374800084986,
+        5204.216041148995,
+        5190.936227355082
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 17841,
+        "read_tok_s": 5243.147805616277
+       }
+      }
+     },
+     "vram_peak_gib": 15.91170883178711
+    },
+    {
+     "vram_loaded_gib": 15.910442352294922,
+     "ttft_short_ms": [
+      128.6053559742868,
+      127.27420986630023,
+      127.11618398316205
+     ],
+     "gen_tok_s": [
+      264.9227344849458,
+      185.3695760555316,
+      257.0072930393198,
+      214.09581230682778,
+      263.8111757561645,
+      184.7064639721235,
+      260.41016490419725,
+      212.1494376832205,
+      261.9578886869884,
+      183.45800163580822,
+      259.4941005014314,
+      212.2965297435251
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 27348,
+      "gen_tok_s": 224.65993856954805,
+      "read_tokens": 429,
+      "read_ms": 1183,
+      "read_tok_s": 362.6373626373626
+     },
+     "gen_vram_peak_gib": 15.911392211914062,
+     "gen_power_avg_w": 286.1468531468532,
+     "gen_power_peak_w": 298.0,
+     "gen_busy_avg_pct": 99.38461538461539,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2233.1946173669044,
+        2239.5601422596033,
+        2239.753096649512
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 1668,
+        "read_ms": 711,
+        "read_tok_s": 2345.991561181435
+       }
+      },
+      "4096": {
+       "tok_s": [
+        4057.156506536631,
+        4021.3313477928355,
+        4014.4997589871446
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 2760,
+        "read_tok_s": 4096.739130434782
+       }
+      },
+      "32768": {
+       "tok_s": [
+        5232.102266685252,
+        5214.980595798762,
+        5045.471918081555
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 17996,
+        "read_tok_s": 5197.988441875973
+       }
+      }
+     },
+     "vram_peak_gib": 15.911392211914062
+    }
+   ],
+   "stage_s": {
+    "speed1": 55,
+    "speed2": 55
+   }
+  },
+  "2bit-v0.2.42n": {
+   "load_s": 14.7,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.905998229980469,
+     "ttft_short_ms": [
+      126.79726886563003,
+      120.37063902243972,
+      121.32495711557567
+     ],
+     "gen_tok_s": [
+      279.62676690881807,
+      187.0731504175864,
+      267.1519013923892,
+      240.2259621384451,
+      278.4398605711777,
+      185.76459684252563,
+      264.75687958382844,
+      238.32601978037596,
+      276.9175130923079,
+      185.00143439135968,
+      264.01516482694154,
+      238.2124537698208
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 26040,
+      "gen_tok_s": 235.9447004608295,
+      "read_tokens": 429,
+      "read_ms": 1130,
+      "read_tok_s": 379.646017699115
+     },
+     "gen_vram_peak_gib": 15.906806945800781,
+     "gen_power_avg_w": 296.00735294117646,
+     "gen_power_peak_w": 307.0,
+     "gen_busy_avg_pct": 99.13235294117646,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2224.629089495956,
+        2269.453866412486,
+        2258.7495962355747
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 1668,
+        "read_ms": 708,
+        "read_tok_s": 2355.9322033898306
+       }
+      },
+      "4096": {
+       "tok_s": [
+        4008.0380804135652,
+        4026.3874071060122,
+        4026.596678596192
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 11307,
+        "read_ms": 2769,
+        "read_tok_s": 4083.423618634886
+       }
+      },
+      "32768": {
+       "tok_s": [
+        5216.179956911401,
+        4836.278761404229,
+        4821.644008554392
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 18766,
+        "read_tok_s": 4984.706383885751
+       }
+      }
+     },
+     "vram_peak_gib": 15.906806945800781
+    },
+    {
+     "vram_loaded_gib": 15.908977508544922,
+     "ttft_short_ms": [
+      125.87962113320827,
+      120.58026506565511,
+      120.49364694394171
+     ],
+     "gen_tok_s": [
+      279.9928590476129,
+      187.14147551430938,
+      267.16294074510546,
+      240.22201858040486,
+      278.2570368053816,
+      185.59985469982527,
+      264.25634115768213,
+      237.78063996313563,
+      276.4295739701813,
+      188.62526668795445,
+      264.1035235385723,
+      238.54638097277038
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 25997,
+      "gen_tok_s": 236.33496172635304,
+      "read_tokens": 429,
+      "read_ms": 1210,
+      "read_tok_s": 354.54545454545456
+     },
+     "gen_vram_peak_gib": 15.909793853759766,
+     "gen_power_avg_w": 295.29411764705884,
+     "gen_power_peak_w": 308.0,
+     "gen_busy_avg_pct": 99.1470588235294,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2262.5866241606677,
+        2220.563447419749,
+        2096.8795703584838
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 1668,
+        "read_ms": 729,
+        "read_tok_s": 2288.065843621399
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3622.6557047379288,
+        3907.3353685761126,
+        3988.063544418594
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 11307,
+        "read_ms": 2908,
+        "read_tok_s": 3888.239339752407
+       }
+      },
+      "32768": {
+       "tok_s": [
+        5215.368563855773,
+        4765.806884815901,
+        4801.247182871995
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 18871,
+        "read_tok_s": 4956.971013724763
+       }
+      }
+     },
+     "vram_peak_gib": 15.909793853759766
+    }
+   ],
+   "stage_s": {
+    "speed1": 55,
+    "speed2": 55
+   }
+  },
+  "2bit-v0.2.42d": {
+   "load_s": 14.9,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.889236450195312,
+     "ttft_short_ms": [
+      115.27984798885882,
+      109.50066987425089,
+      115.61003304086626
+     ],
+     "gen_tok_s": [
+      321.5055348075826,
+      198.36408241472282,
+      293.0439227448935,
+      252.11387044884444,
+      323.29921022370723,
+      198.19471539242997,
+      288.4602830826457,
+      250.8063026156667,
+      322.30621568342605,
+      197.26263283244904,
+      289.72105764182044,
+      249.26376788861654
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 23993,
+      "gen_tok_s": 256.0746884507982,
+      "read_tokens": 429,
+      "read_ms": 1125,
+      "read_tok_s": 381.33333333333337
+     },
+     "gen_vram_peak_gib": 15.889236450195312,
+     "gen_power_avg_w": 300.3888888888889,
+     "gen_power_peak_w": 322.0,
+     "gen_busy_avg_pct": 98.92063492063492,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2202.3898671100087,
+        2210.69095030695,
+        2211.2587894400367
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 1668,
+        "read_ms": 724,
+        "read_tok_s": 2303.867403314917
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3597.09869286538,
+        3520.397094303683,
+        3527.4303887036863
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3144,
+        "read_tok_s": 3596.3740458015263
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4682.889327333576,
+        4672.456213068831,
+        4663.115656756546
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 19903,
+        "read_tok_s": 4699.944731949957
+       }
+      }
+     },
+     "vram_peak_gib": 15.889236450195312
+    },
+    {
+     "vram_loaded_gib": 15.890480041503906,
+     "ttft_short_ms": [
+      110.04310101270676,
+      110.27743900194764,
+      109.4297100789845
+     ],
+     "gen_tok_s": [
+      321.91300948636473,
+      199.0613527930809,
+      292.9074854478962,
+      251.81224170559855,
+      322.8815448316392,
+      197.80535224979113,
+      290.5458167108521,
+      250.4779577862557,
+      321.7254577898228,
+      197.1685041676306,
+      289.61602716626925,
+      250.15379758140517
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 23980,
+      "gen_tok_s": 256.2135112593828,
+      "read_tokens": 429,
+      "read_ms": 1064,
+      "read_tok_s": 403.1954887218045
+     },
+     "gen_vram_peak_gib": 15.890480041503906,
+     "gen_power_avg_w": 302.432,
+     "gen_power_peak_w": 319.0,
+     "gen_busy_avg_pct": 99.168,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2121.339400860424,
+        2223.5413806146016,
+        2209.8137643351806
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 1668,
+        "read_ms": 731,
+        "read_tok_s": 2281.8057455540356
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3594.579461769515,
+        3272.445012277196,
+        3464.90239125783
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3245,
+        "read_tok_s": 3484.437596302003
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4696.160818350494,
+        4669.484086459421,
+        4520.321190747716
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 20094,
+        "read_tok_s": 4655.27022991938
+       }
+      }
+     },
+     "vram_peak_gib": 15.890480041503906
+    }
+   ],
+   "stage_s": {
+    "speed1": 54,
+    "speed2": 54
+   }
+  },
+  "2bit-v0.2.42r": {
+   "load_s": 14.7,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.875072479248047,
+     "ttft_short_ms": [
+      92.02955919317901,
+      90.95252095721662,
+      86.65892900899053
+     ],
+     "gen_tok_s": [
+      382.3418391921358,
+      204.16054507554938,
+      311.44849546941117,
+      275.3776667914702,
+      383.0451043582996,
+      204.0092977975772,
+      311.2174159667806,
+      274.83927724769154,
+      391.2520015692221,
+      203.15264559394177,
+      308.3175974652221,
+      274.3820873307206
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 22118,
+      "gen_tok_s": 277.78280133827656,
+      "read_tokens": 429,
+      "read_ms": 822,
+      "read_tok_s": 521.8978102189781
+     },
+     "gen_vram_peak_gib": 15.875072479248047,
+     "gen_power_avg_w": 289.7391304347826,
+     "gen_power_peak_w": 312.0,
+     "gen_busy_avg_pct": 99.36521739130434,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2135.2238493535556,
+        2232.0194935162235,
+        2228.0263559642863
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 26,
+        "gen_tok_s": 115.38461538461539,
+        "read_tokens": 1668,
+        "read_ms": 725,
+        "read_tok_s": 2300.689655172414
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3590.85498023653,
+        3392.6428510817864,
+        3542.2535227996927
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3181,
+        "read_tok_s": 3554.5425966677144
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4690.604046815051,
+        4668.765223402593,
+        4636.281081727471
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 19934,
+        "read_tok_s": 4692.635697802749
+       }
+      }
+     },
+     "vram_peak_gib": 15.875072479248047
+    },
+    {
+     "vram_loaded_gib": 15.874992370605469,
+     "ttft_short_ms": [
+      91.09064820222557,
+      89.61533382534981,
+      86.09057799912989
+     ],
+     "gen_tok_s": [
+      380.7022937056408,
+      204.25872902180618,
+      311.9098470001997,
+      275.36868722395906,
+      392.0791756786697,
+      203.78207342796628,
+      310.40903069806643,
+      274.879075882601,
+      390.74374253366625,
+      203.31283211990336,
+      308.08296728492996,
+      274.4919876509494
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 22097,
+      "gen_tok_s": 278.04679368240033,
+      "read_tokens": 429,
+      "read_ms": 818,
+      "read_tok_s": 524.4498777506112
+     },
+     "gen_vram_peak_gib": 15.874992370605469,
+     "gen_power_avg_w": 290.6434782608696,
+     "gen_power_peak_w": 313.0,
+     "gen_busy_avg_pct": 99.08695652173913,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2021.7492358142936,
+        2240.526924334335,
+        2230.1420959133293
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 25,
+        "gen_tok_s": 120.0,
+        "read_tokens": 1668,
+        "read_ms": 739,
+        "read_tok_s": 2257.104194857916
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3589.3852495624246,
+        3513.606865072655,
+        3517.4365664382894
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3151,
+        "read_tok_s": 3588.3846397968896
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4692.262495215529,
+        4678.146167727841,
+        4671.253753095007
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 19867,
+        "read_tok_s": 4708.461267428399
+       }
+      }
+     },
+     "vram_peak_gib": 15.874992370605469
+    }
+   ],
+   "stage_s": {
+    "speed1": 52,
+    "speed2": 52
+   }
+  },
+  "2bit-v0.2.42f": {
+   "load_s": 16.5,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.878173828125,
+     "ttft_short_ms": [
+      119.8878949508071,
+      85.98361210897565,
+      87.24199305288494
+     ],
+     "gen_tok_s": [
+      385.03909979485445,
+      205.58499594246422,
+      313.5987697628678,
+      271.16054626065267,
+      386.05137574688155,
+      205.18210355248624,
+      313.09060774760246,
+      276.6528863261454,
+      393.6580974836077,
+      204.37012494289584,
+      309.9812794434556,
+      275.9005644900938
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 22020,
+      "gen_tok_s": 279.0190735694823,
+      "read_tokens": 429,
+      "read_ms": 859,
+      "read_tok_s": 499.41792782305004
+     },
+     "gen_vram_peak_gib": 15.878173828125,
+     "gen_power_avg_w": 289.3391304347826,
+     "gen_power_peak_w": 314.0,
+     "gen_busy_avg_pct": 98.80869565217391,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2597.2338481864067,
+        2590.0780482505575,
+        2588.958342375798
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 1668,
+        "read_ms": 611,
+        "read_tok_s": 2729.950900163666
+       }
+      },
+      "4096": {
+       "tok_s": [
+        4790.08060092918,
+        4534.8894738799645,
+        4623.190779352081
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 2388,
+        "read_tok_s": 4734.9246231155785
+       }
+      },
+      "32768": {
+       "tok_s": [
+        6461.676808203161,
+        6313.826178258124,
+        6357.526042832815
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 14544,
+        "read_tok_s": 6431.724422442244
+       }
+      }
+     },
+     "vram_peak_gib": 15.884647369384766
+    },
+    {
+     "vram_loaded_gib": 15.87978744506836,
+     "ttft_short_ms": [
+      87.54802402108908,
+      85.96528321504593,
+      85.02988005056977
+     ],
+     "gen_tok_s": [
+      383.3950205832145,
+      205.50920750711785,
+      313.6975270727246,
+      277.0865716369728,
+      394.95334090261036,
+      204.46052848922193,
+      313.1801573324569,
+      276.6734304360734,
+      388.7764274878473,
+      204.84247769609638,
+      310.58739535343716,
+      268.2143573523943
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 22023,
+      "gen_tok_s": 278.981065249966,
+      "read_tokens": 429,
+      "read_ms": 818,
+      "read_tok_s": 524.4498777506112
+     },
+     "gen_vram_peak_gib": 15.87978744506836,
+     "gen_power_avg_w": 288.99122807017545,
+     "gen_power_peak_w": 311.0,
+     "gen_busy_avg_pct": 98.7280701754386,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2579.9157927966626,
+        2463.873936650391,
+        2444.588413347045
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 1668,
+        "read_ms": 636,
+        "read_tok_s": 2622.6415094339623
+       }
+      },
+      "4096": {
+       "tok_s": [
+        4828.31651652921,
+        4648.38610962784,
+        4667.2931066926785
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 2356,
+        "read_tok_s": 4799.235993208828
+       }
+      },
+      "32768": {
+       "tok_s": [
+        6481.068017596448,
+        6407.701543587962,
+        6383.814210098945
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 14447,
+        "read_tok_s": 6474.908285457189
+       }
+      }
+     },
+     "vram_peak_gib": 15.886260986328125
+    }
+   ],
+   "stage_s": {
+    "speed1": 45,
+    "speed2": 45
+   }
+  },
+  "2bit-live": {
+   "load_s": 0.2,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.860939025878906,
+     "ttft_short_ms": [
+      101.87617992050946,
+      92.60809700936079,
+      92.54375705495477
+     ],
+     "gen_tok_s": [
+      386.8425078779227,
+      201.45162605257636,
+      291.82422859479027,
+      276.3836108635046,
+      394.4105946224433,
+      200.89882488449695,
+      294.541593002961,
+      275.6960378778797,
+      395.767026426561,
+      200.40041706588676,
+      294.0655356496964,
+      275.43337605306783
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 22419,
+      "gen_tok_s": 274.0532583968955,
+      "read_tokens": 429,
+      "read_ms": 895,
+      "read_tok_s": 479.3296089385475
+     },
+     "gen_vram_peak_gib": 15.860939025878906,
+     "gen_power_avg_w": 290.9316239316239,
+     "gen_power_peak_w": 312.0,
+     "gen_busy_avg_pct": 99.24786324786325,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2581.6795451360863,
+        2430.236339832056,
+        2286.4114130677217
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 25,
+        "gen_tok_s": 120.0,
+        "read_tokens": 1668,
+        "read_ms": 654,
+        "read_tok_s": 2550.45871559633
+       }
+      },
+      "4096": {
+       "tok_s": [
+        4802.109041806661,
+        4592.675820252962,
+        4604.590244177802
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 2380,
+        "read_tok_s": 4750.8403361344535
+       }
+      },
+      "32768": {
+       "tok_s": [
+        6470.8294707755895,
+        6395.768471554527,
+        6425.292139213831
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 14427,
+        "read_tok_s": 6483.884383447702
+       }
+      }
+     },
+     "vram_peak_gib": 15.862251281738281
+    },
+    {
+     "vram_loaded_gib": 15.862251281738281,
+     "ttft_short_ms": [
+      94.68140103854239,
+      91.05487097986042,
+      90.88519704528153
+     ],
+     "gen_tok_s": [
+      396.0040092511919,
+      200.5956438311177,
+      294.23681467287236,
+      275.52486522580915,
+      393.17974688087753,
+      200.43920388413355,
+      294.2535136262712,
+      275.4025872155844,
+      393.0505248747807,
+      200.44285577654048,
+      294.2610892814671,
+      275.4696798330631
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 22412,
+      "gen_tok_s": 274.1388541852579,
+      "read_tokens": 429,
+      "read_ms": 865,
+      "read_tok_s": 495.9537572254335
+     },
+     "gen_vram_peak_gib": 15.862251281738281,
+     "gen_power_avg_w": 303.0940170940171,
+     "gen_power_peak_w": 321.0,
+     "gen_busy_avg_pct": 99.5982905982906,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2577.185774671015,
+        2586.8775253516837,
+        2590.4709286698544
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 25,
+        "gen_tok_s": 120.0,
+        "read_tokens": 1668,
+        "read_ms": 611,
+        "read_tok_s": 2729.950900163666
+       }
+      },
+      "4096": {
+       "tok_s": [
+        4860.457540646881,
+        4692.357962495131,
+        4642.930885183035
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 2347,
+        "read_tok_s": 4817.639539838091
+       }
+      },
+      "32768": {
+       "tok_s": [
+        6513.380325748604,
+        6452.354209107712,
+        6443.659608269187
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 14345,
+        "read_tok_s": 6520.948065528059
+       }
+      }
+     },
+     "vram_peak_gib": 15.862251281738281
+    }
+   ],
+   "stage_s": {
+    "speed1": 46,
+    "humaneval1": 97,
+    "gsm8k1": 206,
+    "samples1": 6,
+    "speed2": 46,
+    "contest1": 10875
+   },
+   "humaneval": {
+    "passed": 152,
+    "total": 164,
+    "ids": {
+     "HumanEval/0": true,
+     "HumanEval/1": true,
+     "HumanEval/2": true,
+     "HumanEval/3": true,
+     "HumanEval/4": true,
+     "HumanEval/5": true,
+     "HumanEval/6": true,
+     "HumanEval/7": true,
+     "HumanEval/8": true,
+     "HumanEval/9": false,
+     "HumanEval/10": true,
+     "HumanEval/11": true,
+     "HumanEval/12": true,
+     "HumanEval/13": true,
+     "HumanEval/14": true,
+     "HumanEval/15": true,
+     "HumanEval/16": true,
+     "HumanEval/17": true,
+     "HumanEval/18": true,
+     "HumanEval/19": true,
+     "HumanEval/20": true,
+     "HumanEval/21": true,
+     "HumanEval/22": true,
+     "HumanEval/23": true,
+     "HumanEval/24": true,
+     "HumanEval/25": true,
+     "HumanEval/26": true,
+     "HumanEval/27": true,
+     "HumanEval/28": true,
+     "HumanEval/29": true,
+     "HumanEval/30": true,
+     "HumanEval/31": true,
+     "HumanEval/32": true,
+     "HumanEval/33": true,
+     "HumanEval/34": true,
+     "HumanEval/35": true,
+     "HumanEval/36": true,
+     "HumanEval/37": true,
+     "HumanEval/38": true,
+     "HumanEval/39": true,
+     "HumanEval/40": true,
+     "HumanEval/41": true,
+     "HumanEval/42": true,
+     "HumanEval/43": true,
+     "HumanEval/44": true,
+     "HumanEval/45": true,
+     "HumanEval/46": true,
+     "HumanEval/47": true,
+     "HumanEval/48": true,
+     "HumanEval/49": true,
+     "HumanEval/50": true,
+     "HumanEval/51": true,
+     "HumanEval/52": true,
+     "HumanEval/53": true,
+     "HumanEval/54": true,
+     "HumanEval/55": true,
+     "HumanEval/56": true,
+     "HumanEval/57": true,
+     "HumanEval/58": true,
+     "HumanEval/59": true,
+     "HumanEval/60": true,
+     "HumanEval/61": true,
+     "HumanEval/62": true,
+     "HumanEval/63": true,
+     "HumanEval/64": true,
+     "HumanEval/65": true,
+     "HumanEval/66": true,
+     "HumanEval/67": true,
+     "HumanEval/68": true,
+     "HumanEval/69": true,
+     "HumanEval/70": true,
+     "HumanEval/71": true,
+     "HumanEval/72": true,
+     "HumanEval/73": true,
+     "HumanEval/74": true,
+     "HumanEval/75": false,
+     "HumanEval/76": true,
+     "HumanEval/77": true,
+     "HumanEval/78": true,
+     "HumanEval/79": true,
+     "HumanEval/80": true,
+     "HumanEval/81": true,
+     "HumanEval/82": true,
+     "HumanEval/83": true,
+     "HumanEval/84": true,
+     "HumanEval/85": true,
+     "HumanEval/86": true,
+     "HumanEval/87": true,
+     "HumanEval/88": true,
+     "HumanEval/89": true,
+     "HumanEval/90": true,
+     "HumanEval/91": false,
+     "HumanEval/92": true,
+     "HumanEval/93": false,
+     "HumanEval/94": true,
+     "HumanEval/95": true,
+     "HumanEval/96": true,
+     "HumanEval/97": false,
+     "HumanEval/98": true,
+     "HumanEval/99": true,
+     "HumanEval/100": true,
+     "HumanEval/101": false,
+     "HumanEval/102": true,
+     "HumanEval/103": true,
+     "HumanEval/104": true,
+     "HumanEval/105": true,
+     "HumanEval/106": true,
+     "HumanEval/107": true,
+     "HumanEval/108": false,
+     "HumanEval/109": true,
+     "HumanEval/110": true,
+     "HumanEval/111": true,
+     "HumanEval/112": true,
+     "HumanEval/113": true,
+     "HumanEval/114": true,
+     "HumanEval/115": true,
+     "HumanEval/116": true,
+     "HumanEval/117": true,
+     "HumanEval/118": true,
+     "HumanEval/119": true,
+     "HumanEval/120": false,
+     "HumanEval/121": true,
+     "HumanEval/122": true,
+     "HumanEval/123": true,
+     "HumanEval/124": true,
+     "HumanEval/125": true,
+     "HumanEval/126": true,
+     "HumanEval/127": false,
+     "HumanEval/128": true,
+     "HumanEval/129": true,
+     "HumanEval/130": false,
+     "HumanEval/131": true,
+     "HumanEval/132": false,
+     "HumanEval/133": true,
+     "HumanEval/134": true,
+     "HumanEval/135": true,
+     "HumanEval/136": true,
+     "HumanEval/137": true,
+     "HumanEval/138": true,
+     "HumanEval/139": true,
+     "HumanEval/140": true,
+     "HumanEval/141": true,
+     "HumanEval/142": true,
+     "HumanEval/143": true,
+     "HumanEval/144": true,
+     "HumanEval/145": false,
+     "HumanEval/146": true,
+     "HumanEval/147": true,
+     "HumanEval/148": true,
+     "HumanEval/149": true,
+     "HumanEval/150": true,
+     "HumanEval/151": true,
+     "HumanEval/152": true,
+     "HumanEval/153": true,
+     "HumanEval/154": true,
+     "HumanEval/155": true,
+     "HumanEval/156": true,
+     "HumanEval/157": true,
+     "HumanEval/158": true,
+     "HumanEval/159": true,
+     "HumanEval/160": true,
+     "HumanEval/161": true,
+     "HumanEval/162": true,
+     "HumanEval/163": true
+    }
+   },
+   "gsm8k": {
+    "correct": 243,
+    "total": 250,
+    "ids": {
+     "gsm8k-8": true,
+     "gsm8k-9": true,
+     "gsm8k-35": true,
+     "gsm8k-36": true,
+     "gsm8k-42": true,
+     "gsm8k-44": true,
+     "gsm8k-48": true,
+     "gsm8k-53": true,
+     "gsm8k-56": true,
+     "gsm8k-60": true,
+     "gsm8k-63": true,
+     "gsm8k-64": true,
+     "gsm8k-68": true,
+     "gsm8k-77": true,
+     "gsm8k-84": true,
+     "gsm8k-87": true,
+     "gsm8k-88": true,
+     "gsm8k-95": true,
+     "gsm8k-103": true,
+     "gsm8k-106": true,
+     "gsm8k-108": true,
+     "gsm8k-116": true,
+     "gsm8k-118": true,
+     "gsm8k-123": true,
+     "gsm8k-138": true,
+     "gsm8k-139": true,
+     "gsm8k-150": true,
+     "gsm8k-152": true,
+     "gsm8k-158": true,
+     "gsm8k-161": true,
+     "gsm8k-164": true,
+     "gsm8k-185": true,
+     "gsm8k-191": true,
+     "gsm8k-192": true,
+     "gsm8k-193": true,
+     "gsm8k-197": true,
+     "gsm8k-198": true,
+     "gsm8k-205": true,
+     "gsm8k-209": true,
+     "gsm8k-213": true,
+     "gsm8k-220": true,
+     "gsm8k-221": true,
+     "gsm8k-237": true,
+     "gsm8k-238": true,
+     "gsm8k-254": true,
+     "gsm8k-257": true,
+     "gsm8k-260": true,
+     "gsm8k-262": true,
+     "gsm8k-265": true,
+     "gsm8k-268": true,
+     "gsm8k-276": true,
+     "gsm8k-284": true,
+     "gsm8k-287": true,
+     "gsm8k-296": true,
+     "gsm8k-297": true,
+     "gsm8k-299": true,
+     "gsm8k-307": true,
+     "gsm8k-309": true,
+     "gsm8k-311": true,
+     "gsm8k-317": true,
+     "gsm8k-319": true,
+     "gsm8k-320": true,
+     "gsm8k-329": true,
+     "gsm8k-339": true,
+     "gsm8k-340": true,
+     "gsm8k-346": true,
+     "gsm8k-347": true,
+     "gsm8k-352": true,
+     "gsm8k-353": true,
+     "gsm8k-357": true,
+     "gsm8k-374": true,
+     "gsm8k-377": true,
+     "gsm8k-379": true,
+     "gsm8k-387": true,
+     "gsm8k-392": true,
+     "gsm8k-393": true,
+     "gsm8k-396": true,
+     "gsm8k-397": true,
+     "gsm8k-398": true,
+     "gsm8k-401": true,
+     "gsm8k-405": true,
+     "gsm8k-406": true,
+     "gsm8k-409": false,
+     "gsm8k-412": true,
+     "gsm8k-423": false,
+     "gsm8k-427": true,
+     "gsm8k-436": true,
+     "gsm8k-439": true,
+     "gsm8k-442": true,
+     "gsm8k-443": true,
+     "gsm8k-448": true,
+     "gsm8k-451": true,
+     "gsm8k-452": true,
+     "gsm8k-453": true,
+     "gsm8k-459": true,
+     "gsm8k-466": false,
+     "gsm8k-475": true,
+     "gsm8k-476": true,
+     "gsm8k-487": true,
+     "gsm8k-489": true,
+     "gsm8k-492": true,
+     "gsm8k-498": true,
+     "gsm8k-501": true,
+     "gsm8k-508": true,
+     "gsm8k-509": true,
+     "gsm8k-510": true,
+     "gsm8k-511": true,
+     "gsm8k-512": true,
+     "gsm8k-517": true,
+     "gsm8k-519": true,
+     "gsm8k-538": true,
+     "gsm8k-539": true,
+     "gsm8k-541": true,
+     "gsm8k-542": true,
+     "gsm8k-546": true,
+     "gsm8k-554": true,
+     "gsm8k-557": true,
+     "gsm8k-558": true,
+     "gsm8k-560": true,
+     "gsm8k-561": true,
+     "gsm8k-565": true,
+     "gsm8k-569": true,
+     "gsm8k-572": true,
+     "gsm8k-579": true,
+     "gsm8k-582": true,
+     "gsm8k-587": true,
+     "gsm8k-591": true,
+     "gsm8k-592": true,
+     "gsm8k-621": true,
+     "gsm8k-622": true,
+     "gsm8k-626": true,
+     "gsm8k-630": true,
+     "gsm8k-633": true,
+     "gsm8k-642": true,
+     "gsm8k-650": true,
+     "gsm8k-651": true,
+     "gsm8k-663": true,
+     "gsm8k-665": true,
+     "gsm8k-678": true,
+     "gsm8k-686": true,
+     "gsm8k-694": true,
+     "gsm8k-696": true,
+     "gsm8k-703": true,
+     "gsm8k-710": true,
+     "gsm8k-722": true,
+     "gsm8k-723": true,
+     "gsm8k-724": true,
+     "gsm8k-732": true,
+     "gsm8k-733": true,
+     "gsm8k-737": true,
+     "gsm8k-742": true,
+     "gsm8k-744": true,
+     "gsm8k-747": true,
+     "gsm8k-756": true,
+     "gsm8k-759": true,
+     "gsm8k-767": true,
+     "gsm8k-775": true,
+     "gsm8k-785": true,
+     "gsm8k-786": true,
+     "gsm8k-789": true,
+     "gsm8k-791": true,
+     "gsm8k-802": true,
+     "gsm8k-803": true,
+     "gsm8k-804": true,
+     "gsm8k-806": true,
+     "gsm8k-817": true,
+     "gsm8k-820": true,
+     "gsm8k-837": true,
+     "gsm8k-841": true,
+     "gsm8k-848": true,
+     "gsm8k-851": true,
+     "gsm8k-855": true,
+     "gsm8k-858": true,
+     "gsm8k-860": true,
+     "gsm8k-864": true,
+     "gsm8k-867": true,
+     "gsm8k-868": true,
+     "gsm8k-873": true,
+     "gsm8k-875": true,
+     "gsm8k-878": true,
+     "gsm8k-880": true,
+     "gsm8k-881": true,
+     "gsm8k-889": true,
+     "gsm8k-897": true,
+     "gsm8k-921": true,
+     "gsm8k-923": true,
+     "gsm8k-928": true,
+     "gsm8k-944": true,
+     "gsm8k-945": true,
+     "gsm8k-952": false,
+     "gsm8k-953": false,
+     "gsm8k-954": true,
+     "gsm8k-967": true,
+     "gsm8k-971": true,
+     "gsm8k-986": true,
+     "gsm8k-988": true,
+     "gsm8k-989": true,
+     "gsm8k-1001": true,
+     "gsm8k-1004": true,
+     "gsm8k-1018": true,
+     "gsm8k-1025": true,
+     "gsm8k-1027": true,
+     "gsm8k-1043": true,
+     "gsm8k-1058": true,
+     "gsm8k-1059": true,
+     "gsm8k-1063": true,
+     "gsm8k-1066": true,
+     "gsm8k-1067": true,
+     "gsm8k-1071": true,
+     "gsm8k-1075": true,
+     "gsm8k-1078": true,
+     "gsm8k-1081": true,
+     "gsm8k-1083": true,
+     "gsm8k-1089": true,
+     "gsm8k-1099": true,
+     "gsm8k-1103": true,
+     "gsm8k-1107": true,
+     "gsm8k-1109": true,
+     "gsm8k-1111": true,
+     "gsm8k-1114": true,
+     "gsm8k-1116": true,
+     "gsm8k-1119": true,
+     "gsm8k-1121": true,
+     "gsm8k-1132": true,
+     "gsm8k-1136": true,
+     "gsm8k-1145": true,
+     "gsm8k-1149": true,
+     "gsm8k-1151": true,
+     "gsm8k-1152": true,
+     "gsm8k-1190": true,
+     "gsm8k-1194": true,
+     "gsm8k-1208": true,
+     "gsm8k-1213": true,
+     "gsm8k-1233": true,
+     "gsm8k-1238": true,
+     "gsm8k-1247": true,
+     "gsm8k-1249": true,
+     "gsm8k-1250": true,
+     "gsm8k-1258": true,
+     "gsm8k-1262": true,
+     "gsm8k-1264": true,
+     "gsm8k-1267": true,
+     "gsm8k-1270": true,
+     "gsm8k-1281": true,
+     "gsm8k-1282": true,
+     "gsm8k-1290": true,
+     "gsm8k-1294": true,
+     "gsm8k-1309": false,
+     "gsm8k-1310": false,
+     "gsm8k-1311": true
+    }
+   },
+   "samples": {
+    "count": 6
+   },
+   "ppl": {
+    "ppl": 7.0733,
+    "ppl_err": 0.04713,
+    "file": "Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+    "ctx": 512,
+    "chunks": "all"
+   },
+   "contest": {
+    "solved": 27,
+    "total": 47,
+    "by_difficulty": {
+     "medium": [
+      7,
+      13
+     ],
+     "hard": [
+      2,
+      13
+     ],
+     "easy": [
+      18,
+      21
+     ]
+    },
+    "tokens": 2554897,
+    "minutes": 180.5,
+    "cut_off": 16,
+    "ids": {
+     "bapc2026-A-alternatingbranchcutting": true,
+     "bapc2026-C-circadianrhythm": false,
+     "bapc2026-D-discception": true,
+     "bapc2026-E-endurtakamig": false,
+     "bapc2026-F-flippincards": false,
+     "bapc2026-G-graphtheftauto": true,
+     "bapc2026-I-irritatinginterruptionii": true,
+     "bapc2026-J-juxtaposort": false,
+     "bapc2026-K-kaktuskourse": false,
+     "bapc2026-L-letterlottery": true,
+     "bapc2026-M-memorymanagement": true,
+     "dapc2026-A-ambagaata": true,
+     "dapc2026-B-buttercheeseandeggs": false,
+     "dapc2026-C-chaoticcrossing": true,
+     "dapc2026-D-diceydecision": true,
+     "dapc2026-E-exhaustedeconomist": true,
+     "dapc2026-F-footballforecast": true,
+     "dapc2026-G-grabbinggoods": false,
+     "dapc2026-H-handingover": false,
+     "dapc2026-I-irritatinginterruptioni": false,
+     "dapc2026-J-joyfuljogging": true,
+     "dapc2026-K-khoikhoidralinpome": true,
+     "dapc2026-M-manicceramic": true,
+     "nwerc2026-A-autobahn": true,
+     "nwerc2026-B-branchmanager": true,
+     "nwerc2026-C-castingspells": false,
+     "nwerc2026-D-dbadventures": true,
+     "nwerc2026-E-explosiveexperiment": true,
+     "nwerc2026-F-fightingfoodwaste": false,
+     "nwerc2026-G-germanbureaucracy": false,
+     "nwerc2026-H-haveyoubeen": true,
+     "nwerc2026-J-journeyingcontestantproblem": false,
+     "nwerc2026-K-karlsruhecommute": true,
+     "nwerc2026-L-longshot": false,
+     "ukiepc2026-A-austere": true,
+     "ukiepc2026-B-bustblasting": false,
+     "ukiepc2026-C-cryptlet": false,
+     "ukiepc2026-D-dire": false,
+     "ukiepc2026-E-elderberry": true,
+     "ukiepc2026-F-footnotes": true,
+     "ukiepc2026-G-gloucester": true,
+     "ukiepc2026-H-hoptimization": false,
+     "ukiepc2026-I-inverse": true,
+     "ukiepc2026-J-jammer": true,
+     "ukiepc2026-K-kiltpaint": false,
+     "ukiepc2026-L-lawnstripes": false,
+     "ukiepc2026-M-midclocking": true
+    }
+   }
+  },
+  "3bit-v44-stock": {
+   "load_s": 69.5,
+   "stage_s": {
+    "speed1": 83,
+    "speed2": 90
+   },
+   "speed": [
+    {
+     "vram_loaded_gib": 15.9022216796875,
+     "ttft_short_ms": [
+      277.9683009721339,
+      213.54549005627632,
+      192.38916714675725
+     ],
+     "gen_tok_s": [
+      145.6026911897368,
+      118.48924431092759,
+      136.7886176691466,
+      126.6232941798911,
+      149.00068672524543,
+      125.71344793006025,
+      146.88849691586353,
+      139.643323063036,
+      163.3912852588819,
+      138.49757087245374,
+      156.29668254392013,
+      141.23482907309392
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 44085,
+      "gen_tok_s": 139.3671316774413,
+      "read_tokens": 429,
+      "read_ms": 2100,
+      "read_tok_s": 204.2857142857143
+     },
+     "gen_vram_peak_gib": 15.90264892578125,
+     "gen_power_avg_w": 236.46753246753246,
+     "gen_power_peak_w": 259.0,
+     "gen_busy_avg_pct": 98.94805194805195,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1101.889004894662,
+        1115.1367928185155,
+        1147.5588245383021
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 60,
+        "gen_tok_s": 50.0,
+        "read_tokens": 1668,
+        "read_ms": 1417,
+        "read_tok_s": 1177.134791813691
+       }
+      },
+      "4096": {
+       "tok_s": [
+        2519.6223376265802,
+        2872.244034846853,
+        2893.111982151624
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 60,
+        "gen_tok_s": 50.0,
+        "read_tokens": 11307,
+        "read_ms": 4015,
+        "read_tok_s": 2816.1892901618926
+       }
+      },
+      "32768": {
+       "tok_s": [
+        5005.292282274167,
+        5125.039854743323,
+        5025.357160726059
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 59,
+        "gen_tok_s": 50.84745762711865,
+        "read_tokens": 93543,
+        "read_ms": 18321,
+        "read_tok_s": 5105.780252169642
+       }
+      }
+     },
+     "vram_peak_gib": 15.90264892578125
+    },
+    {
+     "vram_loaded_gib": 15.780433654785156,
+     "ttft_short_ms": [
+      224.03554315678775,
+      213.90662901103497,
+      185.46515190973878
+     ],
+     "gen_tok_s": [
+      162.59558008330245,
+      134.67352434149706,
+      147.0789438116292,
+      139.48063369566515,
+      162.5438490731706,
+      133.58350363657274,
+      147.04300498237762,
+      136.49484039545075,
+      160.01894669436246,
+      132.00674807440527,
+      147.84014221626924,
+      140.98778658776297
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 42564,
+      "gen_tok_s": 144.34733577671273,
+      "read_tokens": 429,
+      "read_ms": 2013,
+      "read_tok_s": 213.11475409836063
+     },
+     "gen_vram_peak_gib": 15.781135559082031,
+     "gen_power_avg_w": 242.2914798206278,
+     "gen_power_peak_w": 259.0,
+     "gen_busy_avg_pct": 98.847533632287,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1107.1758837439538,
+        1119.6731495839626,
+        1144.6606432138533
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 60,
+        "gen_tok_s": 50.0,
+        "read_tokens": 1668,
+        "read_ms": 1413,
+        "read_tok_s": 1180.4670912951167
+       }
+      },
+      "4096": {
+       "tok_s": [
+        2912.848848888692,
+        2906.9264723761034,
+        2902.4762873581494
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 60,
+        "gen_tok_s": 50.0,
+        "read_tokens": 11307,
+        "read_ms": 3800,
+        "read_tok_s": 2975.5263157894738
+       }
+      },
+      "32768": {
+       "tok_s": [
+        5169.857025413927,
+        5182.823032704617,
+        5157.660198554967
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 57,
+        "gen_tok_s": 52.63157894736842,
+        "read_tokens": 93543,
+        "read_ms": 17904,
+        "read_tok_s": 5224.698391420911
+       }
+      }
+     },
+     "vram_peak_gib": 15.817817687988281
+    },
+    {
+     "vram_loaded_gib": 15.85934829711914,
+     "ttft_short_ms": [
+      668.3102718088776,
+      258.9077230077237,
+      209.66188400052488
+     ],
+     "gen_tok_s": [
+      142.04014115481874,
+      128.16121754352488,
+      138.40350435360807,
+      128.61901611823603,
+      149.79088394389535,
+      124.62219522715773,
+      120.82447074009441,
+      141.2631232171405,
+      163.04648649903308,
+      132.86117201336057,
+      147.43971962645477,
+      137.75567169372343
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 44919,
+      "gen_tok_s": 136.7795364990316,
+      "read_tokens": 429,
+      "read_ms": 2128,
+      "read_tok_s": 201.59774436090225
+     },
+     "gen_vram_peak_gib": 15.858592987060547,
+     "gen_power_avg_w": 227.53191489361703,
+     "gen_power_peak_w": 256.0,
+     "gen_busy_avg_pct": 98.37446808510639,
+     "pp": {
+      "512": {
+       "tok_s": [
+        638.0595082060365,
+        649.8652005957649,
+        677.9688199679774
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 75,
+        "gen_tok_s": 40.0,
+        "read_tokens": 1668,
+        "read_ms": 2461,
+        "read_tok_s": 677.7732629012596
+       }
+      },
+      "4096": {
+       "tok_s": [
+        2526.896508803111,
+        1489.02360218696,
+        1679.6971232085066
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 69,
+        "gen_tok_s": 43.47826086956522,
+        "read_tokens": 11307,
+        "read_ms": 6161,
+        "read_tok_s": 1835.2540172049992
+       }
+      },
+      "32768": {
+       "tok_s": [
+        5126.710001760344,
+        5202.3070585919995,
+        3665.9064420397026
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 61,
+        "gen_tok_s": 49.18032786885246,
+        "read_tokens": 93543,
+        "read_ms": 20383,
+        "read_tok_s": 4589.265564440955
+       }
+      }
+     },
+     "vram_peak_gib": 15.858592987060547
+    },
+    {
+     "vram_loaded_gib": 15.86105728149414,
+     "ttft_short_ms": [
+      280.9280469082296,
+      251.79826584644616,
+      202.86472304724157
+     ],
+     "gen_tok_s": [
+      157.76159077984755,
+      91.19255435988663,
+      132.55928186457098,
+      125.38286590323803,
+      144.37070274356586,
+      115.14601038405404,
+      132.00092689138026,
+      127.79502531973485,
+      141.08008131508092,
+      122.17504973245762,
+      133.00978572155594,
+      123.8855769247789
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 48552,
+      "gen_tok_s": 126.54473554127532,
+      "read_tokens": 429,
+      "read_ms": 2202,
+      "read_tok_s": 194.82288828337875
+     },
+     "gen_vram_peak_gib": 15.86928939819336,
+     "gen_power_avg_w": 232.9486166007905,
+     "gen_power_peak_w": 255.0,
+     "gen_busy_avg_pct": 97.49802371541502,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1062.2935022114657,
+        1069.451069937286,
+        1098.5646944730274
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 62,
+        "gen_tok_s": 48.387096774193544,
+        "read_tokens": 1668,
+        "read_ms": 1475,
+        "read_tok_s": 1130.8474576271185
+       }
+      },
+      "4096": {
+       "tok_s": [
+        2427.4276407280167,
+        2721.361147784723,
+        1972.7759308481752
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 67,
+        "gen_tok_s": 44.776119402985074,
+        "read_tokens": 11307,
+        "read_ms": 4745,
+        "read_tok_s": 2382.9293993677557
+       }
+      },
+      "32768": {
+       "tok_s": [
+        3474.53798585103,
+        3505.407163296378,
+        3615.633903013921
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 71,
+        "gen_tok_s": 42.25352112676056,
+        "read_tokens": 93543,
+        "read_ms": 26294,
+        "read_tok_s": 3557.5796759717045
+       }
+      }
+     },
+     "vram_peak_gib": 15.86928939819336
+    }
+   ]
+  },
+  "2bit-v44-stock": {
+   "load_s": 59.2,
+   "stage_s": {
+    "speed1": 65,
+    "humaneval1": 205,
+    "gsm8k1": 413,
+    "speed2": 67
+   },
+   "humaneval": {
+    "passed": 151,
+    "total": 164,
+    "ids": {
+     "HumanEval/0": true,
+     "HumanEval/1": true,
+     "HumanEval/2": true,
+     "HumanEval/3": true,
+     "HumanEval/4": true,
+     "HumanEval/5": true,
+     "HumanEval/6": true,
+     "HumanEval/7": true,
+     "HumanEval/8": true,
+     "HumanEval/9": false,
+     "HumanEval/10": true,
+     "HumanEval/11": true,
+     "HumanEval/12": true,
+     "HumanEval/13": true,
+     "HumanEval/14": true,
+     "HumanEval/15": true,
+     "HumanEval/16": true,
+     "HumanEval/17": true,
+     "HumanEval/18": true,
+     "HumanEval/19": true,
+     "HumanEval/20": true,
+     "HumanEval/21": true,
+     "HumanEval/22": true,
+     "HumanEval/23": true,
+     "HumanEval/24": true,
+     "HumanEval/25": true,
+     "HumanEval/26": true,
+     "HumanEval/27": true,
+     "HumanEval/28": true,
+     "HumanEval/29": true,
+     "HumanEval/30": true,
+     "HumanEval/31": true,
+     "HumanEval/32": true,
+     "HumanEval/33": true,
+     "HumanEval/34": true,
+     "HumanEval/35": true,
+     "HumanEval/36": true,
+     "HumanEval/37": true,
+     "HumanEval/38": true,
+     "HumanEval/39": true,
+     "HumanEval/40": true,
+     "HumanEval/41": true,
+     "HumanEval/42": true,
+     "HumanEval/43": true,
+     "HumanEval/44": true,
+     "HumanEval/45": true,
+     "HumanEval/46": true,
+     "HumanEval/47": true,
+     "HumanEval/48": true,
+     "HumanEval/49": true,
+     "HumanEval/50": true,
+     "HumanEval/51": true,
+     "HumanEval/52": true,
+     "HumanEval/53": true,
+     "HumanEval/54": true,
+     "HumanEval/55": true,
+     "HumanEval/56": true,
+     "HumanEval/57": true,
+     "HumanEval/58": true,
+     "HumanEval/59": true,
+     "HumanEval/60": true,
+     "HumanEval/61": true,
+     "HumanEval/62": true,
+     "HumanEval/63": true,
+     "HumanEval/64": true,
+     "HumanEval/65": true,
+     "HumanEval/66": true,
+     "HumanEval/67": true,
+     "HumanEval/68": true,
+     "HumanEval/69": true,
+     "HumanEval/70": true,
+     "HumanEval/71": true,
+     "HumanEval/72": true,
+     "HumanEval/73": true,
+     "HumanEval/74": true,
+     "HumanEval/75": false,
+     "HumanEval/76": true,
+     "HumanEval/77": true,
+     "HumanEval/78": true,
+     "HumanEval/79": true,
+     "HumanEval/80": true,
+     "HumanEval/81": true,
+     "HumanEval/82": true,
+     "HumanEval/83": true,
+     "HumanEval/84": true,
+     "HumanEval/85": true,
+     "HumanEval/86": true,
+     "HumanEval/87": true,
+     "HumanEval/88": true,
+     "HumanEval/89": true,
+     "HumanEval/90": true,
+     "HumanEval/91": false,
+     "HumanEval/92": true,
+     "HumanEval/93": false,
+     "HumanEval/94": true,
+     "HumanEval/95": true,
+     "HumanEval/96": true,
+     "HumanEval/97": false,
+     "HumanEval/98": true,
+     "HumanEval/99": true,
+     "HumanEval/100": true,
+     "HumanEval/101": false,
+     "HumanEval/102": true,
+     "HumanEval/103": true,
+     "HumanEval/104": true,
+     "HumanEval/105": true,
+     "HumanEval/106": true,
+     "HumanEval/107": true,
+     "HumanEval/108": false,
+     "HumanEval/109": true,
+     "HumanEval/110": true,
+     "HumanEval/111": true,
+     "HumanEval/112": true,
+     "HumanEval/113": true,
+     "HumanEval/114": true,
+     "HumanEval/115": true,
+     "HumanEval/116": true,
+     "HumanEval/117": true,
+     "HumanEval/118": true,
+     "HumanEval/119": true,
+     "HumanEval/120": false,
+     "HumanEval/121": true,
+     "HumanEval/122": true,
+     "HumanEval/123": true,
+     "HumanEval/124": true,
+     "HumanEval/125": true,
+     "HumanEval/126": true,
+     "HumanEval/127": false,
+     "HumanEval/128": true,
+     "HumanEval/129": false,
+     "HumanEval/130": false,
+     "HumanEval/131": true,
+     "HumanEval/132": false,
+     "HumanEval/133": true,
+     "HumanEval/134": true,
+     "HumanEval/135": true,
+     "HumanEval/136": true,
+     "HumanEval/137": true,
+     "HumanEval/138": true,
+     "HumanEval/139": true,
+     "HumanEval/140": true,
+     "HumanEval/141": true,
+     "HumanEval/142": true,
+     "HumanEval/143": true,
+     "HumanEval/144": true,
+     "HumanEval/145": false,
+     "HumanEval/146": true,
+     "HumanEval/147": true,
+     "HumanEval/148": true,
+     "HumanEval/149": true,
+     "HumanEval/150": true,
+     "HumanEval/151": true,
+     "HumanEval/152": true,
+     "HumanEval/153": true,
+     "HumanEval/154": true,
+     "HumanEval/155": true,
+     "HumanEval/156": true,
+     "HumanEval/157": true,
+     "HumanEval/158": true,
+     "HumanEval/159": true,
+     "HumanEval/160": true,
+     "HumanEval/161": true,
+     "HumanEval/162": true,
+     "HumanEval/163": true
+    }
+   },
+   "gsm8k": {
+    "correct": 245,
+    "total": 250,
+    "ids": {
+     "gsm8k-8": true,
+     "gsm8k-9": true,
+     "gsm8k-35": true,
+     "gsm8k-36": true,
+     "gsm8k-42": true,
+     "gsm8k-44": true,
+     "gsm8k-48": true,
+     "gsm8k-53": true,
+     "gsm8k-56": true,
+     "gsm8k-60": true,
+     "gsm8k-63": true,
+     "gsm8k-64": true,
+     "gsm8k-68": true,
+     "gsm8k-77": true,
+     "gsm8k-84": true,
+     "gsm8k-87": true,
+     "gsm8k-88": true,
+     "gsm8k-95": true,
+     "gsm8k-103": true,
+     "gsm8k-106": true,
+     "gsm8k-108": true,
+     "gsm8k-116": true,
+     "gsm8k-118": true,
+     "gsm8k-123": true,
+     "gsm8k-138": true,
+     "gsm8k-139": false,
+     "gsm8k-150": true,
+     "gsm8k-152": true,
+     "gsm8k-158": true,
+     "gsm8k-161": true,
+     "gsm8k-164": true,
+     "gsm8k-185": true,
+     "gsm8k-191": true,
+     "gsm8k-192": true,
+     "gsm8k-193": true,
+     "gsm8k-197": true,
+     "gsm8k-198": true,
+     "gsm8k-205": true,
+     "gsm8k-209": true,
+     "gsm8k-213": true,
+     "gsm8k-220": true,
+     "gsm8k-221": true,
+     "gsm8k-237": true,
+     "gsm8k-238": true,
+     "gsm8k-254": true,
+     "gsm8k-257": true,
+     "gsm8k-260": true,
+     "gsm8k-262": true,
+     "gsm8k-265": true,
+     "gsm8k-268": true,
+     "gsm8k-276": true,
+     "gsm8k-284": true,
+     "gsm8k-287": true,
+     "gsm8k-296": true,
+     "gsm8k-297": true,
+     "gsm8k-299": true,
+     "gsm8k-307": true,
+     "gsm8k-309": true,
+     "gsm8k-311": true,
+     "gsm8k-317": true,
+     "gsm8k-319": true,
+     "gsm8k-320": true,
+     "gsm8k-329": true,
+     "gsm8k-339": true,
+     "gsm8k-340": true,
+     "gsm8k-346": true,
+     "gsm8k-347": true,
+     "gsm8k-352": true,
+     "gsm8k-353": true,
+     "gsm8k-357": true,
+     "gsm8k-374": true,
+     "gsm8k-377": true,
+     "gsm8k-379": true,
+     "gsm8k-387": true,
+     "gsm8k-392": true,
+     "gsm8k-393": true,
+     "gsm8k-396": true,
+     "gsm8k-397": true,
+     "gsm8k-398": true,
+     "gsm8k-401": true,
+     "gsm8k-405": true,
+     "gsm8k-406": true,
+     "gsm8k-409": false,
+     "gsm8k-412": true,
+     "gsm8k-423": true,
+     "gsm8k-427": true,
+     "gsm8k-436": true,
+     "gsm8k-439": true,
+     "gsm8k-442": true,
+     "gsm8k-443": true,
+     "gsm8k-448": true,
+     "gsm8k-451": true,
+     "gsm8k-452": true,
+     "gsm8k-453": true,
+     "gsm8k-459": true,
+     "gsm8k-466": false,
+     "gsm8k-475": true,
+     "gsm8k-476": true,
+     "gsm8k-487": true,
+     "gsm8k-489": true,
+     "gsm8k-492": true,
+     "gsm8k-498": true,
+     "gsm8k-501": true,
+     "gsm8k-508": true,
+     "gsm8k-509": true,
+     "gsm8k-510": true,
+     "gsm8k-511": true,
+     "gsm8k-512": true,
+     "gsm8k-517": true,
+     "gsm8k-519": true,
+     "gsm8k-538": true,
+     "gsm8k-539": true,
+     "gsm8k-541": true,
+     "gsm8k-542": true,
+     "gsm8k-546": true,
+     "gsm8k-554": true,
+     "gsm8k-557": true,
+     "gsm8k-558": true,
+     "gsm8k-560": true,
+     "gsm8k-561": true,
+     "gsm8k-565": true,
+     "gsm8k-569": true,
+     "gsm8k-572": true,
+     "gsm8k-579": true,
+     "gsm8k-582": true,
+     "gsm8k-587": true,
+     "gsm8k-591": true,
+     "gsm8k-592": true,
+     "gsm8k-621": true,
+     "gsm8k-622": true,
+     "gsm8k-626": true,
+     "gsm8k-630": true,
+     "gsm8k-633": true,
+     "gsm8k-642": true,
+     "gsm8k-650": true,
+     "gsm8k-651": true,
+     "gsm8k-663": true,
+     "gsm8k-665": true,
+     "gsm8k-678": true,
+     "gsm8k-686": true,
+     "gsm8k-694": true,
+     "gsm8k-696": true,
+     "gsm8k-703": true,
+     "gsm8k-710": true,
+     "gsm8k-722": true,
+     "gsm8k-723": true,
+     "gsm8k-724": true,
+     "gsm8k-732": true,
+     "gsm8k-733": true,
+     "gsm8k-737": true,
+     "gsm8k-742": true,
+     "gsm8k-744": true,
+     "gsm8k-747": true,
+     "gsm8k-756": true,
+     "gsm8k-759": true,
+     "gsm8k-767": true,
+     "gsm8k-775": true,
+     "gsm8k-785": true,
+     "gsm8k-786": true,
+     "gsm8k-789": true,
+     "gsm8k-791": true,
+     "gsm8k-802": true,
+     "gsm8k-803": true,
+     "gsm8k-804": true,
+     "gsm8k-806": true,
+     "gsm8k-817": true,
+     "gsm8k-820": true,
+     "gsm8k-837": true,
+     "gsm8k-841": true,
+     "gsm8k-848": true,
+     "gsm8k-851": true,
+     "gsm8k-855": true,
+     "gsm8k-858": true,
+     "gsm8k-860": true,
+     "gsm8k-864": true,
+     "gsm8k-867": true,
+     "gsm8k-868": true,
+     "gsm8k-873": true,
+     "gsm8k-875": true,
+     "gsm8k-878": true,
+     "gsm8k-880": true,
+     "gsm8k-881": true,
+     "gsm8k-889": true,
+     "gsm8k-897": true,
+     "gsm8k-921": true,
+     "gsm8k-923": true,
+     "gsm8k-928": true,
+     "gsm8k-944": true,
+     "gsm8k-945": true,
+     "gsm8k-952": false,
+     "gsm8k-953": true,
+     "gsm8k-954": true,
+     "gsm8k-967": true,
+     "gsm8k-971": true,
+     "gsm8k-986": true,
+     "gsm8k-988": true,
+     "gsm8k-989": true,
+     "gsm8k-1001": true,
+     "gsm8k-1004": true,
+     "gsm8k-1018": true,
+     "gsm8k-1025": true,
+     "gsm8k-1027": true,
+     "gsm8k-1043": true,
+     "gsm8k-1058": true,
+     "gsm8k-1059": true,
+     "gsm8k-1063": true,
+     "gsm8k-1066": true,
+     "gsm8k-1067": true,
+     "gsm8k-1071": true,
+     "gsm8k-1075": true,
+     "gsm8k-1078": true,
+     "gsm8k-1081": true,
+     "gsm8k-1083": true,
+     "gsm8k-1089": true,
+     "gsm8k-1099": true,
+     "gsm8k-1103": true,
+     "gsm8k-1107": true,
+     "gsm8k-1109": true,
+     "gsm8k-1111": true,
+     "gsm8k-1114": true,
+     "gsm8k-1116": true,
+     "gsm8k-1119": true,
+     "gsm8k-1121": true,
+     "gsm8k-1132": true,
+     "gsm8k-1136": true,
+     "gsm8k-1145": true,
+     "gsm8k-1149": true,
+     "gsm8k-1151": true,
+     "gsm8k-1152": true,
+     "gsm8k-1190": true,
+     "gsm8k-1194": true,
+     "gsm8k-1208": true,
+     "gsm8k-1213": true,
+     "gsm8k-1233": true,
+     "gsm8k-1238": true,
+     "gsm8k-1247": true,
+     "gsm8k-1249": true,
+     "gsm8k-1250": true,
+     "gsm8k-1258": true,
+     "gsm8k-1262": true,
+     "gsm8k-1264": true,
+     "gsm8k-1267": true,
+     "gsm8k-1270": true,
+     "gsm8k-1281": true,
+     "gsm8k-1282": true,
+     "gsm8k-1290": true,
+     "gsm8k-1294": true,
+     "gsm8k-1309": false,
+     "gsm8k-1310": true,
+     "gsm8k-1311": true
+    }
+   },
+   "speed": [
+    {
+     "vram_loaded_gib": 15.896766662597656,
+     "ttft_short_ms": [
+      240.38224387913942,
+      223.16171904094517,
+      187.46398482471704
+     ],
+     "gen_tok_s": [
+      178.09259834226353,
+      138.81177293788707,
+      185.02390755231,
+      163.87448105657674,
+      181.63433168700823,
+      144.9522833593602,
+      179.48448602052022,
+      154.3533385553362,
+      180.6591043181685,
+      146.77729768346762,
+      160.80754434449705,
+      162.44047874447156
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 37706,
+      "gen_tok_s": 162.94488940752137,
+      "read_tokens": 429,
+      "read_ms": 1842,
+      "read_tok_s": 232.89902280130292
+     },
+     "gen_vram_peak_gib": 15.819046020507812,
+     "gen_power_avg_w": 245.25757575757575,
+     "gen_power_peak_w": 268.0,
+     "gen_busy_avg_pct": 99.11111111111111,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1584.5746287932047,
+        1822.8609186138324,
+        1892.3203099909924
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 40,
+        "gen_tok_s": 75.0,
+        "read_tokens": 1668,
+        "read_ms": 900,
+        "read_tok_s": 1853.3333333333333
+       }
+      },
+      "4096": {
+       "tok_s": [
+        2837.420384094259,
+        3259.534688932835,
+        3299.057708232101
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 38,
+        "gen_tok_s": 78.94736842105263,
+        "read_tokens": 11307,
+        "read_ms": 3567,
+        "read_tok_s": 3169.890664423886
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4570.469199836271,
+        4665.464582041537,
+        4628.301321920621
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 40,
+        "gen_tok_s": 75.0,
+        "read_tokens": 93543,
+        "read_ms": 20105,
+        "read_tok_s": 4652.723203183288
+       }
+      }
+     },
+     "vram_peak_gib": 15.865047454833984
+    },
+    {
+     "vram_loaded_gib": 15.752307891845703,
+     "ttft_short_ms": [
+      165.73703498579562,
+      156.01851884275675,
+      185.68384600803256
+     ],
+     "gen_tok_s": [
+      202.71468235564254,
+      166.77731422266032,
+      194.01694625367028,
+      170.508731794058,
+      204.02126357592903,
+      163.5139132980391,
+      187.28890163964326,
+      183.47799562995792,
+      198.19915801468196,
+      159.79519137568397,
+      193.9522048942182,
+      175.69477789166646
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 33822,
+      "gen_tok_s": 181.6569097037431,
+      "read_tokens": 429,
+      "read_ms": 1454,
+      "read_tok_s": 295.0481430536451
+     },
+     "gen_vram_peak_gib": 15.769340515136719,
+     "gen_power_avg_w": 263.5568181818182,
+     "gen_power_peak_w": 273.0,
+     "gen_busy_avg_pct": 99.21022727272727,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1874.296129698776,
+        1924.5768377381178,
+        2023.308558353486
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 39,
+        "gen_tok_s": 76.92307692307693,
+        "read_tokens": 1668,
+        "read_ms": 812,
+        "read_tok_s": 2054.1871921182264
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3342.270206802713,
+        3292.8411261526794,
+        3316.853581236756
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 41,
+        "gen_tok_s": 73.17073170731707,
+        "read_tokens": 11307,
+        "read_ms": 3349,
+        "read_tok_s": 3376.231710958495
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4722.943566413116,
+        4671.099901293299,
+        4682.004121140075
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 40,
+        "gen_tok_s": 75.0,
+        "read_tokens": 93543,
+        "read_ms": 19808,
+        "read_tok_s": 4722.485864297254
+       }
+      }
+     },
+     "vram_peak_gib": 15.83852767944336
+    },
+    {
+     "vram_loaded_gib": 15.878459930419922,
+     "ttft_short_ms": [
+      166.31041397340596,
+      157.66130108386278,
+      155.49071691930294
+     ],
+     "gen_tok_s": [
+      194.77645699344305,
+      158.699494423971,
+      196.23098719874824,
+      178.43867632555074,
+      201.5238847150136,
+      157.55361928428445,
+      191.1512105151654,
+      173.34974797112253,
+      202.17888485379908,
+      157.3500460787401,
+      197.3052927918079,
+      179.19405540434136
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 34065,
+      "gen_tok_s": 180.3610744165566,
+      "read_tokens": 429,
+      "read_ms": 1462,
+      "read_tok_s": 293.43365253077974
+     },
+     "gen_vram_peak_gib": 15.879142761230469,
+     "gen_power_avg_w": 267.2415730337079,
+     "gen_power_peak_w": 274.0,
+     "gen_busy_avg_pct": 99.71348314606742,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1888.613316160737,
+        1913.8411571024183,
+        1900.0434772073431
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 39,
+        "gen_tok_s": 76.92307692307693,
+        "read_tokens": 1668,
+        "read_ms": 829,
+        "read_tok_s": 2012.062726176116
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3351.2599331320357,
+        3294.65570478394,
+        3303.125295244595
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 40,
+        "gen_tok_s": 75.0,
+        "read_tokens": 11307,
+        "read_ms": 3352,
+        "read_tok_s": 3373.2100238663484
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4775.566939516347,
+        4714.621106328696,
+        4725.739696935867
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 40,
+        "gen_tok_s": 75.0,
+        "read_tokens": 93543,
+        "read_ms": 19610,
+        "read_tok_s": 4770.168281489036
+       }
+      }
+     },
+     "vram_peak_gib": 15.879447937011719
+    },
+    {
+     "vram_loaded_gib": 15.76345443725586,
+     "ttft_short_ms": [
+      254.59876586683095,
+      243.92057000659406,
+      231.06403299607337
+     ],
+     "gen_tok_s": [
+      175.89911265308675,
+      143.89028038100938,
+      178.15682602983563,
+      180.72137532204744,
+      196.9148073173156,
+      158.69559499583312,
+      145.63032557256847,
+      163.3259074196335,
+      190.06108311417628,
+      157.25308576951363,
+      178.1761869538295,
+      163.92585003657936
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 36671,
+      "gen_tok_s": 167.5438357285048,
+      "read_tokens": 429,
+      "read_ms": 1559,
+      "read_tok_s": 275.1763951250802
+     },
+     "gen_vram_peak_gib": 15.846290588378906,
+     "gen_power_avg_w": 251.5497382198953,
+     "gen_power_peak_w": 289.0,
+     "gen_busy_avg_pct": 97.91623036649214,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1670.7614493263,
+        1966.451989433178,
+        2082.3140222046723
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 37,
+        "gen_tok_s": 81.08108108108108,
+        "read_tokens": 1668,
+        "read_ms": 834,
+        "read_tok_s": 2000.0
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3147.8289008231286,
+        3449.200223989678,
+        3783.6744477884968
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 39,
+        "gen_tok_s": 76.92307692307693,
+        "read_tokens": 11307,
+        "read_ms": 3226,
+        "read_tok_s": 3504.9597024178547
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4863.866229920366,
+        5030.004694189628,
+        4989.060902695558
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 39,
+        "gen_tok_s": 76.92307692307693,
+        "read_tokens": 93543,
+        "read_ms": 18726,
+        "read_tok_s": 4995.354053188081
+       }
+      }
+     },
+     "vram_peak_gib": 15.846290588378906
+    }
+   ]
+  },
+  "2bit-v44-stock-tuned": {
+   "load_s": 0.3,
+   "stage_s": {
+    "speed1": 56,
+    "humaneval1": 125,
+    "gsm8k1": 263,
+    "speed2": 56
+   },
+   "humaneval": {
+    "passed": 151,
+    "total": 164,
+    "ids": {
+     "HumanEval/0": true,
+     "HumanEval/1": true,
+     "HumanEval/2": true,
+     "HumanEval/3": true,
+     "HumanEval/4": true,
+     "HumanEval/5": true,
+     "HumanEval/6": true,
+     "HumanEval/7": true,
+     "HumanEval/8": true,
+     "HumanEval/9": false,
+     "HumanEval/10": true,
+     "HumanEval/11": true,
+     "HumanEval/12": true,
+     "HumanEval/13": true,
+     "HumanEval/14": true,
+     "HumanEval/15": true,
+     "HumanEval/16": true,
+     "HumanEval/17": true,
+     "HumanEval/18": true,
+     "HumanEval/19": true,
+     "HumanEval/20": true,
+     "HumanEval/21": true,
+     "HumanEval/22": true,
+     "HumanEval/23": true,
+     "HumanEval/24": true,
+     "HumanEval/25": true,
+     "HumanEval/26": true,
+     "HumanEval/27": true,
+     "HumanEval/28": true,
+     "HumanEval/29": true,
+     "HumanEval/30": true,
+     "HumanEval/31": true,
+     "HumanEval/32": true,
+     "HumanEval/33": true,
+     "HumanEval/34": true,
+     "HumanEval/35": true,
+     "HumanEval/36": true,
+     "HumanEval/37": true,
+     "HumanEval/38": true,
+     "HumanEval/39": true,
+     "HumanEval/40": true,
+     "HumanEval/41": true,
+     "HumanEval/42": true,
+     "HumanEval/43": true,
+     "HumanEval/44": true,
+     "HumanEval/45": true,
+     "HumanEval/46": true,
+     "HumanEval/47": true,
+     "HumanEval/48": true,
+     "HumanEval/49": true,
+     "HumanEval/50": true,
+     "HumanEval/51": true,
+     "HumanEval/52": true,
+     "HumanEval/53": true,
+     "HumanEval/54": true,
+     "HumanEval/55": true,
+     "HumanEval/56": true,
+     "HumanEval/57": true,
+     "HumanEval/58": true,
+     "HumanEval/59": true,
+     "HumanEval/60": true,
+     "HumanEval/61": true,
+     "HumanEval/62": true,
+     "HumanEval/63": true,
+     "HumanEval/64": true,
+     "HumanEval/65": true,
+     "HumanEval/66": true,
+     "HumanEval/67": true,
+     "HumanEval/68": true,
+     "HumanEval/69": true,
+     "HumanEval/70": true,
+     "HumanEval/71": true,
+     "HumanEval/72": true,
+     "HumanEval/73": true,
+     "HumanEval/74": true,
+     "HumanEval/75": false,
+     "HumanEval/76": true,
+     "HumanEval/77": true,
+     "HumanEval/78": true,
+     "HumanEval/79": true,
+     "HumanEval/80": true,
+     "HumanEval/81": true,
+     "HumanEval/82": true,
+     "HumanEval/83": true,
+     "HumanEval/84": true,
+     "HumanEval/85": true,
+     "HumanEval/86": true,
+     "HumanEval/87": true,
+     "HumanEval/88": true,
+     "HumanEval/89": true,
+     "HumanEval/90": true,
+     "HumanEval/91": false,
+     "HumanEval/92": true,
+     "HumanEval/93": false,
+     "HumanEval/94": true,
+     "HumanEval/95": true,
+     "HumanEval/96": true,
+     "HumanEval/97": false,
+     "HumanEval/98": true,
+     "HumanEval/99": true,
+     "HumanEval/100": true,
+     "HumanEval/101": false,
+     "HumanEval/102": false,
+     "HumanEval/103": true,
+     "HumanEval/104": true,
+     "HumanEval/105": true,
+     "HumanEval/106": true,
+     "HumanEval/107": true,
+     "HumanEval/108": false,
+     "HumanEval/109": true,
+     "HumanEval/110": true,
+     "HumanEval/111": true,
+     "HumanEval/112": true,
+     "HumanEval/113": true,
+     "HumanEval/114": true,
+     "HumanEval/115": true,
+     "HumanEval/116": true,
+     "HumanEval/117": true,
+     "HumanEval/118": true,
+     "HumanEval/119": true,
+     "HumanEval/120": false,
+     "HumanEval/121": true,
+     "HumanEval/122": true,
+     "HumanEval/123": true,
+     "HumanEval/124": true,
+     "HumanEval/125": true,
+     "HumanEval/126": true,
+     "HumanEval/127": false,
+     "HumanEval/128": true,
+     "HumanEval/129": true,
+     "HumanEval/130": false,
+     "HumanEval/131": true,
+     "HumanEval/132": false,
+     "HumanEval/133": true,
+     "HumanEval/134": true,
+     "HumanEval/135": true,
+     "HumanEval/136": true,
+     "HumanEval/137": true,
+     "HumanEval/138": true,
+     "HumanEval/139": true,
+     "HumanEval/140": true,
+     "HumanEval/141": true,
+     "HumanEval/142": true,
+     "HumanEval/143": true,
+     "HumanEval/144": true,
+     "HumanEval/145": false,
+     "HumanEval/146": true,
+     "HumanEval/147": true,
+     "HumanEval/148": true,
+     "HumanEval/149": true,
+     "HumanEval/150": true,
+     "HumanEval/151": true,
+     "HumanEval/152": true,
+     "HumanEval/153": true,
+     "HumanEval/154": true,
+     "HumanEval/155": true,
+     "HumanEval/156": true,
+     "HumanEval/157": true,
+     "HumanEval/158": true,
+     "HumanEval/159": true,
+     "HumanEval/160": true,
+     "HumanEval/161": true,
+     "HumanEval/162": true,
+     "HumanEval/163": true
+    }
+   },
+   "gsm8k": {
+    "correct": 243,
+    "total": 250,
+    "ids": {
+     "gsm8k-8": true,
+     "gsm8k-9": true,
+     "gsm8k-35": true,
+     "gsm8k-36": true,
+     "gsm8k-42": true,
+     "gsm8k-44": true,
+     "gsm8k-48": true,
+     "gsm8k-53": true,
+     "gsm8k-56": true,
+     "gsm8k-60": true,
+     "gsm8k-63": true,
+     "gsm8k-64": true,
+     "gsm8k-68": true,
+     "gsm8k-77": true,
+     "gsm8k-84": true,
+     "gsm8k-87": false,
+     "gsm8k-88": true,
+     "gsm8k-95": true,
+     "gsm8k-103": true,
+     "gsm8k-106": true,
+     "gsm8k-108": true,
+     "gsm8k-116": true,
+     "gsm8k-118": true,
+     "gsm8k-123": true,
+     "gsm8k-138": true,
+     "gsm8k-139": false,
+     "gsm8k-150": true,
+     "gsm8k-152": true,
+     "gsm8k-158": true,
+     "gsm8k-161": true,
+     "gsm8k-164": true,
+     "gsm8k-185": true,
+     "gsm8k-191": true,
+     "gsm8k-192": true,
+     "gsm8k-193": true,
+     "gsm8k-197": true,
+     "gsm8k-198": true,
+     "gsm8k-205": true,
+     "gsm8k-209": true,
+     "gsm8k-213": true,
+     "gsm8k-220": true,
+     "gsm8k-221": true,
+     "gsm8k-237": true,
+     "gsm8k-238": true,
+     "gsm8k-254": true,
+     "gsm8k-257": true,
+     "gsm8k-260": true,
+     "gsm8k-262": true,
+     "gsm8k-265": true,
+     "gsm8k-268": true,
+     "gsm8k-276": true,
+     "gsm8k-284": true,
+     "gsm8k-287": true,
+     "gsm8k-296": true,
+     "gsm8k-297": true,
+     "gsm8k-299": true,
+     "gsm8k-307": true,
+     "gsm8k-309": true,
+     "gsm8k-311": true,
+     "gsm8k-317": true,
+     "gsm8k-319": true,
+     "gsm8k-320": true,
+     "gsm8k-329": true,
+     "gsm8k-339": true,
+     "gsm8k-340": true,
+     "gsm8k-346": true,
+     "gsm8k-347": true,
+     "gsm8k-352": true,
+     "gsm8k-353": true,
+     "gsm8k-357": true,
+     "gsm8k-374": true,
+     "gsm8k-377": true,
+     "gsm8k-379": true,
+     "gsm8k-387": true,
+     "gsm8k-392": true,
+     "gsm8k-393": true,
+     "gsm8k-396": true,
+     "gsm8k-397": true,
+     "gsm8k-398": true,
+     "gsm8k-401": true,
+     "gsm8k-405": true,
+     "gsm8k-406": true,
+     "gsm8k-409": true,
+     "gsm8k-412": true,
+     "gsm8k-423": false,
+     "gsm8k-427": false,
+     "gsm8k-436": true,
+     "gsm8k-439": true,
+     "gsm8k-442": true,
+     "gsm8k-443": true,
+     "gsm8k-448": true,
+     "gsm8k-451": true,
+     "gsm8k-452": true,
+     "gsm8k-453": true,
+     "gsm8k-459": true,
+     "gsm8k-466": false,
+     "gsm8k-475": true,
+     "gsm8k-476": true,
+     "gsm8k-487": true,
+     "gsm8k-489": true,
+     "gsm8k-492": true,
+     "gsm8k-498": true,
+     "gsm8k-501": true,
+     "gsm8k-508": true,
+     "gsm8k-509": true,
+     "gsm8k-510": true,
+     "gsm8k-511": true,
+     "gsm8k-512": true,
+     "gsm8k-517": true,
+     "gsm8k-519": true,
+     "gsm8k-538": true,
+     "gsm8k-539": true,
+     "gsm8k-541": true,
+     "gsm8k-542": true,
+     "gsm8k-546": true,
+     "gsm8k-554": true,
+     "gsm8k-557": true,
+     "gsm8k-558": true,
+     "gsm8k-560": true,
+     "gsm8k-561": true,
+     "gsm8k-565": true,
+     "gsm8k-569": true,
+     "gsm8k-572": true,
+     "gsm8k-579": true,
+     "gsm8k-582": true,
+     "gsm8k-587": true,
+     "gsm8k-591": true,
+     "gsm8k-592": true,
+     "gsm8k-621": true,
+     "gsm8k-622": true,
+     "gsm8k-626": true,
+     "gsm8k-630": true,
+     "gsm8k-633": true,
+     "gsm8k-642": true,
+     "gsm8k-650": true,
+     "gsm8k-651": true,
+     "gsm8k-663": true,
+     "gsm8k-665": true,
+     "gsm8k-678": true,
+     "gsm8k-686": true,
+     "gsm8k-694": true,
+     "gsm8k-696": true,
+     "gsm8k-703": true,
+     "gsm8k-710": true,
+     "gsm8k-722": true,
+     "gsm8k-723": true,
+     "gsm8k-724": true,
+     "gsm8k-732": true,
+     "gsm8k-733": true,
+     "gsm8k-737": true,
+     "gsm8k-742": true,
+     "gsm8k-744": true,
+     "gsm8k-747": true,
+     "gsm8k-756": true,
+     "gsm8k-759": true,
+     "gsm8k-767": true,
+     "gsm8k-775": true,
+     "gsm8k-785": true,
+     "gsm8k-786": true,
+     "gsm8k-789": true,
+     "gsm8k-791": true,
+     "gsm8k-802": true,
+     "gsm8k-803": true,
+     "gsm8k-804": true,
+     "gsm8k-806": true,
+     "gsm8k-817": true,
+     "gsm8k-820": true,
+     "gsm8k-837": true,
+     "gsm8k-841": true,
+     "gsm8k-848": true,
+     "gsm8k-851": true,
+     "gsm8k-855": true,
+     "gsm8k-858": true,
+     "gsm8k-860": true,
+     "gsm8k-864": true,
+     "gsm8k-867": true,
+     "gsm8k-868": true,
+     "gsm8k-873": true,
+     "gsm8k-875": true,
+     "gsm8k-878": true,
+     "gsm8k-880": true,
+     "gsm8k-881": true,
+     "gsm8k-889": true,
+     "gsm8k-897": true,
+     "gsm8k-921": true,
+     "gsm8k-923": true,
+     "gsm8k-928": true,
+     "gsm8k-944": true,
+     "gsm8k-945": true,
+     "gsm8k-952": false,
+     "gsm8k-953": true,
+     "gsm8k-954": true,
+     "gsm8k-967": true,
+     "gsm8k-971": true,
+     "gsm8k-986": true,
+     "gsm8k-988": true,
+     "gsm8k-989": true,
+     "gsm8k-1001": true,
+     "gsm8k-1004": true,
+     "gsm8k-1018": true,
+     "gsm8k-1025": true,
+     "gsm8k-1027": true,
+     "gsm8k-1043": true,
+     "gsm8k-1058": true,
+     "gsm8k-1059": true,
+     "gsm8k-1063": true,
+     "gsm8k-1066": true,
+     "gsm8k-1067": true,
+     "gsm8k-1071": true,
+     "gsm8k-1075": true,
+     "gsm8k-1078": true,
+     "gsm8k-1081": true,
+     "gsm8k-1083": true,
+     "gsm8k-1089": true,
+     "gsm8k-1099": true,
+     "gsm8k-1103": true,
+     "gsm8k-1107": true,
+     "gsm8k-1109": true,
+     "gsm8k-1111": true,
+     "gsm8k-1114": true,
+     "gsm8k-1116": true,
+     "gsm8k-1119": true,
+     "gsm8k-1121": true,
+     "gsm8k-1132": true,
+     "gsm8k-1136": true,
+     "gsm8k-1145": true,
+     "gsm8k-1149": true,
+     "gsm8k-1151": true,
+     "gsm8k-1152": true,
+     "gsm8k-1190": true,
+     "gsm8k-1194": true,
+     "gsm8k-1208": true,
+     "gsm8k-1213": true,
+     "gsm8k-1233": true,
+     "gsm8k-1238": true,
+     "gsm8k-1247": true,
+     "gsm8k-1249": true,
+     "gsm8k-1250": true,
+     "gsm8k-1258": true,
+     "gsm8k-1262": true,
+     "gsm8k-1264": true,
+     "gsm8k-1267": true,
+     "gsm8k-1270": true,
+     "gsm8k-1281": true,
+     "gsm8k-1282": true,
+     "gsm8k-1290": true,
+     "gsm8k-1294": true,
+     "gsm8k-1309": false,
+     "gsm8k-1310": true,
+     "gsm8k-1311": true
+    }
+   },
+   "speed": [
+    {
+     "vram_loaded_gib": 15.899280548095703,
+     "ttft_short_ms": [
+      183.61467099748552,
+      174.97944901697338,
+      144.64853797107935
+     ],
+     "gen_tok_s": [
+      306.82981668253325,
+      186.6676569767839,
+      271.41074433296257,
+      233.93735391219187,
+      307.1623069145587,
+      180.45627793818062,
+      268.3905886174485,
+      231.3881280383176,
+      305.3624000104391,
+      183.84517545595475,
+      215.36772011134954,
+      222.17533651484138
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 26295,
+      "gen_tok_s": 233.656588705077,
+      "read_tokens": 429,
+      "read_ms": 1254,
+      "read_tok_s": 342.10526315789474
+     },
+     "gen_vram_peak_gib": 15.899311065673828,
+     "gen_power_avg_w": 289.9492753623188,
+     "gen_power_peak_w": 322.0,
+     "gen_busy_avg_pct": 97.6086956521739,
+     "pp": {
+      "512": {
+       "tok_s": [
+        1720.9721972504678,
+        2040.6561988694452,
+        2135.057534428977
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 1668,
+        "read_ms": 820,
+        "read_tok_s": 2034.1463414634147
+       }
+      },
+      "4096": {
+       "tok_s": [
+        2933.0442937742937,
+        3479.085374137801,
+        3475.8203864416387
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3394,
+        "read_tok_s": 3331.467295226871
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4497.4894604536275,
+        4525.473586886952,
+        4558.563003474295
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 20504,
+        "read_tok_s": 4562.182988685135
+       }
+      }
+     },
+     "vram_peak_gib": 15.908683776855469
+    },
+    {
+     "vram_loaded_gib": 15.898063659667969,
+     "ttft_short_ms": [
+      126.9444040954113,
+      115.91639393009245,
+      115.60513684526086
+     ],
+     "gen_tok_s": [
+      310.0924795101176,
+      189.0028331658137,
+      272.40450109487915,
+      234.81068937805267,
+      306.6131996024323,
+      187.76701851232843,
+      269.85258410597993,
+      233.64199830400707,
+      306.0914414251644,
+      186.9561720183185,
+      272.2022905087342,
+      232.97507468595845
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 25448,
+      "gen_tok_s": 241.43351147437915,
+      "read_tokens": 429,
+      "read_ms": 1134,
+      "read_tok_s": 378.30687830687833
+     },
+     "gen_vram_peak_gib": 15.898063659667969,
+     "gen_power_avg_w": 302.1278195488722,
+     "gen_power_peak_w": 320.0,
+     "gen_busy_avg_pct": 99,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2170.4002050208646,
+        2174.975673012147,
+        2135.277134637454
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 25,
+        "gen_tok_s": 120.0,
+        "read_tokens": 1668,
+        "read_ms": 739,
+        "read_tok_s": 2257.104194857916
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3489.2514202210173,
+        3486.188558631767,
+        3487.5040980815984
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3198,
+        "read_tok_s": 3535.6472795497184
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4649.581963462541,
+        4653.335017761787,
+        4636.39523372271
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 28,
+        "gen_tok_s": 107.14285714285714,
+        "read_tokens": 93543,
+        "read_ms": 20018,
+        "read_tok_s": 4672.944350084924
+       }
+      }
+     },
+     "vram_peak_gib": 15.903526306152344
+    },
+    {
+     "vram_loaded_gib": 15.910736083984375,
+     "ttft_short_ms": [
+      178.4375850111246,
+      175.09867600165308,
+      145.13060403987765
+     ],
+     "gen_tok_s": [
+      307.2265321166054,
+      188.74358522133292,
+      271.5511782214463,
+      234.3484290731833,
+      307.34732621707656,
+      185.7026226437008,
+      272.2998986943909,
+      233.56430890796602,
+      305.9568403293576,
+      187.14339023404898,
+      272.48709365767024,
+      233.05906228282214
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 25482,
+      "gen_tok_s": 241.11137273369437,
+      "read_tokens": 429,
+      "read_ms": 1138,
+      "read_tok_s": 376.97715289982426
+     },
+     "gen_vram_peak_gib": 15.910736083984375,
+     "gen_power_avg_w": 301.187969924812,
+     "gen_power_peak_w": 320.0,
+     "gen_busy_avg_pct": 99.60902255639098,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2096.4437270562275,
+        2171.009217346272,
+        2176.4789749210354
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 1668,
+        "read_ms": 743,
+        "read_tok_s": 2244.952893674293
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3441.8499903075594,
+        3445.32685363456,
+        3482.1944934603016
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3228,
+        "read_tok_s": 3502.7881040892194
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4556.00765188256,
+        4667.345410513986,
+        4657.236393785671
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 20098,
+        "read_tok_s": 4654.343715792616
+       }
+      }
+     },
+     "vram_peak_gib": 15.910736083984375
+    },
+    {
+     "vram_loaded_gib": 15.903453826904297,
+     "ttft_short_ms": [
+      161.03120311163366,
+      137.31039315462112,
+      123.5947038512677
+     ],
+     "gen_tok_s": [
+      305.64090246134487,
+      186.98213939218832,
+      271.48008714730724,
+      232.90168344499475,
+      304.0985766275875,
+      186.8903949849588,
+      272.2815505932996,
+      232.5737264173999,
+      305.7491423643008,
+      186.75390226039133,
+      272.05115840933934,
+      233.04835713433675
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 25550,
+      "gen_tok_s": 240.4696673189824,
+      "read_tokens": 429,
+      "read_ms": 1130,
+      "read_tok_s": 379.646017699115
+     },
+     "gen_vram_peak_gib": 15.903499603271484,
+     "gen_power_avg_w": 304.6842105263158,
+     "gen_power_peak_w": 321.0,
+     "gen_busy_avg_pct": 99.40601503759399,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2156.282525608603,
+        2171.17032746617,
+        2156.109719471757
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 26,
+        "gen_tok_s": 115.38461538461539,
+        "read_tokens": 1668,
+        "read_ms": 737,
+        "read_tok_s": 2263.2293080054274
+       }
+      },
+      "4096": {
+       "tok_s": [
+        3027.133818362422,
+        3491.4415161026704,
+        3418.1521223590457
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 3368,
+        "read_tok_s": 3357.185273159145
+       }
+      },
+      "32768": {
+       "tok_s": [
+        4619.549517807283,
+        4662.091137259896,
+        4664.382119252644
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 20019,
+        "read_tok_s": 4672.71092462161
+       }
+      }
+     },
+     "vram_peak_gib": 15.903499603271484
+    }
+   ]
+  },
+  "2bit-v44-ours": {
+   "load_s": 0.1,
+   "speed": [
+    {
+     "vram_loaded_gib": 15.903556823730469,
+     "ttft_short_ms": [
+      95.48212704248726,
+      92.37929782830179,
+      92.36215800046921
+     ],
+     "gen_tok_s": [
+      386.0605674777438,
+      200.81975142103084,
+      291.7643619122759,
+      276.866430890016,
+      395.0497654590865,
+      200.7664826731021,
+      295.4525408716143,
+      276.31260702827166,
+      396.28834261888886,
+      200.79884484287717,
+      294.54096856945466,
+      275.96339853196025
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 22405,
+      "gen_tok_s": 274.2245034590493,
+      "read_tokens": 429,
+      "read_ms": 873,
+      "read_tok_s": 491.40893470790377
+     },
+     "gen_vram_peak_gib": 15.903556823730469,
+     "gen_power_avg_w": 290.3076923076923,
+     "gen_power_peak_w": 313.0,
+     "gen_busy_avg_pct": 98.83760683760684,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2572.5289253682695,
+        2589.9950121658035,
+        2572.802477693954
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 1668,
+        "read_ms": 613,
+        "read_tok_s": 2721.0440456769984
+       }
+      },
+      "4096": {
+       "tok_s": [
+        4858.78535321044,
+        4706.118324859378,
+        4654.240533246106
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 11307,
+        "read_ms": 2342,
+        "read_tok_s": 4827.924850555081
+       }
+      },
+      "32768": {
+       "tok_s": [
+        6494.343341936051,
+        6427.837380228215,
+        6388.554790002895
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 27,
+        "gen_tok_s": 111.1111111111111,
+        "read_tokens": 93543,
+        "read_ms": 14418,
+        "read_tok_s": 6487.9317519766955
+       }
+      }
+     },
+     "vram_peak_gib": 15.903556823730469
+    },
+    {
+     "vram_loaded_gib": 15.897998809814453,
+     "ttft_short_ms": [
+      94.17427098378539,
+      90.951566118747,
+      90.6711749266833
+     ],
+     "gen_tok_s": [
+      395.6823724617862,
+      200.6595549902526,
+      294.4252360260163,
+      275.73069768942264,
+      393.455677085614,
+      200.68822267662074,
+      294.6298747032927,
+      275.66314400249246,
+      393.27006496685055,
+      200.72859451090335,
+      294.55131022835593,
+      275.7534662780086
+     ],
+     "gen_engine_log": {
+      "gen_tokens": 6144,
+      "gen_ms": 22394,
+      "gen_tok_s": 274.3592033580423,
+      "read_tokens": 429,
+      "read_ms": 863,
+      "read_tok_s": 497.10312862108924
+     },
+     "gen_vram_peak_gib": 15.897998809814453,
+     "gen_power_avg_w": 303.92241379310343,
+     "gen_power_peak_w": 318.0,
+     "gen_busy_avg_pct": 99.58620689655173,
+     "pp": {
+      "512": {
+       "tok_s": [
+        2581.1432640255966,
+        2572.4546202475194,
+        2563.560296213799
+       ],
+       "prompt_tokens": [
+        556,
+        556,
+        556
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 24,
+        "gen_tok_s": 125.0,
+        "read_tokens": 1668,
+        "read_ms": 613,
+        "read_tok_s": 2721.0440456769984
+       }
+      },
+      "4096": {
+       "tok_s": [
+        4875.0023264530255,
+        4680.8743487122865,
+        4571.793197480249
+       ],
+       "prompt_tokens": [
+        3769,
+        3769,
+        3769
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 28,
+        "gen_tok_s": 107.14285714285714,
+        "read_tokens": 11307,
+        "read_ms": 2359,
+        "read_tok_s": 4793.132683340398
+       }
+      },
+      "32768": {
+       "tok_s": [
+        6539.7760949746635,
+        6467.435405074945,
+        6472.163994125171
+       ],
+       "prompt_tokens": [
+        31181,
+        31181,
+        31181
+       ],
+       "engine_log": {
+        "gen_tokens": 3,
+        "gen_ms": 28,
+        "gen_tok_s": 107.14285714285714,
+        "read_tokens": 93543,
+        "read_ms": 14301,
+        "read_tok_s": 6541.011118103629
+       }
+      }
+     },
+     "vram_peak_gib": 15.897998809814453
+    }
+   ],
+   "stage_s": {
+    "speed1": 46,
+    "humaneval1": 106,
+    "gsm8k1": 207,
+    "speed2": 45
+   },
+   "humaneval": {
+    "passed": 150,
+    "total": 164,
+    "ids": {
+     "HumanEval/0": true,
+     "HumanEval/1": true,
+     "HumanEval/2": true,
+     "HumanEval/3": true,
+     "HumanEval/4": true,
+     "HumanEval/5": true,
+     "HumanEval/6": true,
+     "HumanEval/7": true,
+     "HumanEval/8": true,
+     "HumanEval/9": false,
+     "HumanEval/10": true,
+     "HumanEval/11": true,
+     "HumanEval/12": true,
+     "HumanEval/13": true,
+     "HumanEval/14": true,
+     "HumanEval/15": true,
+     "HumanEval/16": true,
+     "HumanEval/17": true,
+     "HumanEval/18": true,
+     "HumanEval/19": true,
+     "HumanEval/20": true,
+     "HumanEval/21": true,
+     "HumanEval/22": true,
+     "HumanEval/23": true,
+     "HumanEval/24": true,
+     "HumanEval/25": true,
+     "HumanEval/26": true,
+     "HumanEval/27": true,
+     "HumanEval/28": true,
+     "HumanEval/29": true,
+     "HumanEval/30": true,
+     "HumanEval/31": true,
+     "HumanEval/32": true,
+     "HumanEval/33": true,
+     "HumanEval/34": true,
+     "HumanEval/35": true,
+     "HumanEval/36": true,
+     "HumanEval/37": true,
+     "HumanEval/38": true,
+     "HumanEval/39": true,
+     "HumanEval/40": true,
+     "HumanEval/41": true,
+     "HumanEval/42": true,
+     "HumanEval/43": true,
+     "HumanEval/44": true,
+     "HumanEval/45": true,
+     "HumanEval/46": true,
+     "HumanEval/47": true,
+     "HumanEval/48": true,
+     "HumanEval/49": true,
+     "HumanEval/50": true,
+     "HumanEval/51": true,
+     "HumanEval/52": true,
+     "HumanEval/53": true,
+     "HumanEval/54": true,
+     "HumanEval/55": true,
+     "HumanEval/56": true,
+     "HumanEval/57": true,
+     "HumanEval/58": true,
+     "HumanEval/59": true,
+     "HumanEval/60": true,
+     "HumanEval/61": true,
+     "HumanEval/62": true,
+     "HumanEval/63": true,
+     "HumanEval/64": true,
+     "HumanEval/65": true,
+     "HumanEval/66": true,
+     "HumanEval/67": true,
+     "HumanEval/68": true,
+     "HumanEval/69": true,
+     "HumanEval/70": true,
+     "HumanEval/71": true,
+     "HumanEval/72": true,
+     "HumanEval/73": true,
+     "HumanEval/74": true,
+     "HumanEval/75": false,
+     "HumanEval/76": true,
+     "HumanEval/77": true,
+     "HumanEval/78": true,
+     "HumanEval/79": true,
+     "HumanEval/80": true,
+     "HumanEval/81": true,
+     "HumanEval/82": true,
+     "HumanEval/83": true,
+     "HumanEval/84": true,
+     "HumanEval/85": true,
+     "HumanEval/86": true,
+     "HumanEval/87": true,
+     "HumanEval/88": true,
+     "HumanEval/89": true,
+     "HumanEval/90": true,
+     "HumanEval/91": true,
+     "HumanEval/92": true,
+     "HumanEval/93": false,
+     "HumanEval/94": true,
+     "HumanEval/95": true,
+     "HumanEval/96": true,
+     "HumanEval/97": false,
+     "HumanEval/98": true,
+     "HumanEval/99": true,
+     "HumanEval/100": true,
+     "HumanEval/101": false,
+     "HumanEval/102": false,
+     "HumanEval/103": true,
+     "HumanEval/104": true,
+     "HumanEval/105": true,
+     "HumanEval/106": true,
+     "HumanEval/107": true,
+     "HumanEval/108": false,
+     "HumanEval/109": true,
+     "HumanEval/110": true,
+     "HumanEval/111": true,
+     "HumanEval/112": true,
+     "HumanEval/113": true,
+     "HumanEval/114": true,
+     "HumanEval/115": true,
+     "HumanEval/116": true,
+     "HumanEval/117": true,
+     "HumanEval/118": true,
+     "HumanEval/119": false,
+     "HumanEval/120": false,
+     "HumanEval/121": true,
+     "HumanEval/122": true,
+     "HumanEval/123": true,
+     "HumanEval/124": true,
+     "HumanEval/125": true,
+     "HumanEval/126": true,
+     "HumanEval/127": false,
+     "HumanEval/128": true,
+     "HumanEval/129": false,
+     "HumanEval/130": false,
+     "HumanEval/131": true,
+     "HumanEval/132": false,
+     "HumanEval/133": true,
+     "HumanEval/134": true,
+     "HumanEval/135": true,
+     "HumanEval/136": true,
+     "HumanEval/137": true,
+     "HumanEval/138": true,
+     "HumanEval/139": true,
+     "HumanEval/140": true,
+     "HumanEval/141": true,
+     "HumanEval/142": true,
+     "HumanEval/143": true,
+     "HumanEval/144": true,
+     "HumanEval/145": false,
+     "HumanEval/146": true,
+     "HumanEval/147": true,
+     "HumanEval/148": true,
+     "HumanEval/149": true,
+     "HumanEval/150": true,
+     "HumanEval/151": true,
+     "HumanEval/152": true,
+     "HumanEval/153": true,
+     "HumanEval/154": true,
+     "HumanEval/155": true,
+     "HumanEval/156": true,
+     "HumanEval/157": true,
+     "HumanEval/158": true,
+     "HumanEval/159": true,
+     "HumanEval/160": true,
+     "HumanEval/161": true,
+     "HumanEval/162": true,
+     "HumanEval/163": true
+    }
+   },
+   "gsm8k": {
+    "correct": 242,
+    "total": 250,
+    "ids": {
+     "gsm8k-8": true,
+     "gsm8k-9": true,
+     "gsm8k-35": true,
+     "gsm8k-36": true,
+     "gsm8k-42": true,
+     "gsm8k-44": true,
+     "gsm8k-48": true,
+     "gsm8k-53": true,
+     "gsm8k-56": true,
+     "gsm8k-60": true,
+     "gsm8k-63": true,
+     "gsm8k-64": true,
+     "gsm8k-68": true,
+     "gsm8k-77": true,
+     "gsm8k-84": true,
+     "gsm8k-87": true,
+     "gsm8k-88": true,
+     "gsm8k-95": true,
+     "gsm8k-103": true,
+     "gsm8k-106": true,
+     "gsm8k-108": true,
+     "gsm8k-116": true,
+     "gsm8k-118": true,
+     "gsm8k-123": true,
+     "gsm8k-138": true,
+     "gsm8k-139": true,
+     "gsm8k-150": true,
+     "gsm8k-152": true,
+     "gsm8k-158": true,
+     "gsm8k-161": true,
+     "gsm8k-164": true,
+     "gsm8k-185": true,
+     "gsm8k-191": true,
+     "gsm8k-192": true,
+     "gsm8k-193": true,
+     "gsm8k-197": true,
+     "gsm8k-198": true,
+     "gsm8k-205": true,
+     "gsm8k-209": false,
+     "gsm8k-213": true,
+     "gsm8k-220": true,
+     "gsm8k-221": true,
+     "gsm8k-237": true,
+     "gsm8k-238": true,
+     "gsm8k-254": true,
+     "gsm8k-257": true,
+     "gsm8k-260": true,
+     "gsm8k-262": true,
+     "gsm8k-265": true,
+     "gsm8k-268": true,
+     "gsm8k-276": true,
+     "gsm8k-284": true,
+     "gsm8k-287": true,
+     "gsm8k-296": true,
+     "gsm8k-297": true,
+     "gsm8k-299": true,
+     "gsm8k-307": true,
+     "gsm8k-309": true,
+     "gsm8k-311": true,
+     "gsm8k-317": true,
+     "gsm8k-319": true,
+     "gsm8k-320": true,
+     "gsm8k-329": true,
+     "gsm8k-339": true,
+     "gsm8k-340": true,
+     "gsm8k-346": true,
+     "gsm8k-347": true,
+     "gsm8k-352": true,
+     "gsm8k-353": true,
+     "gsm8k-357": true,
+     "gsm8k-374": true,
+     "gsm8k-377": true,
+     "gsm8k-379": true,
+     "gsm8k-387": true,
+     "gsm8k-392": true,
+     "gsm8k-393": true,
+     "gsm8k-396": true,
+     "gsm8k-397": true,
+     "gsm8k-398": true,
+     "gsm8k-401": true,
+     "gsm8k-405": true,
+     "gsm8k-406": false,
+     "gsm8k-409": false,
+     "gsm8k-412": true,
+     "gsm8k-423": false,
+     "gsm8k-427": true,
+     "gsm8k-436": true,
+     "gsm8k-439": true,
+     "gsm8k-442": true,
+     "gsm8k-443": true,
+     "gsm8k-448": true,
+     "gsm8k-451": true,
+     "gsm8k-452": true,
+     "gsm8k-453": true,
+     "gsm8k-459": true,
+     "gsm8k-466": true,
+     "gsm8k-475": true,
+     "gsm8k-476": true,
+     "gsm8k-487": true,
+     "gsm8k-489": true,
+     "gsm8k-492": true,
+     "gsm8k-498": true,
+     "gsm8k-501": true,
+     "gsm8k-508": true,
+     "gsm8k-509": true,
+     "gsm8k-510": true,
+     "gsm8k-511": true,
+     "gsm8k-512": true,
+     "gsm8k-517": true,
+     "gsm8k-519": true,
+     "gsm8k-538": true,
+     "gsm8k-539": false,
+     "gsm8k-541": true,
+     "gsm8k-542": true,
+     "gsm8k-546": true,
+     "gsm8k-554": true,
+     "gsm8k-557": true,
+     "gsm8k-558": true,
+     "gsm8k-560": true,
+     "gsm8k-561": true,
+     "gsm8k-565": true,
+     "gsm8k-569": true,
+     "gsm8k-572": true,
+     "gsm8k-579": true,
+     "gsm8k-582": true,
+     "gsm8k-587": true,
+     "gsm8k-591": true,
+     "gsm8k-592": true,
+     "gsm8k-621": true,
+     "gsm8k-622": true,
+     "gsm8k-626": true,
+     "gsm8k-630": true,
+     "gsm8k-633": true,
+     "gsm8k-642": true,
+     "gsm8k-650": true,
+     "gsm8k-651": true,
+     "gsm8k-663": true,
+     "gsm8k-665": true,
+     "gsm8k-678": true,
+     "gsm8k-686": true,
+     "gsm8k-694": true,
+     "gsm8k-696": true,
+     "gsm8k-703": true,
+     "gsm8k-710": true,
+     "gsm8k-722": true,
+     "gsm8k-723": true,
+     "gsm8k-724": true,
+     "gsm8k-732": true,
+     "gsm8k-733": true,
+     "gsm8k-737": true,
+     "gsm8k-742": true,
+     "gsm8k-744": true,
+     "gsm8k-747": true,
+     "gsm8k-756": true,
+     "gsm8k-759": true,
+     "gsm8k-767": true,
+     "gsm8k-775": true,
+     "gsm8k-785": true,
+     "gsm8k-786": true,
+     "gsm8k-789": true,
+     "gsm8k-791": true,
+     "gsm8k-802": true,
+     "gsm8k-803": true,
+     "gsm8k-804": true,
+     "gsm8k-806": true,
+     "gsm8k-817": true,
+     "gsm8k-820": true,
+     "gsm8k-837": true,
+     "gsm8k-841": true,
+     "gsm8k-848": true,
+     "gsm8k-851": true,
+     "gsm8k-855": true,
+     "gsm8k-858": true,
+     "gsm8k-860": true,
+     "gsm8k-864": true,
+     "gsm8k-867": true,
+     "gsm8k-868": true,
+     "gsm8k-873": true,
+     "gsm8k-875": true,
+     "gsm8k-878": true,
+     "gsm8k-880": true,
+     "gsm8k-881": true,
+     "gsm8k-889": true,
+     "gsm8k-897": true,
+     "gsm8k-921": true,
+     "gsm8k-923": true,
+     "gsm8k-928": true,
+     "gsm8k-944": true,
+     "gsm8k-945": true,
+     "gsm8k-952": false,
+     "gsm8k-953": false,
+     "gsm8k-954": true,
+     "gsm8k-967": true,
+     "gsm8k-971": true,
+     "gsm8k-986": true,
+     "gsm8k-988": true,
+     "gsm8k-989": true,
+     "gsm8k-1001": true,
+     "gsm8k-1004": true,
+     "gsm8k-1018": true,
+     "gsm8k-1025": true,
+     "gsm8k-1027": true,
+     "gsm8k-1043": true,
+     "gsm8k-1058": true,
+     "gsm8k-1059": true,
+     "gsm8k-1063": true,
+     "gsm8k-1066": true,
+     "gsm8k-1067": true,
+     "gsm8k-1071": true,
+     "gsm8k-1075": true,
+     "gsm8k-1078": true,
+     "gsm8k-1081": true,
+     "gsm8k-1083": true,
+     "gsm8k-1089": true,
+     "gsm8k-1099": true,
+     "gsm8k-1103": true,
+     "gsm8k-1107": true,
+     "gsm8k-1109": true,
+     "gsm8k-1111": true,
+     "gsm8k-1114": true,
+     "gsm8k-1116": true,
+     "gsm8k-1119": true,
+     "gsm8k-1121": true,
+     "gsm8k-1132": true,
+     "gsm8k-1136": true,
+     "gsm8k-1145": true,
+     "gsm8k-1149": true,
+     "gsm8k-1151": true,
+     "gsm8k-1152": true,
+     "gsm8k-1190": true,
+     "gsm8k-1194": true,
+     "gsm8k-1208": true,
+     "gsm8k-1213": true,
+     "gsm8k-1233": true,
+     "gsm8k-1238": true,
+     "gsm8k-1247": true,
+     "gsm8k-1249": true,
+     "gsm8k-1250": true,
+     "gsm8k-1258": true,
+     "gsm8k-1262": true,
+     "gsm8k-1264": true,
+     "gsm8k-1267": true,
+     "gsm8k-1270": true,
+     "gsm8k-1281": true,
+     "gsm8k-1282": true,
+     "gsm8k-1290": true,
+     "gsm8k-1294": true,
+     "gsm8k-1309": false,
+     "gsm8k-1310": true,
+     "gsm8k-1311": true
+    }
+   }
+  }
+ },
+ "done": [
+  [
+   "3bit-stock",
+   "speed",
+   1
+  ],
+  [
+   "3bit-stock-tuned",
+   "speed",
+   1
+  ],
+  [
+   "3bit-ours",
+   "speed",
+   1
+  ],
+  [
+   "3bit-ours",
+   "humaneval",
+   1
+  ],
+  [
+   "3bit-ours",
+   "gsm8k",
+   1
+  ],
+  [
+   "3bit-ours",
+   "samples",
+   1
+  ],
+  [
+   "2bit-stock",
+   "speed",
+   1
+  ],
+  [
+   "2bit-stock",
+   "humaneval",
+   1
+  ],
+  [
+   "2bit-stock",
+   "gsm8k",
+   1
+  ],
+  [
+   "2bit-stock-tuned",
+   "speed",
+   1
+  ],
+  [
+   "2bit-v0.2.42b",
+   "speed",
+   1
+  ],
+  [
+   "2bit-v0.2.42n",
+   "speed",
+   1
+  ],
+  [
+   "2bit-v0.2.42d",
+   "speed",
+   1
+  ],
+  [
+   "2bit-v0.2.42r",
+   "speed",
+   1
+  ],
+  [
+   "2bit-v0.2.42f",
+   "speed",
+   1
+  ],
+  [
+   "2bit-live",
+   "speed",
+   1
+  ],
+  [
+   "2bit-live",
+   "humaneval",
+   1
+  ],
+  [
+   "2bit-live",
+   "gsm8k",
+   1
+  ],
+  [
+   "2bit-live",
+   "samples",
+   1
+  ],
+  [
+   "2bit-live",
+   "speed",
+   2
+  ],
+  [
+   "2bit-v0.2.42f",
+   "speed",
+   2
+  ],
+  [
+   "2bit-v0.2.42r",
+   "speed",
+   2
+  ],
+  [
+   "2bit-v0.2.42d",
+   "speed",
+   2
+  ],
+  [
+   "2bit-v0.2.42n",
+   "speed",
+   2
+  ],
+  [
+   "2bit-v0.2.42b",
+   "speed",
+   2
+  ],
+  [
+   "2bit-stock-tuned",
+   "speed",
+   2
+  ],
+  [
+   "2bit-stock",
+   "speed",
+   2
+  ],
+  [
+   "3bit-ours",
+   "speed",
+   2
+  ],
+  [
+   "3bit-stock-tuned",
+   "speed",
+   2
+  ],
+  [
+   "3bit-stock",
+   "speed",
+   2
+  ],
+  [
+   "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-*.gguf",
+   "ppl",
+   1
+  ],
+  [
+   "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-*.gguf",
+   "ppl",
+   1
+  ],
+  [
+   "2bit-v44-stock",
+   "humaneval",
+   1
+  ],
+  [
+   "2bit-v44-stock",
+   "gsm8k",
+   1
+  ],
+  [
+   "2bit-v44-stock-tuned",
+   "humaneval",
+   1
+  ],
+  [
+   "2bit-v44-stock-tuned",
+   "gsm8k",
+   1
+  ],
+  [
+   "2bit-v44-ours",
+   "speed",
+   1
+  ],
+  [
+   "2bit-v44-ours",
+   "humaneval",
+   1
+  ],
+  [
+   "2bit-v44-ours",
+   "gsm8k",
+   1
+  ],
+  [
+   "2bit-v44-ours",
+   "speed",
+   2
+  ],
+  [
+   "3bit-v44-stock",
+   "speed",
+   1
+  ],
+  [
+   "2bit-v44-stock",
+   "speed",
+   1
+  ],
+  [
+   "2bit-v44-stock-tuned",
+   "speed",
+   1
+  ],
+  [
+   "2bit-v44-stock-tuned",
+   "speed",
+   2
+  ],
+  [
+   "2bit-v44-stock",
+   "speed",
+   2
+  ],
+  [
+   "3bit-v44-stock",
+   "speed",
+   2
+  ],
+  [
+   "2bit-live",
+   "contest",
+   1
+  ],
+  [
+   "3bit-ours",
+   "contest",
+   1
+  ]
+ ],
+ "ppl": {
+  "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-*.gguf": {
+   "ppl": 7.1902,
+   "ppl_err": 0.04888,
+   "file": "Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+   "ctx": 512,
+   "chunks": "all"
+  },
+  "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-*.gguf": {
+   "ppl": 7.0733,
+   "ppl_err": 0.04713,
+   "file": "Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+   "ctx": 512,
+   "chunks": "all"
+  }
+ },
+ "dashd": [
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-live",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 519,
+   "input_tokens": 113445,
+   "output_tokens": 2934578,
+   "response_p50_s": 0.731117,
+   "first_token_p50_s": 0.15323150000000002,
+   "gen_tok_s_p50": 410.02510326834215
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-stock",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 443,
+   "input_tokens": 116045,
+   "output_tokens": 106547,
+   "response_p50_s": 1.178639,
+   "first_token_p50_s": 0.17908,
+   "gen_tok_s_p50": 201.06800124222372
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-stock-tuned",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 48,
+   "input_tokens": 25464,
+   "output_tokens": 11855,
+   "response_p50_s": 1.749727,
+   "first_token_p50_s": 0.113202,
+   "gen_tok_s_p50": 236.28692631151534
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-v0.2.42b",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 41,
+   "input_tokens": 20983,
+   "output_tokens": 11337,
+   "response_p50_s": 2.057232,
+   "first_token_p50_s": 0.116898,
+   "gen_tok_s_p50": 234.8303287288411
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-v0.2.42d",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 41,
+   "input_tokens": 20971,
+   "output_tokens": 11840,
+   "response_p50_s": 1.683655,
+   "first_token_p50_s": 0.108019,
+   "gen_tok_s_p50": 252.0300502679114
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-v0.2.42f",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 44,
+   "input_tokens": 24819,
+   "output_tokens": 12362,
+   "response_p50_s": 1.3993475000000002,
+   "first_token_p50_s": 0.085152,
+   "gen_tok_s_p50": 293.45070601840115
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-v0.2.42n",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 43,
+   "input_tokens": 24263,
+   "output_tokens": 12361,
+   "response_p50_s": 1.946349,
+   "first_token_p50_s": 0.118732,
+   "gen_tok_s_p50": 252.0645017251594
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-v0.2.42r",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 44,
+   "input_tokens": 25340,
+   "output_tokens": 11851,
+   "response_p50_s": 1.4110105000000002,
+   "first_token_p50_s": 0.08484,
+   "gen_tok_s_p50": 275.3100740320103
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-v44-ours",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 454,
+   "input_tokens": 79354,
+   "output_tokens": 109509,
+   "response_p50_s": 0.6346555,
+   "first_token_p50_s": 0.151149,
+   "gen_tok_s_p50": 430.0902091336519
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-v44-stock",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 511,
+   "input_tokens": 172810,
+   "output_tokens": 124276,
+   "response_p50_s": 1.316519,
+   "first_token_p50_s": 0.178004,
+   "gen_tok_s_p50": 187.55064322587106
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-2bit-v44-stock-tuned",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 503,
+   "input_tokens": 132819,
+   "output_tokens": 122719,
+   "response_p50_s": 0.839766,
+   "first_token_p50_s": 0.16847600000000001,
+   "gen_tok_s_p50": 320.32676416289706
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-3bit-ours",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 504,
+   "input_tokens": 180292,
+   "output_tokens": 2648412,
+   "response_p50_s": 1.514464,
+   "first_token_p50_s": 0.2926175,
+   "gen_tok_s_p50": 170.8339893657028
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-3bit-stock",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 45,
+   "input_tokens": 28588,
+   "output_tokens": 12358,
+   "response_p50_s": 3.490817,
+   "first_token_p50_s": 0.191344,
+   "gen_tok_s_p50": 142.65261878066303
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-3bit-stock-tuned",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 45,
+   "input_tokens": 59727,
+   "output_tokens": 12352,
+   "response_p50_s": 3.511141,
+   "first_token_p50_s": 0.189664,
+   "gen_tok_s_p50": 141.92920232844634
+  },
+  {
+   "session": "strata-bench:strata-avalanche-ladder-3bit-v44-stock",
+   "models": [
+    "qwen4-35b-a3b"
+   ],
+   "calls": 95,
+   "input_tokens": 120619,
+   "output_tokens": 23700,
+   "response_p50_s": 3.3961,
+   "first_token_p50_s": 0.213646,
+   "gen_tok_s_p50": 136.76174418060043
+  }
+ ]
+}

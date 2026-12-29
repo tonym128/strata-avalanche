@@ -1,0 +1,27 @@
+2026-12-23 11:21:20 window: preflight ok: 12/12 cases to run (58 labels already done); container_running=True
+2026-12-23 11:21:20 window: stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-23 11:21:24 window: GPU free; running 12 confirmation cases, then the trace
+2026-12-23 11:24:49 OK  C_Q3_base128_r1                    slots=7472 prefill=   1108 decode= 100.4 acc=0.78 wall=205.4s rc=0
+2026-12-23 11:27:48 OK  C_Q3_base128_r2                    slots=7481 prefill=   1238 decode= 129.1 acc=0.77 wall=179.0s rc=0
+2026-12-23 11:30:26 OK  C_Q3_base128_r3                    slots=7481 prefill=   1250 decode= 117.8 acc=0.76 wall=158.4s rc=0
+2026-12-23 11:33:07 OK  C_Q3_kvq4_128_r1                   slots=7541 prefill=   1210 decode= 126.2 acc=0.78 wall=160.3s rc=0
+2026-12-23 11:35:59 OK  C_Q3_kvq4_128_r2                   slots=7541 prefill=   1225 decode= 128.2 acc=0.78 wall=171.9s rc=0
+2026-12-23 11:38:36 OK  C_Q3_kvq4_128_r3                   slots=7541 prefill=   1264 decode= 122.4 acc=0.78 wall=157.1s rc=0
+2026-12-23 11:40:24 OK  C_Q3_base64_r1                     slots=7481 prefill=   1255 decode= 127.1 acc=0.72 wall=108.2s rc=0
+2026-12-23 11:42:11 OK  C_Q3_base64_r2                     slots=7481 prefill=   1259 decode= 125.3 acc=0.72 wall=106.9s rc=0
+2026-12-23 11:44:03 OK  C_Q3_base64_r3                     slots=7481 prefill=   1167 decode= 125.6 acc=0.71 wall=112.4s rc=0
+2026-12-23 11:46:04 OK  C_Q3_kvres64_r1                    slots=7312 prefill=   1261 decode=  75.1 acc=0.73 wall=120.6s rc=0
+2026-12-23 11:47:55 OK  C_Q3_kvres64_r2                    slots=7312 prefill=   1144 decode= 139.4 acc=0.69 wall=111.5s rc=0
+2026-12-23 11:49:53 OK  C_Q3_kvres64_r3                    slots=7312 prefill=   1242 decode= 114.2 acc=0.72 wall=117.5s rc=0
+2026-12-23 11:49:53 window: trace attempt csv: rocprofv3 --kernel-trace --memory-copy-trace --output-format csv -d /home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/trace/csv -- <A_Q3_base_128k engine command>
+2026-12-23 11:52:37 window: trace attempt csv: rc=0 wall=164.4s engine_output=577428 chars output_files=2 (221.3 MiB)
+2026-12-23 11:52:38 window: trace output trace/csv/cachiest/1573096_kernel_trace.csv: 216.3 MiB, 627570 lines
+2026-12-23 11:52:38 window: trace output trace/csv/cachiest/1573096_memory_copy_trace.csv: 5.0 MiB, 50994 lines
+2026-12-23 11:52:38 window: traced engine self-report: speculation              197 rounds of 5, drafts accepted 317 of 403 (0.787), 2.61 tokens per round
+2026-12-23 11:52:38 window: traced engine self-report: io path                  file reads: page cache held 24739.9 MB, not 1017.5 MB (mincore at the read); io prefetch on: 0 read ahead, 0 used, 0 unused, 0 skipped (cached), 0 dropped; pread 1030.8 MB in 2061 calls (37.06 ms
+2026-12-23 11:52:38 window: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-23 11:52:39 window: window complete

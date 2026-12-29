@@ -1,0 +1,97 @@
+# Sandboxed Strata-Avalanche serving Qwen4-35B-A3B on AMD Radeon RX 9070 XT (gfx1201, 16 GB).
+#
+#   cp .env.example .env && edit it      (API_KEY, MODEL_GGUF)
+#   docker compose build
+#   docker compose up -d && docker compose logs -f strata
+#   -> http://127.0.0.1:8090/v1  (Bearer $API_KEY)
+#
+# Security: internal-only network for the engine container, non-root user, all capabilities dropped,
+# no-new-privileges, read-only rootfs, models mounted read-only, localhost-only socat proxy.
+name: strata-avalanche
+
+services:
+  strata:
+    build:
+      context: .
+      args:
+        GPU_ARCH: ${GPU_ARCH:-gfx1201}
+        ROCM_WHEEL: ${ROCM_WHEEL:-7.13.0a20260515}
+    image: strata-avalanche:local
+    restart: unless-stopped
+    environment:
+      API_KEY: ${API_KEY:?set API_KEY in .env}
+      MODEL_GGUF: ${MODEL_GGUF:?set MODEL_GGUF in .env}
+      MAX_CONTEXT: ${MAX_CONTEXT:-131072}
+      KV: ${KV:-int8}
+      EXPERT_CACHE: ${EXPERT_CACHE:-auto}
+      PREFILL: ${PREFILL:-auto}
+      KV_RESIDENT: ${KV_RESIDENT:-32768}
+      PCIE_FRAC: ${PCIE_FRAC:-0}
+      VRAM_RESERVE_MIB: ${VRAM_RESERVE_MIB:-512}
+      RESIDENT_BUDGET_GIB: ${RESIDENT_BUDGET_GIB:-19}
+      SPEC: ${SPEC:-3}
+      AUTO_Q40_HEAD: ${AUTO_Q40_HEAD:-1}
+      HEAD_GGUF: ${HEAD_GGUF:-}
+      MTP_EXTRA: ${MTP_EXTRA:-}
+      EXTRA_ARGS: ${EXTRA_ARGS:-}
+      DRAFTING: ${DRAFTING:-mtp}
+      STRATA_ENV: ${STRATA_ENV:-STRATA_PLE_AUTO_RAM=1 STRATA_PF_FEWROWS=1}
+      MMPROJ: ${MMPROJ:-}
+      VISION_THREADS: ${VISION_THREADS:-8}
+      VISION_MAX_TOKENS: ${VISION_MAX_TOKENS:-1024}
+      IDLE_UNLOAD_S: ${IDLE_UNLOAD_S:-0}
+      LAZY: ${LAZY:-0}
+      MIN_FREE_VRAM_MIB: ${MIN_FREE_VRAM_MIB:-0}
+    devices:
+      - /dev/kfd
+      - /dev/dri/renderD128
+    group_add:
+      - "${VIDEO_GID:-983}"
+      - "${RENDER_GID:-987}"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g
+    shm_size: 2g
+    ulimits:
+      memlock: -1       # required so STRATA_PLE_AUTO_RAM=1 locks the 10.7 GiB PLE table in RAM
+    volumes:
+      - ${MODELS_DIR:-/mnt/storage/models}:/models:ro
+      - ${STRATA_DATA_DIR:-./data}:/data
+    networks: [isolated]
+    stop_grace_period: 120s
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; sys.exit(0 if b'ok' in urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=3).read() else 1)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30m
+      retries: 6
+
+  proxy:
+    image: alpine/socat:1.8.0.3
+    restart: unless-stopped
+    command: ["tcp-listen:8090,fork,reuseaddr", "tcp-connect:strata:8090"]
+    user: "65534:65534"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    ports:
+      - "127.0.0.1:${STRATA_PORT:-8090}:8090"
+    networks:
+      isolated: {}
+      outside: {}
+      clients:
+        aliases: [strata-api]
+    depends_on:
+      - strata
+
+networks:
+  isolated:
+    internal: true
+  outside: {}
+  clients:
+    name: strata-avalanche-clients
+    internal: true

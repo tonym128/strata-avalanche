@@ -1,0 +1,283 @@
+loading the model (the first start takes a minute or two) ...
+[strata] Drafting: MTP (DFlash2 is for Qwen3.8-Flash-Next only)
+[strata] conversation cache: 9728 MiB of this PC's 63 GiB of RAM (the engine alone stops at 8192 MiB); the engine still keeps its RAM floor free. `--conversation-cache-mib N` in the run config's args sets it, 0 turns it off
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the most-used experts into RAM (up to 19 GiB; the rest are read from the model files as needed) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 11.61 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] note: 780 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.8 GB less, a few % of speed)
+ready: http://127.0.0.1:8191/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens, API key required)
+       open http://127.0.0.1:8191/ in a browser to chat; close this window to stop the model
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (196.9 tok/s) (stop, cancel=False) [request 872de171a960, 2026-12-25 20:30:06]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (333.2 tok/s) (stop, cancel=False) [request 3cd4663fd0e6, 2026-12-25 20:30:06]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,867 of 12,871 tokens, 3 s so far
+[strata] done: 27 tokens in 4 s (200.1 tok/s) (stop, cancel=False) [request 02dc55c9007c, 2026-12-25 20:30:10]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 221 of max 6144 tokens, 250.1 tok/s, 1 s
+[strata] done: 316 tokens in 1 s (263.1 tok/s) (stop, cancel=False) [request 7a5a75f35049, 2026-12-25 20:30:13]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (305.9 tok/s) (stop, cancel=False) [request 25e2a2041f7d, 2026-12-25 20:30:13]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 2; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 141 tokens in 1 s (232.4 tok/s) (stop, cancel=False) [request d168460967f4, 2026-12-25 20:30:15]
+[strata] reasoning not remembered: the reply (433 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (206.9 tok/s) (stop, cancel=False) [request f35b33c3c92e, 2026-12-25 20:30:17]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] reasoning not restored: the previous answer (22 chars) matches none of the last 2; nearest (21 chars) differs at char 5: sent 'list_files", {}]]', written 'run_tests", {}]]'
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 1 s (299.1 tok/s) (stop, cancel=False) [request 5b7617cbae9c, 2026-12-25 20:30:17]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,902 of 12,906 tokens, 3 s so far
+[strata] done: 27 tokens in 4 s (234.0 tok/s) (stop, cancel=False) [request c3c109c45fbf, 2026-12-25 20:30:21]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 202 of budget 4608 (max 6144) tokens, 230.2 tok/s, 1 s
+[strata] thinking: 443 of budget 4608 (max 6144) tokens, 234.8 tok/s, 2 s
+[strata] thinking: 693 of budget 4608 (max 6144) tokens, 239.1 tok/s, 3 s
+[strata] thinking: 921 of budget 4608 (max 6144) tokens, 235.7 tok/s, 4 s
+[strata] thinking: 1130 of budget 4608 (max 6144) tokens, 230.2 tok/s, 5 s
+[strata] thinking: 1357 of budget 4608 (max 6144) tokens, 229.4 tok/s, 6 s
+[strata] thinking: 1589 of budget 4608 (max 6144) tokens, 229.7 tok/s, 7 s
+[strata] thinking: 1791 of budget 4608 (max 6144) tokens, 226.0 tok/s, 8 s
+[strata] thinking: 2019 of budget 4608 (max 6144) tokens, 226.0 tok/s, 9 s
+[strata] thinking: 2281 of budget 4608 (max 6144) tokens, 229.4 tok/s, 10 s
+[strata] thinking: 2597 of budget 4608 (max 6144) tokens, 237.1 tok/s, 11 s
+[strata] thinking: 2968 of budget 4608 (max 6144) tokens, 248.2 tok/s, 12 s
+[strata] thinking: 3321 of budget 4608 (max 6144) tokens, 256.0 tok/s, 13 s
+[strata] thinking: 3696 of budget 4608 (max 6144) tokens, 264.3 tok/s, 14 s
+[strata] thinking: 4071 of budget 4608 (max 6144) tokens, 271.6 tok/s, 15 s
+[strata] thinking: 4441 of budget 4608 (max 6144) tokens, 277.6 tok/s, 16 s
+[strata] thinking budget reached (4608 tokens): wrapping up the thinking
+[strata] done: 4639 tokens in 17 s (280.3 tok/s) (stop, cancel=False) [request b2aa58ba7d48, 2026-12-25 20:30:39]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 221 of budget 4608 (max 6144) tokens, 253.4 tok/s, 1 s
+[strata] thinking: 466 of budget 4608 (max 6144) tokens, 248.2 tok/s, 2 s
+[strata] thinking: 694 of budget 4608 (max 6144) tokens, 240.9 tok/s, 3 s
+[strata] thinking: 924 of budget 4608 (max 6144) tokens, 237.9 tok/s, 4 s
+[strata] thinking: 1156 of budget 4608 (max 6144) tokens, 236.3 tok/s, 5 s
+[strata] thinking: 1452 of budget 4608 (max 6144) tokens, 246.2 tok/s, 6 s
+[strata] thinking: 1818 of budget 4608 (max 6144) tokens, 263.2 tok/s, 7 s
+[strata] thinking: 2193 of budget 4608 (max 6144) tokens, 276.9 tok/s, 8 s
+[strata] thinking: 2563 of budget 4608 (max 6144) tokens, 287.0 tok/s, 9 s
+[strata] thinking: 2938 of budget 4608 (max 6144) tokens, 295.5 tok/s, 10 s
+[strata] thinking: 3313 of budget 4608 (max 6144) tokens, 302.5 tok/s, 11 s
+[strata] thinking: 3688 of budget 4608 (max 6144) tokens, 308.2 tok/s, 12 s
+[strata] thinking: 4058 of budget 4608 (max 6144) tokens, 312.8 tok/s, 13 s
+[strata] thinking: 4433 of budget 4608 (max 6144) tokens, 317.1 tok/s, 14 s
+[strata] thinking budget reached (4608 tokens): wrapping up the thinking
+[strata] done: 4670 tokens in 15 s (318.1 tok/s) (stop, cancel=False) [request 5755c11d6067, 2026-12-25 20:30:55]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 40 of budget 4608 (max 6144) tokens, 160.0 tok/s, 1 s
+[strata] thinking: 244 of budget 4608 (max 6144) tokens, 212.0 tok/s, 2 s
+[strata] thinking: 524 of budget 4608 (max 6144) tokens, 242.3 tok/s, 3 s
+[strata] thinking: 753 of budget 4608 (max 6144) tokens, 237.5 tok/s, 4 s
+[strata] thinking: 978 of budget 4608 (max 6144) tokens, 233.9 tok/s, 5 s
+[strata] thinking: 1203 of budget 4608 (max 6144) tokens, 231.7 tok/s, 6 s
+[strata] thinking: 1456 of budget 4608 (max 6144) tokens, 234.9 tok/s, 7 s
+[strata] thinking: 1815 of budget 4608 (max 6144) tokens, 251.9 tok/s, 8 s
+[strata] thinking: 2184 of budget 4608 (max 6144) tokens, 266.2 tok/s, 9 s
+[strata] thinking: 2555 of budget 4608 (max 6144) tokens, 277.4 tok/s, 10 s
+[strata] thinking: 2920 of budget 4608 (max 6144) tokens, 285.9 tok/s, 11 s
+[strata] thinking: 3289 of budget 4608 (max 6144) tokens, 293.1 tok/s, 12 s
+[strata] thinking: 3654 of budget 4608 (max 6144) tokens, 298.8 tok/s, 13 s
+[strata] thinking: 4022 of budget 4608 (max 6144) tokens, 303.9 tok/s, 14 s
+[strata] thinking: 4386 of budget 4608 (max 6144) tokens, 308.1 tok/s, 15 s
+[strata] thinking budget reached (4608 tokens): wrapping up the thinking
+[strata] answering: 4687 of max 6144 tokens, 307.4 tok/s, 16 s
+[strata] writing a tool call: edit_file: 4951 of max 6144 tokens, 304.6 tok/s, 17 s
+[strata] done: 5084 tokens in 18 s (304.4 tok/s) (stop, cancel=False) [request b3c1c13aedc0, 2026-12-25 20:31:13]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (299.6 tok/s) (stop, cancel=False) [request 670f5bc9e6b5, 2026-12-25 20:31:13]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 4; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 224 tokens in 1 s (245.7 tok/s) (stop, cancel=False) [request 5df8b2deefb6, 2026-12-25 20:31:15]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (205.8 tok/s) (stop, cancel=False) [request 3736a603c559, 2026-12-25 20:31:16]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] reasoning not restored: the previous answer (22 chars) matches none of the last 5; nearest (21 chars) differs at char 5: sent 'list_files", {}]]', written 'run_tests", {}]]'
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (315.4 tok/s) (stop, cancel=False) [request 4beb1e910ff9, 2026-12-25 20:31:17]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 11,959 of 11,963 tokens, 3 s so far
+[strata] done: 27 tokens in 4 s (234.4 tok/s) (stop, cancel=False) [request b2d6f00d3b8f, 2026-12-25 20:31:20]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 210 of max 6144 tokens, 246.0 tok/s, 1 s
+[strata] done: 478 tokens in 2 s (285.9 tok/s) (stop, cancel=False) [request dc77882b416a, 2026-12-25 20:31:24]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (307.1 tok/s) (stop, cancel=False) [request 3bdee1f2a1cc, 2026-12-25 20:31:24]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 6; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 157 tokens in 1 s (248.2 tok/s) (stop, cancel=False) [request 56f2e730a7d7, 2026-12-25 20:31:26]
+[strata] reasoning not remembered: the reply (463 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (208.0 tok/s) (stop, cancel=False) [request 142269bd3483, 2026-12-25 20:31:27]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] reasoning not restored: the previous answer (22 chars) matches none of the last 6; nearest (21 chars) differs at char 5: sent 'list_files", {}]]', written 'run_tests", {}]]'
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (340.5 tok/s) (stop, cancel=False) [request ed68ad63ac49, 2026-12-25 20:31:28]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 13,122 of 13,126 tokens, 3 s so far
+[strata] done: 27 tokens in 4 s (233.0 tok/s) (stop, cancel=False) [request d89a8f0e0338, 2026-12-25 20:31:31]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 216 of max 6144 tokens, 252.5 tok/s, 1 s
+[strata] done: 518 tokens in 2 s (285.3 tok/s) (stop, cancel=False) [request 2e70d9dfd4f8, 2026-12-25 20:31:35]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (264.0 tok/s) (stop, cancel=False) [request 3e8a33b03e57, 2026-12-25 20:31:35]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 7; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 149 tokens in 1 s (237.0 tok/s) (stop, cancel=False) [request 756898ee7cfe, 2026-12-25 20:31:37]
+[strata] reasoning not remembered: the reply (480 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (203.8 tok/s) (stop, cancel=False) [request fa85b89b541b, 2026-12-25 20:31:39]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] reasoning not restored: the previous answer (22 chars) matches none of the last 7; nearest (21 chars) differs at char 5: sent 'list_files", {}]]', written 'run_tests", {}]]'
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (339.9 tok/s) (stop, cancel=False) [request 4d5d2b13f0d2, 2026-12-25 20:31:39]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,161 of 12,165 tokens, 3 s so far
+[strata] done: 27 tokens in 4 s (232.0 tok/s) (stop, cancel=False) [request 93d11b5405ee, 2026-12-25 20:31:43]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 249 of max 6144 tokens, 285.1 tok/s, 1 s
+[strata] done: 323 tokens in 1 s (289.7 tok/s) (stop, cancel=False) [request 8758e4356fa5, 2026-12-25 20:31:46]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (305.9 tok/s) (stop, cancel=False) [request 1b1033e58ece, 2026-12-25 20:31:47]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 8; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 139 tokens in 1 s (216.4 tok/s) (stop, cancel=False) [request 4bd416ccc961, 2026-12-25 20:31:49]
+[strata] reasoning not remembered: the reply (445 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (206.0 tok/s) (stop, cancel=False) [request 5fb9d85aa920, 2026-12-25 20:31:50]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] reasoning not restored: the previous answer (22 chars) matches none of the last 8; nearest (21 chars) differs at char 5: sent 'list_files", {}]]', written 'run_tests", {}]]'
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (339.0 tok/s) (stop, cancel=False) [request f1d65d04eabb, 2026-12-25 20:31:50]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 14,267 of 14,271 tokens, 4 s so far
+[strata] done: 27 tokens in 4 s (231.4 tok/s) (stop, cancel=False) [request 14485e3d3d99, 2026-12-25 20:31:55]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 212 of max 6144 tokens, 262.5 tok/s, 1 s
+[strata] done: 385 tokens in 2 s (276.5 tok/s) (stop, cancel=False) [request 6448592b083a, 2026-12-25 20:31:58]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (306.5 tok/s) (stop, cancel=False) [request bdba2473e106, 2026-12-25 20:31:58]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 9; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 177 tokens in 1 s (258.2 tok/s) (stop, cancel=False) [request 7f660132c4a4, 2026-12-25 20:32:00]
+[strata] reasoning not remembered: the reply (541 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (206.9 tok/s) (stop, cancel=False) [request a72eb13ca84b, 2026-12-25 20:32:02]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] reasoning not restored: the previous answer (22 chars) matches none of the last 9; nearest (21 chars) differs at char 5: sent 'list_files", {}]]', written 'run_tests", {}]]'
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (303.4 tok/s) (stop, cancel=False) [request bbffb7fd0678, 2026-12-25 20:32:02]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,984 of 12,988 tokens, 3 s so far
+[strata] done: 27 tokens in 4 s (234.0 tok/s) (stop, cancel=False) [request af952787dc3d, 2026-12-25 20:32:06]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 161 of budget 4608 (max 6144) tokens, 191.8 tok/s, 1 s
+[strata] writing a tool call: edit_file: 456 of max 6144 tokens, 246.3 tok/s, 2 s
+[strata] done: 516 tokens in 2 s (248.8 tok/s) (stop, cancel=False) [request acc51d3d385b, 2026-12-25 20:32:10]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (265.3 tok/s) (stop, cancel=False) [request 52001a44fff4, 2026-12-25 20:32:10]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 10; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] answering: 205 of max 6144 tokens, 232.8 tok/s, 1 s
+[strata] done: 331 tokens in 1 s (261.4 tok/s) (stop, cancel=False) [request 0c52877cd934, 2026-12-25 20:32:12]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (296.3 tok/s) (stop, cancel=False) [request a06e4acada80, 2026-12-25 20:32:12]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 11; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 164 tokens in 1 s (236.1 tok/s) (stop, cancel=False) [request 9bae2b19fde6, 2026-12-25 20:32:14]
+[strata] reasoning not remembered: the reply (487 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (207.2 tok/s) (stop, cancel=False) [request 0c5f8361fb6e, 2026-12-25 20:32:16]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] reasoning not restored: the previous answer (22 chars) matches none of the last 11; nearest (21 chars) differs at char 5: sent 'list_files", {}]]', written 'run_tests", {}]]'
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (338.6 tok/s) (stop, cancel=False) [request ca238e6140c9, 2026-12-25 20:32:16]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 11,810 of 11,814 tokens, 3 s so far
+[strata] done: 27 tokens in 3 s (233.4 tok/s) (stop, cancel=False) [request af667cf33396, 2026-12-25 20:32:20]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 205 of budget 4608 (max 6144) tokens, 236.4 tok/s, 1 s
+[strata] thinking: 438 of budget 4608 (max 6144) tokens, 233.6 tok/s, 2 s
+[strata] writing a tool call: edit_file: 734 of max 6144 tokens, 254.6 tok/s, 3 s
+[strata] done: 751 tokens in 3 s (254.8 tok/s) (stop, cancel=False) [request e0b0b0292ca5, 2026-12-25 20:32:24]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (255.6 tok/s) (stop, cancel=False) [request 854914394b1c, 2026-12-25 20:32:24]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 12; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 212 of max 6144 tokens, 231.9 tok/s, 1 s
+[strata] done: 276 tokens in 1 s (250.0 tok/s) (stop, cancel=False) [request c59f86594034, 2026-12-25 20:32:27]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (296.3 tok/s) (stop, cancel=False) [request 876f0cfe75ce, 2026-12-25 20:32:27]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 13; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 172 tokens in 1 s (234.2 tok/s) (stop, cancel=False) [request aaca25bf8cae, 2026-12-25 20:32:29]
+[strata] reasoning not remembered: the reply (488 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (206.0 tok/s) (stop, cancel=False) [request 6fcae9df1fd8, 2026-12-25 20:32:30]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] reasoning not restored: the previous answer (22 chars) matches none of the last 13; nearest (21 chars) differs at char 5: sent 'list_files", {}]]', written 'run_tests", {}]]'
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (340.5 tok/s) (stop, cancel=False) [request 41879484be93, 2026-12-25 20:32:31]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,632 of 12,636 tokens, 3 s so far
+[strata] done: 27 tokens in 4 s (232.0 tok/s) (stop, cancel=False) [request 846d45fec7b3, 2026-12-25 20:32:34]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] answering: 207 of max 6144 tokens, 238.3 tok/s, 1 s
+[strata] done: 447 tokens in 2 s (271.9 tok/s) (stop, cancel=False) [request 616bd38802fb, 2026-12-25 20:32:37]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (307.7 tok/s) (stop, cancel=False) [request a05811f612be, 2026-12-25 20:32:38]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 14; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 169 tokens in 1 s (249.7 tok/s) (stop, cancel=False) [request 475a5589b4cb, 2026-12-25 20:32:40]
+[strata] reasoning not remembered: the reply (541 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (206.9 tok/s) (stop, cancel=False) [request 367e76dba326, 2026-12-25 20:32:41]
+[strata] reasoning not remembered: the reply (22 chars) had no thinking
+[strata] reasoning not restored: the previous answer (22 chars) matches none of the last 14; nearest (21 chars) differs at char 5: sent 'list_files", {}]]', written 'run_tests", {}]]'
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (339.7 tok/s) (stop, cancel=False) [request 1cc37b95d40a, 2026-12-25 20:32:41]
+[strata] reasoning not remembered: the reply (187 chars) had no thinking
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 11,789 of 11,793 tokens, 3 s so far
+[strata] done: 27 tokens in 3 s (233.8 tok/s) (stop, cancel=False) [request c606092b2d50, 2026-12-25 20:32:45]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 244 of max 6144 tokens, 279.8 tok/s, 1 s
+[strata] done: 358 tokens in 1 s (294.9 tok/s) (stop, cancel=False) [request 906186985f9e, 2026-12-25 20:32:48]
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (307.1 tok/s) (stop, cancel=False) [request 591870196016, 2026-12-25 20:32:48]
+[strata] reasoning not remembered: the reply (21 chars) had no thinking
+[strata] reasoning not restored: the previous answer (21 chars) matches none of the last 15; nearest (21 chars) differs at char 21: sent '', written ''
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 173 tokens in 1 s (245.1 tok/s) (stop, cancel=False) [request 507aa57f8f42, 2026-12-25 20:32:50]
+[strata] reasoning not remembered: the reply (543 chars) had no thinking
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

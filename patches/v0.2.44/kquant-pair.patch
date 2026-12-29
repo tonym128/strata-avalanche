@@ -1,0 +1,58 @@
+diff --git a/engine/src/kernels/cuda/native_mmvq.cu b/engine/src/kernels/cuda/native_mmvq.cu
+index a03b78f..712b845 100644
+--- a/engine/src/kernels/cuda/native_mmvq.cu
++++ b/engine/src/kernels/cuda/native_mmvq.cu
+@@ -5944,9 +5944,53 @@ void q8_0_pair_launch(const Q80Block* w1, const Q80Block* w2, const Q81Block* x,
+             w1, x, y1, n_in, n_out, w2, y2);
+ }
+ 
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++// STRATA_LFUSE_PAIR_KQ (default on under STRATA_LFUSE): the pair for K-quants, the shared expert's gate + up of the Unsloth
++// low-bit files.  Two rows per block and the exact layout, as launch_multi_n runs each matrix alone: the same bits.
++template<typename F, int NCOLS>
++void kq_pair_launch(const void* w1, const void* w2, const void* x, float* y1, float* y2, int n_in, int n_out, cudaStream_t s) {
++    using B = typename F::Block;
++    const dim3 threads(WARP, WARPS);
++    const unsigned grid = grid_pad(unsigned(n_out), WARP * WARPS);   // n_out / 2 blocks per matrix, two matrices
++    if (s26_tsum_on())
++        native_mmvq_multi_kernel<F, NCOLS, WARPS, 2, true, true><<<grid, threads, 0, s>>>((const B*) w1, (const Q81Block*) x, y1, n_in, n_out, (const B*) w2, y2);
++    else
++        native_mmvq_multi_kernel<F, NCOLS, WARPS, 2, false, true><<<grid, threads, 0, s>>>((const B*) w1, (const Q81Block*) x, y1, n_in, n_out, (const B*) w2, y2);
++}
++template<typename F>
++bool kq_pair(const void* w1, const void* w2, const void* x, float* y1, float* y2, int n_in, int n_out, int ncols, cudaStream_t s) {
++    switch (ncols) {
++        case 2: kq_pair_launch<F, 2>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        case 3: kq_pair_launch<F, 3>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        case 4: kq_pair_launch<F, 4>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        case 5: kq_pair_launch<F, 5>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        case 6: kq_pair_launch<F, 6>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        default: return false;
++    }
++    launch_check();
++    return true;
++}
++bool kq_pair_on() {
++    static const bool on = [] {
++        const char* v = std::getenv("STRATA_LFUSE_PAIR_KQ");
++        const char* r1 = std::getenv("STRATA_NO_MMVQ_ROWS2");   // one row per block asked for: not this layout
++        return (v == nullptr || v[0] != '0') && (r1 == nullptr || r1[0] == '\0' || r1[0] == '0');
++    }();
++    return on;
++}
++#endif
+ bool native_mmvq_pair(int ggml_type, const void* w1, const void* w2, const void* x_q8_1, float* y1, float* y2,
+                       int n_in, int n_out, int ncols, void* stream) {
+     using F = SmallTraits<Q80Block, 8>;
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++    if ((ggml_type == 12 || ggml_type == 13 || ggml_type == 14) && kq_pair_on() && g_multi_exact && b6_rows_mode() == 0 && ncols >= 2 &&
++        ncols <= 6 && n_out > 0 && (n_out & 1) == 0 && n_in > 0 && n_in % QK == 0 && w1 && w2 && x_q8_1 && y1 && y2 && stream) {
++        const auto st = static_cast<cudaStream_t>(stream);
++        if (ggml_type == 12) return kq_pair<Q4KTraits>(w1, w2, x_q8_1, y1, y2, n_in, n_out, ncols, st);
++        if (ggml_type == 13) return kq_pair<Q5KTraits>(w1, w2, x_q8_1, y1, y2, n_in, n_out, ncols, st);
++        return kq_pair<Q6KTraits>(w1, w2, x_q8_1, y1, y2, n_in, n_out, ncols, st);
++    }
++#endif
+     // only where both calls would run native_mmvq_multi_kernel<F, ncols, WARPS, 1> (exact layout, not packed)
+     const int max_pair =
+ #if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)

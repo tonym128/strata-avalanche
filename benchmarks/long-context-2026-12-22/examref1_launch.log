@@ -1,0 +1,26 @@
+2026-12-25 18:07:46 clean: stage examref: waiting for 10m without chat
+2026-12-25 18:07:46 clean: stage examref: 2 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 19:09:28 exam_eval Q4+q8llama mmlu: 457/877 in 3603 s
+Traceback (most recent call last):
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/exam_eval.py", line 171, in <module>
+    run(a[1])
+    ~~~^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/exam_eval.py", line 131, in run
+    return run_llama(q)
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/exam_eval.py", line 108, in run_llama
+    subprocess.run(["docker", "run", "-d", "--rm", "--name", NAME, "--device", "/dev/dri", "-v", f"{f.resolve().parent}:/m:ro", "-v", "/mnt/storage/models:/mnt/storage/models:ro", "-p", f"127.0.0.1:{ce.PORT}:8080",
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    IMAGE, "-m", f"/m/{f.name}", "-ngl", "99", *(["--cpu-moe"] if LLAMA[q] == "Q8" else []), "-c", "8192", "-np", "1", "-t", "6",
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--jinja", "--host", "0.0.0.0", "--port", "8080"], check=True, stdout=log, stderr=log)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'run', '-d', '--rm', '--name', 'strata-exam-llama', '--device', '/dev/dri', '-v', '/home/tonym/Projects/strata/docker/strata-qwen4/data/mix/UD-IQ2_M:/m:ro', '-v', '/mnt/storage/models:/mnt/storage/models:ro', '-p', '127.0.0.1:8191:8080', 'ghcr.io/ggml-org/llama.cpp:server-vulkan', '-m', '/m/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf', '-ngl', '99', '-c', '8192', '-np', '1', '-t', '6', '--jinja', '--host', '0.0.0.0', '--port', '8080']' returned non-zero exit status 125.
+2026-12-25 19:09:30 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 19:09:33 clean: window complete; power profile back to power-saver

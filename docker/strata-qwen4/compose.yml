@@ -1,0 +1,93 @@
+# Sandboxed Strata (jordan01236/strata-qwen4 patches) serving Qwen4-35B-A3B on the RX 9070 XT.
+#
+#   cp .env.example .env && edit it      (API_KEY, MODEL_GGUF)
+#   docker compose build
+#   docker stop sovereign-forge-llama-1  # it holds the GPU's VRAM; only one of the two can run
+#   docker compose up -d && docker compose logs -f strata
+#   -> http://127.0.0.1:8090/v1  (Bearer $API_KEY)
+#
+# Isolation: the engine container sits only on an internal network (no route to the internet or your LAN).
+# A tiny socat proxy is the only thing on both networks, and it publishes the port on 127.0.0.1 only.
+# No --privileged, all capabilities dropped, no-new-privileges, read-only root filesystem, non-root user,
+# models mounted read-only, and the only writable place is the data folder.
+name: strata-qwen4
+
+services:
+  strata:
+    build:
+      context: .
+      args:
+        GPU_ARCH: ${GPU_ARCH:-gfx1201}
+        ROCM_WHEEL: ${ROCM_WHEEL:-7.13.0a20260515}
+    image: strata-qwen4:local
+    restart: unless-stopped
+    environment:
+      API_KEY: ${API_KEY:?set API_KEY in .env}
+      MODEL_GGUF: ${MODEL_GGUF:?set MODEL_GGUF in .env}
+      MAX_CONTEXT: ${MAX_CONTEXT:-262144}
+      VRAM_RESERVE_MIB: ${VRAM_RESERVE_MIB:-1100}
+      RESIDENT_BUDGET_GIB: ${RESIDENT_BUDGET_GIB:-39.5}
+      SPEC: ${SPEC:-3}
+      MTP_EXTRA: ${MTP_EXTRA:-}
+      EXTRA_ARGS: ${EXTRA_ARGS:-}
+      STRATA_ENV: ${STRATA_ENV:-}
+      MMPROJ: ${MMPROJ:-}
+      VISION_THREADS: ${VISION_THREADS:-8}
+      VISION_MAX_TOKENS: ${VISION_MAX_TOKENS:-1024}
+      IDLE_UNLOAD_S: ${IDLE_UNLOAD_S:-0}
+      LAZY: ${LAZY:-0}
+      MIN_FREE_VRAM_MIB: ${MIN_FREE_VRAM_MIB:-0}
+    devices:
+      - /dev/kfd
+      - /dev/dri/renderD128
+    group_add:
+      - "${VIDEO_GID:-983}"
+      - "${RENDER_GID:-987}"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g
+    shm_size: 2g
+    ulimits:
+      memlock: -1       # pinned host memory for the experts held in RAM
+    volumes:
+      - ${MODELS_DIR:-/mnt/storage/models}:/models:ro
+      - ${STRATA_DATA_DIR:-./data}:/data
+    networks: [isolated]
+    stop_grace_period: 120s
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; sys.exit(0 if b'ok' in urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=3).read() else 1)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30m   # the first start packs the model before serving
+      retries: 6
+
+  proxy:
+    image: alpine/socat:1.8.0.3
+    restart: unless-stopped
+    command: ["tcp-listen:8090,fork,reuseaddr", "tcp-connect:strata:8090"]
+    user: "65534:65534"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    ports:
+      - "127.0.0.1:${STRATA_PORT:-8090}:8090"
+    networks:
+      isolated: {}
+      outside: {}
+      # other containers (sovereign-forge) join this one and call http://strata-api:8090/v1
+      clients:
+        aliases: [strata-api]
+    depends_on:
+      - strata
+
+networks:
+  isolated:
+    internal: true
+  outside: {}
+  clients:
+    name: strata-qwen4-clients
+    internal: true

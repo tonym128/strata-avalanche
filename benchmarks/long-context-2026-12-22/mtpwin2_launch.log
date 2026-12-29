@@ -1,0 +1,12 @@
+2026-12-25 10:04:57 clean: stage mtpwin2: waiting for an idle CPU and 10m without chat
+2026-12-25 10:05:07 clean: stage mtpwin2: 4 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 10:07:17 OK  MX_I2M_128k_base_r1                slots=10240 prefill=   1254 decode= 148.8 acc=0.46 wall=116.6s rc=0
+2026-12-25 10:09:24 OK  MX_I2M_128k_w8192_r1               slots=10240 prefill=   1254 decode= 142.0 acc=0.46 wall=115.9s rc=0
+2026-12-25 10:11:29 OK  MX_I2M_128k_w8192_r2               slots=10240 prefill=   1278 decode= 152.9 acc=0.46 wall=114.0s rc=0
+2026-12-25 10:13:33 OK  MX_I2M_128k_base_r2                slots=10240 prefill=   1276 decode= 149.6 acc=0.46 wall=113.8s rc=0
+2026-12-25 10:13:33 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 10:13:36 clean: window complete; power profile back to power-saver

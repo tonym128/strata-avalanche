@@ -1,0 +1,67 @@
+loading the model (the first start takes a minute or two) ...
+[strata] conversation cache: 9984 MiB of this PC's 63 GiB of RAM (the engine alone stops at 8192 MiB); the engine still keeps its RAM floor free. `--conversation-cache-mib N` in the run config's args sets it, 0 turns it off
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the most-used experts into RAM (up to 19 GiB; the rest are read from the model files as needed) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 11.61 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] note: 754 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.8 GB less, a few % of speed)
+ready: http://127.0.0.1:8191/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens, API key required)
+       open http://127.0.0.1:8191/ in a browser to chat; close this window to stop the model
+[strata] done: 8 tokens in 0 s (250.0 tok/s) (stop, cancel=False) [request 41914e58d578, 2026-12-26 01:13:21]
+[strata] answering: 178 of max 700 tokens, 202.0 tok/s, 1 s
+[strata] answering: 374 of max 700 tokens, 198.4 tok/s, 2 s
+[strata] answering: 564 of max 700 tokens, 195.3 tok/s, 3 s
+[strata] done: 700 tokens in 4 s (199.4 tok/s) (length, cancel=False) [request d4c4c5bc2080, 2026-12-26 01:13:25]
+[strata] answering: 157 of max 700 tokens, 181.1 tok/s, 1 s
+[strata] answering: 330 of max 700 tokens, 176.5 tok/s, 2 s
+[strata] answering: 507 of max 700 tokens, 176.0 tok/s, 3 s
+[strata] answering: 686 of max 700 tokens, 176.5 tok/s, 4 s
+[strata] done: 700 tokens in 4 s (176.3 tok/s) (length, cancel=False) [request bfa4c658e2f1, 2026-12-26 01:13:29]
+[strata] answering: 264 of max 700 tokens, 304.3 tok/s, 1 s
+[strata] answering: 589 of max 700 tokens, 313.4 tok/s, 2 s
+[strata] done: 700 tokens in 2 s (313.7 tok/s) (length, cancel=False) [request 8df754249218, 2026-12-26 01:13:32]
+[strata] answering: 225 of max 700 tokens, 260.4 tok/s, 1 s
+[strata] answering: 582 of max 700 tokens, 312.0 tok/s, 2 s
+[strata] done: 700 tokens in 2 s (307.8 tok/s) (length, cancel=False) [request 443474a6e0fc, 2026-12-26 01:13:34]
+[strata] reading the prompt: 3,210 of 3,211 tokens, 1 s so far
+[strata] answering: 384 of max 700 tokens, 384.7 tok/s, 2 s
+[strata] done: 700 tokens in 3 s (389.2 tok/s) (length, cancel=False) [request b18f15e66988, 2026-12-26 01:13:38]
+[strata] reading the prompt: 3,207 of 3,208 tokens, 1 s so far
+[strata] answering: 402 of max 700 tokens, 404.7 tok/s, 2 s
+[strata] done: 700 tokens in 3 s (387.2 tok/s) (length, cancel=False) [request cf72e4e2c568, 2026-12-26 01:13:41]
+[strata] thinking: 251 of max 700 tokens, 312.4 tok/s, 1 s
+[strata] answering: 552 of max 700 tokens, 304.1 tok/s, 2 s
+[strata] done: 700 tokens in 2 s (318.6 tok/s) (length, cancel=False) [request a8ef1a9b76a7, 2026-12-26 01:13:44]
+[strata] thinking: 284 of max 700 tokens, 332.6 tok/s, 1 s
+[strata] thinking: 600 of max 700 tokens, 322.0 tok/s, 2 s
+[strata] done: 700 tokens in 2 s (317.0 tok/s) (length, cancel=False) [request ac9af26492f4, 2026-12-26 01:13:46]
+[strata] the reply reached max tokens while still thinking, so it has no answer: a thinking budget (reasoning_budget_tokens, in the request or in strata-<model>.json for every request) leaves room to answer
+[strata] answering: 244 of max 700 tokens, 284.3 tok/s, 1 s
+[strata] answering: 539 of max 700 tokens, 289.3 tok/s, 2 s
+[strata] done: 700 tokens in 3 s (290.5 tok/s) (length, cancel=False) [request 1849664b78a1, 2026-12-26 01:13:49]
+[strata] answering: 251 of max 700 tokens, 292.1 tok/s, 1 s
+[strata] answering: 599 of max 700 tokens, 321.5 tok/s, 2 s
+[strata] done: 700 tokens in 2 s (322.5 tok/s) (length, cancel=False) [request 85c8e8a549ba, 2026-12-26 01:13:51]
+[strata] reading the prompt: 4,081 of 4,086 tokens, 1 s so far
+[strata] answering: 208 of max 700 tokens, 248.6 tok/s, 2 s
+[strata] answering: 430 of max 700 tokens, 233.2 tok/s, 3 s
+[strata] answering: 665 of max 700 tokens, 233.1 tok/s, 4 s
+[strata] done: 700 tokens in 4 s (232.9 tok/s) (length, cancel=False) [request a43c963c200d, 2026-12-26 01:13:56]
+[strata] reading the prompt: 4,076 of 4,081 tokens, 1 s so far
+[strata] answering: 214 of max 700 tokens, 258.5 tok/s, 2 s
+[strata] answering: 505 of max 700 tokens, 275.3 tok/s, 3 s
+[strata] done: 700 tokens in 4 s (269.7 tok/s) (length, cancel=False) [request 99abf456997e, 2026-12-26 01:14:00]
+[strata] answering: 142 of max 700 tokens, 167.4 tok/s, 1 s
+[strata] answering: 342 of max 700 tokens, 184.2 tok/s, 2 s
+[strata] answering: 538 of max 700 tokens, 187.7 tok/s, 3 s
+[strata] done: 700 tokens in 4 s (184.5 tok/s) (length, cancel=False) [request 07a663df82e8, 2026-12-26 01:14:05]
+[strata] answering: 115 of max 700 tokens, 135.5 tok/s, 1 s
+[strata] answering: 244 of max 700 tokens, 131.8 tok/s, 2 s
+[strata] answering: 366 of max 700 tokens, 128.3 tok/s, 3 s
+[strata] answering: 498 of max 700 tokens, 129.1 tok/s, 4 s
+[strata] done: 580 tokens in 5 s (132.3 tok/s) (stop, cancel=False) [request 498ca4c57f7b, 2026-12-26 01:14:09]
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

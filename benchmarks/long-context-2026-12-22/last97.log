@@ -1,0 +1,30 @@
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+I2M+v42dpsa {'task': 0, 'turns': 6, 'tokens': 685, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13489, 'fixed': 3, 'broke': 0, 's': 9.0, 'solved': True}
+I2M+v42dpsa {'task': 1, 'turns': 6, 'tokens': 2600, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15443, 'fixed': 3, 'broke': 0, 's': 14.9, 'solved': True}
+I2M+v42dpsa {'task': 2, 'turns': 6, 'tokens': 1411, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13320, 'fixed': 3, 'broke': 0, 's': 10.7, 'solved': True}
+I2M+v42dpsa {'task': 3, 'turns': 8, 'tokens': 1080, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14163, 'fixed': 3, 'broke': 0, 's': 10.5, 'solved': True}
+I2M+v42dpsa {'task': 4, 'turns': 6, 'tokens': 1605, 'calls': 12, 'errors': {}, 'end': 'stopped', 'context': 13713, 'fixed': 3, 'broke': 0, 's': 12.8, 'solved': True}
+I2M+v42dpsa {'task': 5, 'turns': 6, 'tokens': 769, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15005, 'fixed': 3, 'broke': 0, 's': 22.6, 'solved': True}
+I2M+v42dpsa {'task': 6, 'turns': 6, 'tokens': 2540, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15478, 'fixed': 3, 'broke': 0, 's': 26.0, 'solved': True}
+I2M+v42dpsa {'task': 7, 'turns': 6, 'tokens': 928, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12684, 'fixed': 3, 'broke': 0, 's': 11.8, 'solved': True}
+I2M+v42dpsa {'task': 8, 'turns': 9, 'tokens': 14938, 'calls': 12, 'errors': {}, 'end': 'stopped', 'context': 27560, 'fixed': 3, 'broke': 0, 's': 36.9, 'solved': True}
+I2M+v42dpsa {'task': 9, 'turns': 6, 'tokens': 732, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12464, 'fixed': 3, 'broke': 0, 's': 8.4, 'solved': True}
+I2M+v42dpsa {'task': 10, 'turns': 8, 'tokens': 9246, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 22558, 'fixed': 3, 'broke': 0, 's': 35.8, 'solved': True}
+I2M+v42dpsa {'task': 11, 'turns': 6, 'tokens': 1179, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13555, 'fixed': 3, 'broke': 0, 's': 10.3, 'solved': True}
+I2M+v42dpsa {'task': 12, 'turns': 6, 'tokens': 1016, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13748, 'fixed': 3, 'broke': 0, 's': 10.7, 'solved': True}
+I2M+v42dpsa {'task': 13, 'turns': 6, 'tokens': 841, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12849, 'fixed': 3, 'broke': 0, 's': 8.6, 'solved': True}
+I2M+v42dpsa {'task': 14, 'turns': 6, 'tokens': 2978, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15456, 'fixed': 3, 'broke': 0, 's': 18.2, 'solved': True}
+I2M+v42dpsa {'task': 15, 'turns': 6, 'tokens': 758, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13341, 'fixed': 3, 'broke': 0, 's': 8.6, 'solved': True}
+I2M+v42dpsa {'task': 16, 'turns': 7, 'tokens': 10544, 'calls': 12, 'errors': {}, 'end': 'stopped', 'context': 23076, 'fixed': 3, 'broke': 0, 's': 29.6, 'solved': True}
+I2M+v42dpsa {'task': 17, 'turns': 6, 'tokens': 741, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14347, 'fixed': 3, 'broke': 0, 's': 8.7, 'solved': True}
+I2M+v42dpsa {'task': 18, 'turns': 8, 'tokens': 848, 'calls': 13, 'errors': {'edit_mismatch': 2}, 'end': 'stopped', 'context': 13645, 'fixed': 3, 'broke': 0, 's': 10.4, 'solved': True}
+I2M+v42dpsa {'task': 19, 'turns': 6, 'tokens': 871, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12679, 'fixed': 3, 'broke': 0, 's': 8.8, 'solved': True}
+2026-12-26 07:19:29 agent_eval I2M+v42dpsa: solved 20/20, bugs fixed 60/60
+I2M+v42dpsa 8514edda03
+   17386 0 17386 2526 6882.5 300 1442 169 of 289
+   15927 0 15927 2451 6498.7 300 1659 144 of 255
+   76499 0 76499 10882 7029.6 300 1610 166 of 304
+   78888 0 78888 11364 6942.2 300 1649 157 of 287
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 

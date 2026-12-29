@@ -1,0 +1,36 @@
+Modules list:
+-------------
+game.o:
+    CODE              Offs=000000  Size=00033C  Align=00001  Fill=0000
+    RODATA            Offs=000000  Size=0055E9  Align=00001  Fill=0000
+    ZEROPAGE          Offs=000000  Size=000011  Align=00001  Fill=0000
+    HEADER            Offs=000000  Size=000008  Align=00001  Fill=0000
+    VECTORS           Offs=000000  Size=000006  Align=00001  Fill=0000
+    CHARS             Offs=000000  Size=002000  Align=00001  Fill=0000
+
+
+Segment list:
+-------------
+Name                   Start     End    Size  Align
+----------------------------------------------------
+CHARS                 000000  001FFF  002000  00001
+HEADER                000000  000007  000008  00001
+ZEROPAGE              000002  000012  000011  00001
+CODE                  008000  00833B  00033C  00001
+RODATA                00833C  00D924  0055E9  00001
+VECTORS               00FFFA  00FFFF  000006  00001
+
+
+Exports list by name:
+---------------------
+
+
+
+Exports list by value:
+----------------------
+
+
+
+Imports list:
+-------------
+

@@ -1,0 +1,18 @@
+2026-12-23 22:31:28 followup: preflight ok: 8 runs to go; container_running=True
+2026-12-23 22:31:28 followup: stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-23 22:31:30 followup: GPU free; running the CU probe, then 8 follow-up runs
+2026-12-23 22:31:30 followup: CU probe: probe: multiProcessorCount=32 maxThreadsPerMP=2048 clockRate_kHz=2460000 mem_GiB=15.9
+2026-12-23 22:35:17 OK  FU_Q3_128k_base_r1                 slots=7483 prefill=    960 decode=  97.3 acc=0.79 wall=227.0s rc=0
+2026-12-23 22:39:08 OK  FU_Q3_128k_mk32_r1                 slots=7483 prefill=   1132 decode= 123.5 acc=0.71 wall=230.7s rc=0
+2026-12-23 22:42:49 OK  FU_Q3_128k_mk16_r1                 slots=7483 prefill=   1064 decode=  49.5 acc=0.70 wall=221.2s rc=0
+2026-12-23 22:46:27 OK  FU_Q3_128k_qf_r1                   slots=7483 prefill=   1217 decode= 134.0 acc=0.78 wall=217.7s rc=0
+2026-12-23 22:51:12 OK  FU_Q3_128k_mk32_r2                 slots=7483 prefill=    653 decode= 127.1 acc=0.76 wall=285.7s rc=0
+2026-12-23 22:54:46 OK  FU_Q3_128k_mk16_r2                 slots=7483 prefill=   1247 decode= 115.1 acc=0.78 wall=213.7s rc=0
+2026-12-23 22:57:45 OK  FU_Q3_128k_mk32qf_r1               slots=7483 prefill=   1110 decode= 121.7 acc=0.78 wall=179.5s rc=0
+2026-12-23 23:00:31 FAIL FU_Q3_128k_mk16qf_r1               slots=7474 prefill=      0 decode=   0.0 acc=0.00 wall=165.8s rc=-15
+2026-12-23 23:00:31 followup: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-23 23:00:32 followup: window complete

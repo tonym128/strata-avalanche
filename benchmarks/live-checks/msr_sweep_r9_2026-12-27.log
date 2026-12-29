@@ -1,0 +1,13 @@
+base_1                 tok= 6656 ms=24251 tok/s=274.5 acc=0.660 tok/r=3.12 ms/r=11.364 text=962c74dc5b5d
+df2_wmma_1             tok= 5980 ms=21402 tok/s=279.4 acc=0.663 tok/r=3.18 ms/r=11.378 text=620f9221ebb8
+df2_wmma_2             tok= 5980 ms=21266 tok/s=281.2 acc=0.667 tok/r=3.20 ms/r=11.397 text=17278e043fd7
+base_2                 tok= 6657 ms=24557 tok/s=271.1 acc=0.654 tok/r=3.12 ms/r=11.491 text=05fda0b5c9fb
+df2_wmma_c8            tok= 6080 ms=21390 tok/s=284.2 acc=0.672 tok/r=3.18 ms/r=11.205 text=add53f45ec2d
+df2_wmma_no_gemm       tok= 5980 ms=20980 tok/s=285.0 acc=0.667 tok/r=3.19 ms/r=11.189 text=36c68ddc5539
+gemm4_50               tok= 6657 ms=24836 tok/s=268.0 acc=0.654 tok/r=3.12 ms/r=11.638 text=70a786c90175
+gemm4_51               tok= 6657 ms=24323 tok/s=273.7 acc=0.654 tok/r=3.12 ms/r=11.398 text=70a786c90175
+gemm4_21               tok= 6657 ms=24167 tok/s=275.5 acc=0.654 tok/r=3.12 ms/r=11.325 text=70a786c90175
+gemm4_22               tok= 6657 ms=24572 tok/s=270.9 acc=0.654 tok/r=3.12 ms/r=11.515 text=70a786c90175
+gemm4_26               tok= 6657 ms=24008 tok/s=277.3 acc=0.659 tok/r=3.11 ms/r=11.219 text=95bb8627fd57
+base_3                 tok= 6658 ms=24326 tok/s=273.7 acc=0.654 tok/r=3.13 ms/r=11.437 text=daa9c8a381b5
+=== MSR R9 DONE ===

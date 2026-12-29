@@ -1,0 +1,17 @@
+2026-12-25 20:07:55 clean: stage sw42: waiting for an idle CPU and 10m without chat
+2026-12-25 20:08:06 clean: stage sw42: 9 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 20:08:58 OK  W42_I2M_32k_base_r1                slots=10240 prefill=   2794 decode= 196.1 acc=0.61 wall=39.1s rc=0
+2026-12-25 20:09:46 OK  W42_I2M_32k_noexpv2_r1             slots=10240 prefill=   2800 decode= 196.3 acc=0.61 wall=36.9s rc=0
+2026-12-25 20:10:33 OK  W42_I2M_32k_noexpv2k_r1            slots=10240 prefill=   2800 decode= 196.0 acc=0.60 wall=36.9s rc=0
+2026-12-25 20:11:39 OK  W42_I2M_32k_noattnv3_r1            slots=10240 prefill=   2797 decode= 195.9 acc=0.60 wall=54.9s rc=0
+2026-12-25 20:12:26 OK  W42_I2M_32k_nosellong_r1           slots=10240 prefill=   2802 decode= 196.3 acc=0.60 wall=36.9s rc=0
+2026-12-25 20:13:14 OK  W42_I2M_32k_nogdnsplit_r1          slots=10240 prefill=   2801 decode= 203.5 acc=0.62 wall=37.0s rc=0
+2026-12-25 20:14:01 OK  W42_I2M_32k_lanecell_r1            slots=10240 prefill=   2934 decode= 197.3 acc=0.61 wall=36.3s rc=0
+2026-12-25 20:14:48 OK  W42_I2M_32k_oldset_r1              slots=10240 prefill=   2934 decode= 201.0 acc=0.60 wall=36.2s rc=0
+2026-12-25 20:15:35 OK  W42_I2M_32k_base2_r1               slots=10240 prefill=   2801 decode= 195.4 acc=0.60 wall=37.0s rc=0
+2026-12-25 20:15:35 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 20:15:38 clean: window complete; power profile back to power-saver

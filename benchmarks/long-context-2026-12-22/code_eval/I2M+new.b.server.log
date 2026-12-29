@@ -1,0 +1,187 @@
+loading the model (the first start takes a minute or two) ...
+[strata] Drafting: MTP (DFlash2 is for Qwen3.8-Flash-Next only)
+[strata] conversation cache: 10752 MiB of this PC's 63 GiB of RAM (the engine alone stops at 8192 MiB); the engine still keeps its RAM floor free. `--conversation-cache-mib N` in the run config's args sets it, 0 turns it off
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the most-used experts into RAM (up to 19 GiB; the rest are read from the model files as needed) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 11.61 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] note: 776 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.8 GB less, a few % of speed)
+ready: http://127.0.0.1:8191/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens, API key required)
+       open http://127.0.0.1:8191/ in a browser to chat; close this window to stop the model
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 1 s (204.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 1 s (293.5 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,871 tokens, 10 s so far
+[strata] done: 27 tokens in 11 s (201.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 238 of max 6144 tokens, 266.3 tok/s, 1 s
+[strata] done: 352 tokens in 1 s (272.7 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (257.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 129 tokens in 1 s (229.3 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (211.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (301.9 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,906 tokens, 10 s so far
+[strata] done: 27 tokens in 11 s (229.4 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 206 of budget 4608 (max 6144) tokens, 234.3 tok/s, 1 s
+[strata] thinking: 443 of budget 4608 (max 6144) tokens, 235.7 tok/s, 2 s
+[strata] thinking: 646 of budget 4608 (max 6144) tokens, 223.8 tok/s, 3 s
+[strata] thinking: 1021 of budget 4608 (max 6144) tokens, 262.2 tok/s, 4 s
+[strata] thinking: 1386 of budget 4608 (max 6144) tokens, 282.6 tok/s, 5 s
+[strata] thinking: 1751 of budget 4608 (max 6144) tokens, 296.0 tok/s, 6 s
+[strata] thinking: 2116 of budget 4608 (max 6144) tokens, 305.6 tok/s, 7 s
+[strata] thinking: 2481 of budget 4608 (max 6144) tokens, 312.7 tok/s, 8 s
+[strata] thinking: 2846 of budget 4608 (max 6144) tokens, 318.3 tok/s, 9 s
+[strata] thinking: 3211 of budget 4608 (max 6144) tokens, 322.8 tok/s, 10 s
+[strata] thinking: 3576 of budget 4608 (max 6144) tokens, 326.4 tok/s, 11 s
+[strata] thinking: 3941 of budget 4608 (max 6144) tokens, 329.5 tok/s, 12 s
+[strata] thinking: 4306 of budget 4608 (max 6144) tokens, 332.1 tok/s, 13 s
+[strata] thinking budget reached (4608 tokens): wrapping up the thinking
+[strata] answering: 4654 of max 6144 tokens, 333.2 tok/s, 14 s
+[strata] answering: 4864 of max 6144 tokens, 324.9 tok/s, 15 s
+[strata] writing a tool call: edit_file: 5183 of max 6144 tokens, 324.3 tok/s, 16 s
+[strata] done: 5226 tokens in 16 s (323.7 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 18,219 of 18,223 tokens, 5 s so far
+[strata] done: 16 tokens in 5 s (254.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 239 of budget 4608 (max 6144) tokens, 260.1 tok/s, 1 s
+[strata] thinking: 481 of budget 4608 (max 6144) tokens, 250.5 tok/s, 2 s
+[strata] thinking: 724 of budget 4608 (max 6144) tokens, 247.1 tok/s, 3 s
+[strata] thinking: 952 of budget 4608 (max 6144) tokens, 241.7 tok/s, 4 s
+[strata] thinking: 1143 of budget 4608 (max 6144) tokens, 231.3 tok/s, 5 s
+[strata] done: 1387 tokens in 6 s (234.4 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (285.7 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] answering: 242 of max 6144 tokens, 257.8 tok/s, 1 s
+[strata] done: 250 tokens in 1 s (253.2 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (206.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (340.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 11,959 of 11,963 tokens, 10 s so far
+[strata] done: 27 tokens in 10 s (231.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 235 of max 6144 tokens, 273.3 tok/s, 1 s
+[strata] done: 432 tokens in 2 s (295.2 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (299.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 136 tokens in 1 s (242.5 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (205.2 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (340.3 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 13,122 of 13,126 tokens, 10 s so far
+[strata] done: 27 tokens in 10 s (225.8 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 185 of max 6144 tokens, 215.0 tok/s, 1 s
+[strata] writing a tool call: edit_file: 503 of max 6144 tokens, 268.8 tok/s, 2 s
+[strata] done: 522 tokens in 2 s (268.1 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (261.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 143 tokens in 1 s (262.4 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (204.4 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (313.7 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,161 of 12,165 tokens, 10 s so far
+[strata] done: 27 tokens in 10 s (230.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 245 of max 6144 tokens, 275.6 tok/s, 1 s
+[strata] done: 345 tokens in 1 s (284.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (299.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 135 tokens in 1 s (240.1 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (203.5 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (336.9 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 14,271 tokens, 10 s so far
+[strata] reading the prompt: 14,267 of 14,271 tokens, 11 s so far
+[strata] done: 27 tokens in 12 s (228.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] answering: 156 of max 6144 tokens, 228.6 tok/s, 1 s
+[strata] done: 396 tokens in 2 s (265.7 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (300.8 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 191 tokens in 1 s (261.8 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (204.9 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (301.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,988 tokens, 10 s so far
+[strata] done: 27 tokens in 11 s (227.8 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 195 of budget 4608 (max 6144) tokens, 230.8 tok/s, 1 s
+[strata] answering: 439 of max 6144 tokens, 236.9 tok/s, 2 s
+[strata] writing a tool call: edit_file: 746 of max 6144 tokens, 260.5 tok/s, 3 s
+[strata] done: 792 tokens in 3 s (261.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (259.3 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 169 tokens in 1 s (223.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (204.4 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (339.3 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 11,810 of 11,814 tokens, 9 s so far
+[strata] done: 27 tokens in 10 s (231.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 216 of budget 4608 (max 6144) tokens, 253.2 tok/s, 1 s
+[strata] writing a tool call: edit_file: 461 of max 6144 tokens, 247.4 tok/s, 2 s
+[strata] done: 695 tokens in 3 s (266.1 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (299.1 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 182 tokens in 1 s (262.2 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (206.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (329.3 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 12,636 tokens, 10 s so far
+[strata] done: 27 tokens in 11 s (229.8 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 215 of max 6144 tokens, 247.4 tok/s, 1 s
+[strata] done: 428 tokens in 2 s (266.9 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (256.8 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 162 tokens in 1 s (246.7 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 15 tokens in 0 s (204.9 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 132 tokens in 0 s (329.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 11,789 of 11,793 tokens, 9 s so far
+[strata] done: 27 tokens in 10 s (230.0 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: edit_file: 226 of max 6144 tokens, 261.2 tok/s, 1 s
+[strata] done: 365 tokens in 1 s (273.7 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 16 tokens in 0 s (258.1 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4608 of max_tokens 6144 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 148 tokens in 1 s (227.8 tok/s) (stop, cancel=False)
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

@@ -1,0 +1,15 @@
+2026-12-23 17:43:22 probe: preflight ok: 6 runs to go; container_running=True
+2026-12-23 17:43:22 probe: stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-23 17:43:25 probe: GPU free; running 6 grid-probe runs
+2026-12-23 17:46:30 OK  P_Q3_128k_base_r1                  slots=7483 prefill=   1213 decode=  66.3 acc=0.71 wall=185.1s rc=0
+2026-12-23 17:49:27 OK  P_Q3_128k_mkdef_r1                 slots=7483 prefill=   1236 decode=  59.5 acc=0.76 wall=177.0s rc=0
+2026-12-23 17:52:09 OK  P_Q3_128k_mkdef_r2                 slots=7483 prefill=   1229 decode=  66.5 acc=0.74 wall=162.1s rc=0
+2026-12-23 17:55:05 OK  P_Q3_128k_mk48_r1                  slots=7483 prefill=   1148 decode=  70.0 acc=0.78 wall=175.9s rc=0
+2026-12-23 17:58:00 OK  P_Q3_128k_mk32_r1                  slots=7483 prefill=   1241 decode=  89.5 acc=0.78 wall=175.1s rc=0
+2026-12-23 18:00:38 OK  P_Q3_128k_mk16_r1                  slots=7483 prefill=   1247 decode= 121.5 acc=0.77 wall=157.9s rc=0
+2026-12-23 18:00:38 probe: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-23 18:00:39 probe: window complete

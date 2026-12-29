@@ -1,0 +1,52 @@
+2026-12-26 18:46:41 clean: stage up44: waiting for an idle CPU and 10m without chat
+2026-12-26 18:47:22 clean: stage up44: 40 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-26 18:48:10 OK  U44_I2M_32k_lane-swaps_A1_r1       slots=10240 prefill=   3627 decode= 183.2 acc=0.56 wall=34.8s rc=0
+2026-12-26 18:48:49 OK  U44_I2M_32k_lane-swaps_B1_r1       slots=10240 prefill=   3464 decode= 171.5 acc=0.56 wall=28.3s rc=0
+2026-12-26 18:49:33 OK  U44_I2M_32k_lane-swaps_B2_r1       slots=10240 prefill=   2998 decode= 137.5 acc=0.56 wall=33.3s rc=0
+2026-12-26 18:50:13 OK  U44_I2M_32k_lane-swaps_A2_r1       slots=10240 prefill=   3542 decode= 154.2 acc=0.56 wall=29.7s rc=0
+2026-12-26 18:50:55 OK  U44_I2M_32k_one-wave_A1_r1         slots=10240 prefill=   3634 decode= 147.9 acc=0.56 wall=31.5s rc=0
+2026-12-26 18:51:41 OK  U44_I2M_32k_one-wave_B1_r1         slots=10240 prefill=   2911 decode= 124.2 acc=0.56 wall=34.7s rc=0
+2026-12-26 18:52:24 OK  U44_I2M_32k_one-wave_B2_r1         slots=10240 prefill=   3620 decode= 139.6 acc=0.56 wall=32.7s rc=0
+2026-12-26 18:53:03 OK  U44_I2M_32k_one-wave_A2_r1         slots=10240 prefill=   3615 decode= 169.1 acc=0.56 wall=28.2s rc=0
+2026-12-26 18:53:41 OK  U44_I2M_32k_kquant-pair_A1_r1      slots=10240 prefill=   3618 decode= 185.7 acc=0.56 wall=27.6s rc=0
+2026-12-26 18:54:19 OK  U44_I2M_32k_kquant-pair_B1_r1      slots=10240 prefill=   3572 decode= 188.1 acc=0.56 wall=27.2s rc=0
+2026-12-26 18:54:59 OK  U44_I2M_32k_kquant-pair_B2_r1      slots=10240 prefill=   3626 decode= 152.4 acc=0.56 wall=30.1s rc=0
+2026-12-26 18:55:43 OK  U44_I2M_32k_kquant-pair_A2_r1      slots=10240 prefill=   2814 decode= 145.5 acc=0.56 wall=33.3s rc=0
+2026-12-26 18:56:23 OK  U44_I2M_32k_route-gate_A1_r1       slots=10240 prefill=   3628 decode= 162.8 acc=0.57 wall=28.7s rc=0
+2026-12-26 18:56:33 waiting for an idle CPU: 1.38 cores used by {'moonshine-serve': 1.18, 'chromium': 0.1, 'python3': 0.03}
+2026-12-26 18:57:04 waiting for an idle CPU: 1.58 cores used by {'moonshine-serve': 1.29, 'chromium': 0.1, 'agy': 0.04}
+2026-12-26 18:57:34 waiting for an idle CPU: 1.18 cores used by {'moonshine-serve': 0.93, 'chromium': 0.1, 'python3': 0.02}
+2026-12-26 18:58:34 OK  U44_I2M_32k_route-gate_B1_r1       slots=10240 prefill=   3576 decode= 150.5 acc=0.56 wall=29.8s rc=0
+2026-12-26 18:58:45 waiting for an idle CPU: 1.39 cores used by {'moonshine-serve': 1.18, 'chromium': 0.1, 'python3': 0.03}
+2026-12-26 18:59:43 OK  U44_I2M_32k_route-gate_B2_r1       slots=10240 prefill=   3629 decode= 188.9 acc=0.56 wall=26.9s rc=0
+2026-12-26 19:00:20 OK  U44_I2M_32k_route-gate_A2_r1       slots=10240 prefill=   3626 decode= 189.5 acc=0.56 wall=26.7s rc=0
+2026-12-26 19:00:57 OK  U44_I2M_32k_all_A1_r1              slots=10240 prefill=   3627 decode= 188.8 acc=0.56 wall=26.8s rc=0
+2026-12-26 19:01:34 OK  U44_I2M_32k_all_B1_r1              slots=10240 prefill=   3652 decode= 197.7 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:02:11 OK  U44_I2M_32k_all_B2_r1              slots=10240 prefill=   3651 decode= 198.5 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:02:48 OK  U44_I2M_32k_all_A2_r1              slots=10240 prefill=   3524 decode= 188.4 acc=0.56 wall=27.0s rc=0
+2026-12-26 19:03:26 OK  U44_I2M_32k_all_A2_r2              slots=10240 prefill=   3638 decode= 188.0 acc=0.56 wall=26.7s rc=0
+2026-12-26 19:04:02 OK  U44_I2M_32k_all_B2_r2              slots=10240 prefill=   3649 decode= 198.7 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:04:40 OK  U44_I2M_32k_all_B1_r2              slots=10240 prefill=   3652 decode= 189.6 acc=0.56 wall=26.8s rc=0
+2026-12-26 19:05:17 OK  U44_I2M_32k_all_A1_r2              slots=10240 prefill=   3612 decode= 187.9 acc=0.56 wall=27.0s rc=0
+2026-12-26 19:05:54 OK  U44_I2M_32k_route-gate_A2_r2       slots=10240 prefill=   3704 decode= 191.0 acc=0.56 wall=26.5s rc=0
+2026-12-26 19:06:31 OK  U44_I2M_32k_route-gate_B2_r2       slots=10240 prefill=   3722 decode= 194.5 acc=0.56 wall=26.4s rc=0
+2026-12-26 19:07:08 OK  U44_I2M_32k_route-gate_B1_r2       slots=10240 prefill=   3723 decode= 194.2 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:07:45 OK  U44_I2M_32k_route-gate_A1_r2       slots=10240 prefill=   3724 decode= 190.9 acc=0.56 wall=26.4s rc=0
+2026-12-26 19:08:22 OK  U44_I2M_32k_kquant-pair_A2_r2      slots=10240 prefill=   3725 decode= 191.2 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:08:59 OK  U44_I2M_32k_kquant-pair_B2_r2      slots=10240 prefill=   3725 decode= 192.1 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:09:36 OK  U44_I2M_32k_kquant-pair_B1_r2      slots=10240 prefill=   3720 decode= 190.4 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:10:13 OK  U44_I2M_32k_kquant-pair_A1_r2      slots=10240 prefill=   3725 decode= 190.5 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:10:50 OK  U44_I2M_32k_one-wave_A2_r2         slots=10240 prefill=   3723 decode= 190.6 acc=0.56 wall=26.4s rc=0
+2026-12-26 19:11:27 OK  U44_I2M_32k_one-wave_B2_r2         slots=10240 prefill=   3720 decode= 191.1 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:12:04 OK  U44_I2M_32k_one-wave_B1_r2         slots=10240 prefill=   3729 decode= 189.8 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:12:41 OK  U44_I2M_32k_one-wave_A1_r2         slots=10240 prefill=   3713 decode= 187.3 acc=0.56 wall=26.6s rc=0
+2026-12-26 19:13:18 OK  U44_I2M_32k_lane-swaps_A2_r2       slots=10240 prefill=   3724 decode= 191.0 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:13:55 OK  U44_I2M_32k_lane-swaps_B2_r2       slots=10240 prefill=   3742 decode= 192.6 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:14:31 OK  U44_I2M_32k_lane-swaps_B1_r2       slots=10240 prefill=   3751 decode= 193.1 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:15:08 OK  U44_I2M_32k_lane-swaps_A1_r2       slots=10240 prefill=   3721 decode= 190.3 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:15:08 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-26 19:15:11 clean: window complete; power profile back to power-saver

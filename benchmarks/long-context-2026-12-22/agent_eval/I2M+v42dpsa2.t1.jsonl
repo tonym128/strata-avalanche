@@ -1,0 +1,20 @@
+{"task": 0, "turns": 8, "tokens": 5858, "calls": 11, "errors": {}, "end": "stopped", "context": 18671, "fixed": 3, "broke": 0, "s": 30.4, "solved": true}
+{"task": 1, "turns": 8, "tokens": 6515, "calls": 13, "errors": {}, "end": "stopped", "context": 19388, "fixed": 3, "broke": 0, "s": 33.6, "solved": true}
+{"task": 2, "turns": 17, "tokens": 7636, "calls": 23, "errors": {"bad_args": 2}, "end": "stopped", "context": 22219, "fixed": 3, "broke": 0, "s": 46.8, "solved": true}
+{"task": 3, "turns": 6, "tokens": 3920, "calls": 11, "errors": {}, "end": "stopped", "context": 16999, "fixed": 3, "broke": 0, "s": 22.2, "solved": true}
+{"task": 4, "turns": 5, "tokens": 3644, "calls": 12, "errors": {}, "end": "stopped", "context": 15726, "fixed": 3, "broke": 0, "s": 17.5, "solved": true}
+{"task": 5, "turns": 6, "tokens": 1379, "calls": 11, "errors": {}, "end": "stopped", "context": 15615, "fixed": 3, "broke": 0, "s": 11.8, "solved": true}
+{"task": 6, "turns": 6, "tokens": 5947, "calls": 11, "errors": {}, "end": "stopped", "context": 18894, "fixed": 3, "broke": 0, "s": 42.4, "solved": true}
+{"task": 7, "turns": 6, "tokens": 1344, "calls": 11, "errors": {}, "end": "stopped", "context": 13100, "fixed": 3, "broke": 0, "s": 10.3, "solved": true}
+{"task": 8, "turns": 6, "tokens": 3574, "calls": 11, "errors": {}, "end": "stopped", "context": 16151, "fixed": 3, "broke": 0, "s": 19.6, "solved": true}
+{"task": 9, "turns": 6, "tokens": 2824, "calls": 11, "errors": {}, "end": "stopped", "context": 14556, "fixed": 3, "broke": 0, "s": 16.8, "solved": true}
+{"task": 10, "turns": 6, "tokens": 5018, "calls": 11, "errors": {}, "end": "stopped", "context": 18296, "fixed": 3, "broke": 0, "s": 27.0, "solved": true}
+{"task": 11, "turns": 6, "tokens": 6062, "calls": 11, "errors": {}, "end": "stopped", "context": 18447, "fixed": 3, "broke": 0, "s": 28.0, "solved": true}
+{"task": 12, "turns": 6, "tokens": 979, "calls": 11, "errors": {}, "end": "stopped", "context": 13711, "fixed": 3, "broke": 0, "s": 11.6, "solved": true}
+{"task": 13, "turns": 5, "tokens": 3008, "calls": 10, "errors": {}, "end": "stopped", "context": 14979, "fixed": 3, "broke": 0, "s": 16.2, "solved": true}
+{"task": 14, "turns": 6, "tokens": 3027, "calls": 11, "errors": {}, "end": "stopped", "context": 15515, "fixed": 3, "broke": 0, "s": 18.6, "solved": true}
+{"task": 15, "turns": 6, "tokens": 4424, "calls": 11, "errors": {}, "end": "stopped", "context": 17007, "fixed": 3, "broke": 0, "s": 23.8, "solved": true}
+{"task": 16, "turns": 6, "tokens": 6528, "calls": 11, "errors": {}, "end": "stopped", "context": 19024, "fixed": 3, "broke": 0, "s": 28.8, "solved": true}
+{"task": 17, "turns": 6, "tokens": 858, "calls": 11, "errors": {}, "end": "stopped", "context": 14464, "fixed": 3, "broke": 0, "s": 11.4, "solved": true}
+{"task": 18, "turns": 8, "tokens": 4418, "calls": 16, "errors": {}, "end": "stopped", "context": 20066, "fixed": 3, "broke": 0, "s": 27.9, "solved": true}
+{"task": 19, "turns": 6, "tokens": 3328, "calls": 11, "errors": {}, "end": "stopped", "context": 15142, "fixed": 3, "broke": 0, "s": 19.9, "solved": true}

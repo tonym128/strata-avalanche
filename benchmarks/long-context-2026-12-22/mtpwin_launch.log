@@ -1,0 +1,18 @@
+2026-12-25 09:43:02 clean: stage mtpwin: waiting for an idle CPU and 10m without chat
+2026-12-25 09:43:13 clean: stage mtpwin: 10 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 09:44:15 OK  MW_I2M_32k_base_r1                 slots=10240 prefill=   1225 decode= 199.2 acc=0.66 wall=48.7s rc=0
+2026-12-25 09:45:11 OK  MW_I2M_32k_w16384_r1               slots=10240 prefill=   1258 decode= 197.1 acc=0.63 wall=45.4s rc=0
+2026-12-25 09:46:06 OK  MW_I2M_32k_w8192_r1                slots=10240 prefill=   1253 decode= 194.8 acc=0.61 wall=44.8s rc=0
+2026-12-25 09:47:02 OK  MW_I2M_32k_w4096_r1                slots=10240 prefill=   1258 decode= 194.4 acc=0.62 wall=45.2s rc=0
+2026-12-25 09:47:57 OK  MW_I2M_32k_w2048_r1                slots=10240 prefill=   1261 decode= 179.1 acc=0.61 wall=44.7s rc=0
+2026-12-25 09:50:11 OK  MW_I2M_128k_base_r1                slots=10240 prefill=   1276 decode= 126.5 acc=0.46 wall=122.7s rc=0
+2026-12-25 09:52:23 OK  MW_I2M_128k_w16384_r1              slots=10240 prefill=   1277 decode= 148.5 acc=0.46 wall=122.2s rc=0
+2026-12-25 09:54:36 OK  MW_I2M_128k_w8192_r1               slots=10240 prefill=   1277 decode= 150.0 acc=0.46 wall=122.2s rc=0
+2026-12-25 09:56:50 OK  MW_I2M_128k_w4096_r1               slots=10240 prefill=   1264 decode= 142.8 acc=0.43 wall=123.1s rc=0
+2026-12-25 09:59:02 OK  MW_I2M_128k_w2048_r1               slots=10240 prefill=   1275 decode= 142.7 acc=0.41 wall=122.0s rc=0
+2026-12-25 09:59:02 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 09:59:05 clean: window complete; power profile back to power-saver

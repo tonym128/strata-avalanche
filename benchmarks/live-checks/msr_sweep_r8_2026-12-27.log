@@ -1,0 +1,11 @@
+base_1                 tok= 6658 ms=24609 tok/s=270.6 acc=0.654 tok/r=3.13 ms/r=11.570 text=daa9c8a381b5
+hc_persist_1           tok= 6657 ms=24916 tok/s=267.2 acc=0.654 tok/r=3.12 ms/r=11.676 text=70a786c90175
+hc_persist_2           tok= 6656 ms=24190 tok/s=275.2 acc=0.660 tok/r=3.12 ms/r=11.336 text=962c74dc5b5d
+base_2                 tok= 6657 ms=24318 tok/s=273.7 acc=0.654 tok/r=3.12 ms/r=11.396 text=70a786c90175
+df2_wmma_only          tok= 5980 ms=20931 tok/s=285.7 acc=0.663 tok/r=3.18 ms/r=11.128 text=620f9221ebb8
+df2_wmma_hc            tok= 5980 ms=20975 tok/s=285.1 acc=0.663 tok/r=3.18 ms/r=11.151 text=620f9221ebb8
+df2_wmma_skv           tok= 6518 ms=23118 tok/s=281.9 acc=0.671 tok/r=3.18 ms/r=11.266 text=79418a6c8906
+df2_wmma_hq4           tok= 5980 ms=21156 tok/s=282.7 acc=0.663 tok/r=3.18 ms/r=11.247 text=620f9221ebb8
+df2_wmma_voc           tok= 5980 ms=21077 tok/s=283.7 acc=0.667 tok/r=3.19 ms/r=11.247 text=21ffa4adafe1
+base_3                 tok= 6657 ms=24370 tok/s=273.2 acc=0.654 tok/r=3.12 ms/r=11.404 text=05fda0b5c9fb
+=== MSR R8 DONE ===

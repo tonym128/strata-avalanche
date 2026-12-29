@@ -1,0 +1,69 @@
+2026-12-22 23:33:21 stage AB: 58 cases to run (0 already done); waiting for a quiet GPU
+2026-12-22 23:33:21 waiting: engines=['98162 /opt/strata/engine/strata-vision', '98167 /opt/strata/engine/strata'] vram=15.8 GiB avalanche_recent=False
+2026-12-22 23:38:22 waiting: engines=['98162 /opt/strata/engine/strata-vision', '98167 /opt/strata/engine/strata'] vram=15.8 GiB avalanche_recent=False
+2026-12-22 23:43:23 waiting: engines=['98162 /opt/strata/engine/strata-vision', '98167 /opt/strata/engine/strata'] vram=15.8 GiB avalanche_recent=False
+2026-12-22 23:44:53 GPU quiet; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-22 23:46:45 OK  A_Q3_base_32k                      slots=7483 prefill=   1192 decode=  47.3 acc=0.52 wall=111.0s rc=0
+2026-12-22 23:48:58 OK  A_Q3_base_64k                      slots=7483 prefill=   1172 decode=  67.8 acc=0.71 wall=133.6s rc=0
+2026-12-22 23:52:00 OK  A_Q3_base_128k                     slots=7483 prefill=   1168 decode= 121.2 acc=0.77 wall=181.5s rc=0
+2026-12-22 23:53:51 OK  A_Q4_base_32k                      slots=5370 prefill=   1309 decode= 101.5 acc=0.54 wall=110.8s rc=0
+2026-12-22 23:56:02 OK  A_Q4_base_64k                      slots=5370 prefill=   1387 decode=  99.1 acc=0.48 wall=131.6s rc=0
+2026-12-22 23:58:39 OK  A_Q4_base_128k                     slots=5362 prefill=   1389 decode=  47.9 acc=0.43 wall=157.2s rc=0
+2026-12-23 00:01:29 OK  B_Q3_kv_int8_64k                   slots=7435 prefill=   1325 decode=  32.5 acc=0.72 wall=169.1s rc=0
+2026-12-23 00:04:12 OK  B_Q3_kv_int8_128k                  slots=7435 prefill=   1334 decode= 111.8 acc=0.66 wall=163.4s rc=0
+2026-12-23 00:06:03 OK  B_Q3_kv_q4_0_64k                   slots=7542 prefill=   1268 decode= 127.4 acc=0.78 wall=111.3s rc=0
+2026-12-23 00:08:50 OK  B_Q3_kv_q4_0_128k                  slots=7542 prefill=   1233 decode= 170.7 acc=0.83 wall=166.4s rc=0
+2026-12-23 00:10:40 OK  B_Q3_kvres_20480_64k               slots=7546 prefill=   1234 decode= 120.7 acc=0.73 wall=110.4s rc=0
+2026-12-23 00:13:27 OK  B_Q3_kvres_20480_128k              slots=7546 prefill=   1267 decode= 131.8 acc=0.78 wall=166.6s rc=0
+2026-12-23 00:15:29 OK  B_Q3_kvres_65536_64k               slots=7315 prefill=   1175 decode= 130.4 acc=0.72 wall=122.2s rc=0
+2026-12-23 00:18:20 OK  B_Q3_kvres_65536_128k              slots=7315 prefill=   1241 decode= 125.6 acc=0.79 wall=171.1s rc=0
+2026-12-23 00:20:06 OK  B_Q3_spec_2_64k                    slots=7484 prefill=   1236 decode= 117.5 acc=0.92 wall=105.9s rc=0
+2026-12-23 00:24:22 OK  B_Q3_spec_2_128k                   slots=7484 prefill=    647 decode= 108.1 acc=0.96 wall=256.4s rc=0
+2026-12-23 00:27:38 OK  B_Q3_spec_4_64k                    slots=7482 prefill=    782 decode=  20.8 acc=0.48 wall=195.9s rc=0
+2026-12-23 00:33:49 OK  B_Q3_spec_4_128k                   slots=7482 prefill=    957 decode=   6.0 acc=0.63 wall=370.3s rc=0
+2026-12-23 00:37:30 OK  B_Q3_pcie_0.25_64k                 slots=7498 prefill=    995 decode=  22.1 acc=0.73 wall=220.9s rc=0
+2026-12-23 00:43:44 OK  B_Q3_pcie_0.25_128k                slots=7498 prefill=    669 decode=  28.2 acc=0.75 wall=373.6s rc=0
+2026-12-23 00:46:19 OK  B_Q3_chunk_16k_64k                 slots=7498 prefill=   1165 decode=  73.5 acc=0.69 wall=154.6s rc=0
+2026-12-23 00:50:44 OK  B_Q3_chunk_16k_128k                slots=7498 prefill=    688 decode=  33.7 acc=0.79 wall=265.6s rc=0
+2026-12-23 00:54:27 OK  B_Q3_fewrows_flip_64k              slots=7498 prefill=    594 decode=  28.5 acc=0.75 wall=222.0s rc=0
+2026-12-23 00:59:56 OK  B_Q3_fewrows_flip_128k             slots=7498 prefill=    770 decode=  23.9 acc=0.78 wall=329.4s rc=0
+2026-12-23 01:02:44 OK  B_Q3_plram_flip_64k                slots=7498 prefill=    892 decode=  37.4 acc=0.72 wall=168.3s rc=0
+2026-12-23 01:07:36 OK  B_Q3_plram_flip_128k               slots=7498 prefill=    708 decode=  26.6 acc=0.64 wall=291.8s rc=0
+2026-12-23 01:12:08 OK  B_Q3_reserve_1024_64k              slots=7162 prefill=    706 decode=   8.0 acc=0.75 wall=271.9s rc=0
+2026-12-23 01:16:51 OK  B_Q3_reserve_1024_128k             slots=7162 prefill=   1060 decode=  41.2 acc=0.79 wall=282.4s rc=0
+2026-12-23 01:20:02 OK  B_Q3_reserve_2048_64k              slots=6490 prefill=   1049 decode=  38.5 acc=0.71 wall=191.5s rc=0
+2026-12-23 01:23:59 OK  B_Q3_reserve_2048_128k             slots=6490 prefill=   1146 decode=  91.6 acc=0.85 wall=236.9s rc=0
+2026-12-23 01:26:44 OK  B_Q3_base_repeat_64k               slots=7498 prefill=   1153 decode=  78.7 acc=0.71 wall=164.5s rc=0
+2026-12-23 01:29:39 OK  B_Q3_base_repeat_128k              slots=7498 prefill=   1225 decode=  90.7 acc=0.64 wall=174.9s rc=0
+2026-12-23 01:31:58 OK  B_Q4_kv_int8_64k                   slots=5343 prefill=   1537 decode=  67.6 acc=0.42 wall=139.6s rc=0
+2026-12-23 01:34:36 OK  B_Q4_kv_int8_128k                  slots=5343 prefill=   1622 decode=  66.7 acc=0.47 wall=157.6s rc=0
+2026-12-23 01:36:33 OK  B_Q4_kv_q4_0_64k                   slots=5427 prefill=   1421 decode=  70.4 acc=0.46 wall=117.4s rc=0
+2026-12-23 01:39:13 OK  B_Q4_kv_q4_0_128k                  slots=5427 prefill=   1473 decode=  73.3 acc=0.50 wall=159.2s rc=0
+2026-12-23 01:41:12 OK  B_Q4_kvres_20480_64k               slots=5431 prefill=   1379 decode=  70.8 acc=0.44 wall=119.3s rc=0
+2026-12-23 01:43:55 OK  B_Q4_kvres_20480_128k              slots=5431 prefill=   1464 decode=  69.9 acc=0.51 wall=163.2s rc=0
+2026-12-23 01:45:53 OK  B_Q4_kvres_65536_64k               slots=5251 prefill=   1414 decode=  73.0 acc=0.49 wall=118.2s rc=0
+2026-12-23 01:48:33 OK  B_Q4_kvres_65536_128k              slots=5251 prefill=   1464 decode=  65.8 acc=0.44 wall=159.7s rc=0
+2026-12-23 01:50:30 OK  B_Q4_spec_2_64k                    slots=5383 prefill=   1416 decode=  65.6 acc=0.66 wall=116.7s rc=0
+2026-12-23 01:53:12 OK  B_Q4_spec_2_128k                   slots=5383 prefill=   1428 decode=  64.2 acc=0.68 wall=162.0s rc=0
+2026-12-23 01:55:10 OK  B_Q4_spec_3_64k                    slots=5382 prefill=   1418 decode=  63.3 acc=0.53 wall=117.6s rc=0
+2026-12-23 01:57:49 OK  B_Q4_spec_3_128k                   slots=5382 prefill=   1467 decode=  70.9 acc=0.58 wall=159.7s rc=0
+2026-12-23 01:59:44 OK  B_Q4_pcie_0.25_64k                 slots=5382 prefill=   1415 decode=  75.2 acc=0.49 wall=115.3s rc=0
+2026-12-23 02:02:24 OK  B_Q4_pcie_0.25_128k                slots=5382 prefill=   1466 decode=  65.9 acc=0.43 wall=159.7s rc=0
+2026-12-23 02:04:10 OK  B_Q4_chunk_16k_64k                 slots=5382 prefill=   1450 decode=  70.5 acc=0.46 wall=105.8s rc=0
+2026-12-23 02:06:44 OK  B_Q4_chunk_16k_128k                slots=5382 prefill=   1489 decode=  81.7 acc=0.70 wall=153.7s rc=0
+2026-12-23 02:08:48 OK  B_Q4_fewrows_flip_64k              slots=5382 prefill=   1415 decode=  60.3 acc=0.42 wall=124.3s rc=0
+2026-12-23 02:11:29 OK  B_Q4_fewrows_flip_128k             slots=5382 prefill=   1466 decode=  66.4 acc=0.48 wall=160.8s rc=0
+2026-12-23 02:14:04 OK  B_Q4_plram_flip_64k                slots=5382 prefill=   1479 decode=  64.0 acc=0.40 wall=155.3s rc=0
+2026-12-23 02:17:13 OK  B_Q4_plram_flip_128k               slots=5382 prefill=   1490 decode=  70.0 acc=0.48 wall=188.9s rc=0
+2026-12-23 02:19:26 OK  B_Q4_reserve_512_64k               slots=5638 prefill=   1370 decode=  74.1 acc=0.46 wall=132.9s rc=0
+2026-12-23 02:22:25 OK  B_Q4_reserve_512_128k              slots=5638 prefill=   1411 decode=  65.7 acc=0.46 wall=179.2s rc=0
+2026-12-23 02:24:32 OK  B_Q4_reserve_2048_64k              slots=4866 prefill=   1413 decode=  66.2 acc=0.46 wall=126.8s rc=0
+2026-12-23 02:27:16 OK  B_Q4_reserve_2048_128k             slots=4866 prefill=   1415 decode=  68.4 acc=0.47 wall=163.9s rc=0
+2026-12-23 02:29:15 OK  B_Q4_base_repeat_64k               slots=5382 prefill=   1419 decode=  67.4 acc=0.42 wall=119.1s rc=0
+2026-12-23 02:31:56 OK  B_Q4_base_repeat_128k              slots=5382 prefill=   1461 decode=  68.3 acc=0.48 wall=160.7s rc=0
+2026-12-23 02:31:56 starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-23 02:31:58 done

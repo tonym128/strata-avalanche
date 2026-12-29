@@ -1,0 +1,32 @@
+2026-12-25 05:09:57 clean: stage launch: waiting for an idle CPU and 10m without chat
+2026-12-25 05:10:07 clean: stage launch: 24 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 05:10:57 OK  Y_I2M_32k_base_r1                  slots=10240 prefill=   1256 decode= 174.9 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:11:44 OK  Y_I2M_32k_lfuse_r1                 slots=10240 prefill=   1251 decode= 175.6 acc=0.67 wall=36.7s rc=0
+2026-12-25 05:12:31 OK  Y_I2M_32k_onetok_r1                slots=10240 prefill=   1252 decode= 175.4 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:13:19 OK  Y_I2M_32k_q8packed_r1              slots=10150 prefill=   1245 decode= 162.8 acc=0.67 wall=37.2s rc=0
+2026-12-25 05:14:06 OK  Y_I2M_32k_q6packed_r1              slots=10240 prefill=   1255 decode= 175.3 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:14:53 OK  Y_I2M_32k_mmvfrows_r1              slots=10240 prefill=   1254 decode= 177.9 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:15:41 OK  Y_I2M_32k_expv2_r1                 slots=10240 prefill=   1229 decode= 175.3 acc=0.67 wall=37.1s rc=0
+2026-12-25 05:16:29 OK  Y_I2M_32k_gdnsplit_r1              slots=10240 prefill=   1255 decode= 159.0 acc=0.67 wall=36.9s rc=0
+2026-12-25 05:17:16 OK  Y_I2M_32k_plebatch_r1              slots=10240 prefill=   1254 decode= 175.0 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:18:06 OK  Y_I2M_32k_sidemix_r1               slots=10240 prefill=   1254 decode=  91.9 acc=0.67 wall=39.2s rc=0
+2026-12-25 05:18:53 OK  Y_I2M_32k_convab_r1                slots=10240 prefill=   1255 decode= 175.9 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:19:40 OK  Y_I2M_32k_noqfuse_r1               slots=10240 prefill=   1252 decode= 173.0 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:20:27 OK  Y_I2M_32k_noqfuse_r2               slots=10240 prefill=   1251 decode= 173.1 acc=0.67 wall=36.7s rc=0
+2026-12-25 05:21:14 OK  Y_I2M_32k_convab_r2                slots=10240 prefill=   1252 decode= 176.4 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:22:04 OK  Y_I2M_32k_sidemix_r2               slots=10240 prefill=   1254 decode=  88.3 acc=0.67 wall=39.4s rc=0
+2026-12-25 05:22:52 OK  Y_I2M_32k_plebatch_r2              slots=10240 prefill=   1252 decode= 173.5 acc=0.67 wall=36.7s rc=0
+2026-12-25 05:23:39 OK  Y_I2M_32k_gdnsplit_r2              slots=10240 prefill=   1247 decode= 171.6 acc=0.67 wall=36.8s rc=0
+2026-12-25 05:24:26 OK  Y_I2M_32k_expv2_r2                 slots=10240 prefill=   1254 decode= 175.2 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:25:13 OK  Y_I2M_32k_mmvfrows_r2              slots=10240 prefill=   1254 decode= 178.0 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:26:01 OK  Y_I2M_32k_q6packed_r2              slots=10240 prefill=   1254 decode= 174.3 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:26:48 OK  Y_I2M_32k_q8packed_r2              slots=10150 prefill=   1249 decode= 162.8 acc=0.67 wall=37.0s rc=0
+2026-12-25 05:27:35 OK  Y_I2M_32k_onetok_r2                slots=10240 prefill=   1254 decode= 175.3 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:28:23 OK  Y_I2M_32k_lfuse_r2                 slots=10240 prefill=   1253 decode= 175.1 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:29:10 OK  Y_I2M_32k_base_r2                  slots=10240 prefill=   1254 decode= 173.2 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:29:10 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 05:29:12 clean: window complete; power profile back to power-saver

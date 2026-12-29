@@ -1,0 +1,14 @@
+[
+  {"label": "C_Q3_base128_r1",  "quant": "Q3", "ctx_k": 128, "cfg": {}},
+  {"label": "C_Q3_base128_r2",  "quant": "Q3", "ctx_k": 128, "cfg": {}},
+  {"label": "C_Q3_base128_r3",  "quant": "Q3", "ctx_k": 128, "cfg": {}},
+  {"label": "C_Q3_kvq4_128_r1", "quant": "Q3", "ctx_k": 128, "cfg": {"kv": "q4_0"}},
+  {"label": "C_Q3_kvq4_128_r2", "quant": "Q3", "ctx_k": 128, "cfg": {"kv": "q4_0"}},
+  {"label": "C_Q3_kvq4_128_r3", "quant": "Q3", "ctx_k": 128, "cfg": {"kv": "q4_0"}},
+  {"label": "C_Q3_base64_r1",   "quant": "Q3", "ctx_k": 64,  "cfg": {}},
+  {"label": "C_Q3_base64_r2",   "quant": "Q3", "ctx_k": 64,  "cfg": {}},
+  {"label": "C_Q3_base64_r3",   "quant": "Q3", "ctx_k": 64,  "cfg": {}},
+  {"label": "C_Q3_kvres64_r1",  "quant": "Q3", "ctx_k": 64,  "cfg": {"kv_res": 65536}},
+  {"label": "C_Q3_kvres64_r2",  "quant": "Q3", "ctx_k": 64,  "cfg": {"kv_res": 65536}},
+  {"label": "C_Q3_kvres64_r3",  "quant": "Q3", "ctx_k": 64,  "cfg": {"kv_res": 65536}}
+]

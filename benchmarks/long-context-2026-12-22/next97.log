@@ -1,0 +1,90 @@
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+I2M+v42ds1 {'chat': 198.5, 'code': 378.1, 'edit': 523.8, 'think': 433.0, 'json': 389.8, 'digest': 268.3, 'story': 154.2}
+I2M+v42ds1 0e38d72e53
+   17386 0 17386 4793 3627.2 300 1493 165 of 276
+   15927 0 15927 4494 3544.0 300 1550 156 of 232
+   76499 0 76499 20662 3702.4 300 1445 181 of 277
+   78888 0 78888 21513 3667.0 300 1658 156 of 253
+2026-12-26 06:39:28 exam_eval I2M+v42ds1 mmlu: 629/1200 in 329 s
+2026-12-26 06:48:15 exam_eval I2M+v42ds1 math: 132/150 in 526 s
+mmlu  I2M+llama       52.8% of 1200   against I2M+v42n: -0.3 points (95% -1.9 to +1.2; lost 47, won 43)   cut off -
+mmlu  I2M+prod        54.1% of 1200   against I2M+v42n: +0.9 points (95% -0.6 to +2.4; lost 37, won 48)   cut off -
+mmlu  I2M+v42df6p50   53.2% of 1200   against I2M+v42n: +0.0 points (95% +0.0 to +0.0; lost 0, won 0)   cut off -
+mmlu  I2M+v42drs8     53.1% of 1200   against I2M+v42n: -0.1 points (95% -1.5 to +1.3; lost 37, won 36)   cut off -
+mmlu  I2M+v42ds1      52.4% of 1200   against I2M+v42n: -0.8 points (95% -1.9 to +0.4; lost 28, won 19)   cut off -
+mmlu  I2M+v42live     53.5% of 1200   against I2M+v42n: +0.3 points (95% -0.9 to +1.6; lost 28, won 32)   cut off -
+mmlu  I2M+v42lt       53.4% of 1200   against I2M+v42n: +0.2 points (95% -1.0 to +1.5; lost 30, won 33)   cut off -
+mmlu  I2M+v42n        53.2% of 1200   against I2M+v42n: +0.0 points (95% +0.0 to +0.0; lost 0, won 0)   cut off -
+mmlu  Q3+mmvf         54.7% of 1200   against I2M+v42n: +1.5 points (95% -0.6 to +3.6; lost 75, won 93)   cut off -
+mmlu  Q4+q8llama      52.1% of 877   against I2M+v42n: +0.6 points (95% -1.9 to +3.0; lost 57, won 62)   cut off -
+mmlu  Q4              53.3% of 1200   against I2M+v42n: +0.2 points (95% -1.9 to +2.3; lost 82, won 84)   cut off -
+math  I2M+prod        90.7% of 150   against I2M+v42n: +0.7 points (95% -2.3 to +3.6; lost 2, won 3)   cut off 0
+math  I2M+v42df6p50   90.0% of 150   against I2M+v42n: +0.0 points (95% +0.0 to +0.0; lost 0, won 0)   cut off 0
+math  I2M+v42drs8     89.3% of 150   against I2M+v42n: -0.7 points (95% -3.6 to +2.3; lost 3, won 2)   cut off 1
+math  I2M+v42ds1      88.0% of 150   against I2M+v42n: -2.0 points (95% -4.9 to +0.9; lost 4, won 1)   cut off 0
+math  I2M+v42live     89.3% of 150   against I2M+v42n: -0.7 points (95% -4.1 to +2.8; lost 4, won 3)   cut off 0
+math  I2M+v42lt       90.0% of 150   against I2M+v42n: +0.0 points (95% -1.8 to +1.8; lost 1, won 1)   cut off 0
+math  I2M+v42n        90.0% of 150   against I2M+v42n: +0.0 points (95% +0.0 to +0.0; lost 0, won 0)   cut off 0
+math  Q3+mmvf         89.3% of 150   against I2M+v42n: -0.7 points (95% -4.6 to +3.3; lost 5, won 4)   cut off 1
+math  Q4              90.0% of 150   against I2M+v42n: +0.0 points (95% -3.2 to +3.2; lost 3, won 3)   cut off 1
+I2M+v42dpsel {'task': 0, 'turns': 8, 'tokens': 1951, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14765, 'fixed': 3, 'broke': 0, 's': 15.0, 'solved': True}
+I2M+v42dpsel {'task': 1, 'turns': 8, 'tokens': 2746, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15599, 'fixed': 3, 'broke': 0, 's': 17.0, 'solved': True}
+I2M+v42dpsel {'task': 2, 'turns': 9, 'tokens': 3109, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 15047, 'fixed': 3, 'broke': 0, 's': 18.9, 'solved': True}
+I2M+v42dpsel {'task': 3, 'turns': 8, 'tokens': 2673, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15756, 'fixed': 3, 'broke': 0, 's': 17.1, 'solved': True}
+I2M+v42dpsel {'task': 4, 'turns': 8, 'tokens': 1812, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13923, 'fixed': 3, 'broke': 0, 's': 14.8, 'solved': True}
+I2M+v42dpsel {'task': 5, 'turns': 8, 'tokens': 1280, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15526, 'fixed': 3, 'broke': 0, 's': 22.0, 'solved': True}
+2026-12-26 06:50:09 agent_eval I2M+v42dpsel: solved 6/6, bugs fixed 18/18
+I2M+v42dpatt {'task': 0, 'turns': 6, 'tokens': 676, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13480, 'fixed': 3, 'broke': 0, 's': 9.9, 'solved': True}
+I2M+v42dpatt {'task': 1, 'turns': 6, 'tokens': 2195, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15038, 'fixed': 3, 'broke': 0, 's': 14.8, 'solved': True}
+I2M+v42dpatt {'task': 2, 'turns': 6, 'tokens': 1167, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13076, 'fixed': 3, 'broke': 0, 's': 11.0, 'solved': True}
+I2M+v42dpatt {'task': 3, 'turns': 8, 'tokens': 2068, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15151, 'fixed': 3, 'broke': 0, 's': 15.1, 'solved': True}
+I2M+v42dpatt {'task': 4, 'turns': 8, 'tokens': 15418, 'calls': 14, 'errors': {}, 'end': 'stopped', 'context': 34654, 'fixed': 3, 'broke': 0, 's': 50.3, 'solved': True}
+I2M+v42dpatt {'task': 5, 'turns': 6, 'tokens': 1021, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15257, 'fixed': 3, 'broke': 0, 's': 10.6, 'solved': True}
+2026-12-26 06:52:10 agent_eval I2M+v42dpatt: solved 6/6, bugs fixed 18/18
+I2M+v42dpmat {'task': 0, 'turns': 6, 'tokens': 764, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13568, 'fixed': 3, 'broke': 0, 's': 9.0, 'solved': True}
+I2M+v42dpmat {'task': 1, 'turns': 8, 'tokens': 1809, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14662, 'fixed': 3, 'broke': 0, 's': 11.9, 'solved': True}
+I2M+v42dpmat {'task': 2, 'turns': 10, 'tokens': 22324, 'calls': 16, 'errors': {}, 'end': 'stopped', 'context': 43065, 'fixed': 3, 'broke': 0, 's': 78.2, 'solved': True}
+I2M+v42dpmat {'task': 3, 'turns': 8, 'tokens': 20905, 'calls': 16, 'errors': {}, 'end': 'stopped', 'context': 46472, 'fixed': 3, 'broke': 0, 's': 74.8, 'solved': True}
+Traceback (most recent call last):
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/agent_eval.py", line 239, in <module>
+    run(a[1], int(a[2]) if len(a) > 2 else N_RUN)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/agent_eval.py", line 204, in run
+    rows.append({"task": i, **solve(key, t)})
+                              ~~~~~^^^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/agent_eval.py", line 165, in solve
+    d = chat(key, msgs)
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/agent_eval.py", line 153, in chat
+    return json.load(urllib.request.urlopen(req, timeout=400))
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1362, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1337, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+KeyboardInterrupt
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 

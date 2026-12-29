@@ -1,0 +1,8 @@
+base_start         replies 8 tokens 6635 ms 22347 tok/s 296.9 text 21e073f55240
+moeh_hc_gp         replies 8 tokens 6347 ms 21763 tok/s 291.6 text 4659967ee1ba
+xxs_only           replies 8 tokens 6245 ms 20552 tok/s 303.9 text 862ddf5d5225
+xxs_moeh_1         replies 8 tokens 6459 ms 22978 tok/s 281.1 text d694a5ced568
+xxs_moeh_2         replies 8 tokens 6535 ms 23312 tok/s 280.3 text 04f1361f9554
+xxs_moeh_hc_gp     replies 8 tokens 6535 ms 23322 tok/s 280.2 text 04f1361f9554
+base_end           replies 8 tokens 6635 ms 22388 tok/s 296.4 text 21e073f55240
+=== BENCH XXS1 DONE ===

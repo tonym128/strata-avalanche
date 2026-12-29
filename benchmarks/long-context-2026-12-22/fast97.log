@@ -1,0 +1,6 @@
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-26 12:00:21 exam_eval I2M+v42dpsa2 mmlu: 641/1200 in 309 s
+2026-12-26 12:09:01 exam_eval I2M+v42dpsa2 math: 135/150 in 520 s
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 

@@ -1,0 +1,12 @@
+# Never commit secrets, model data, builds, or raw profiler traces
+.env
+compose.override.yml
+data/
+src/
+build/
+baselines/profiles/
+*.log
+__pycache__/
+*.pyc
+.env.*
+!.env.example

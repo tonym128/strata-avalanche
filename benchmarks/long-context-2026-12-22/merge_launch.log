@@ -1,0 +1,20 @@
+2026-12-25 06:05:54 clean: stage merge: waiting for an idle CPU and 10m without chat
+2026-12-25 06:06:05 clean: stage merge: 12 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 06:06:55 OK  M_I2M_32k_base_r1                  slots=10240 prefill=   1255 decode= 178.1 acc=0.67 wall=36.6s rc=0
+2026-12-25 06:07:42 OK  M_I2M_32k_lfuse_r1                 slots=10240 prefill=   1254 decode= 177.3 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:08:29 OK  M_I2M_32k_gate_r1                  slots=10240 prefill=   1255 decode= 181.9 acc=0.67 wall=36.4s rc=0
+2026-12-25 06:09:16 OK  M_I2M_32k_pair_r1                  slots=10240 prefill=   1255 decode= 177.2 acc=0.67 wall=36.4s rc=0
+2026-12-25 06:10:03 OK  M_I2M_32k_pair_r2                  slots=10240 prefill=   1255 decode= 175.3 acc=0.67 wall=36.4s rc=0
+2026-12-25 06:10:50 OK  M_I2M_32k_gate_r2                  slots=10240 prefill=   1255 decode= 182.3 acc=0.67 wall=36.3s rc=0
+2026-12-25 06:11:37 OK  M_I2M_32k_lfuse_r2                 slots=10240 prefill=   1255 decode= 179.4 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:12:24 OK  M_I2M_32k_base_r2                  slots=10240 prefill=   1255 decode= 178.1 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:13:11 OK  M_I2M_32k_base_r3                  slots=10240 prefill=   1252 decode= 177.5 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:13:58 OK  M_I2M_32k_lfuse_r3                 slots=10240 prefill=   1255 decode= 177.4 acc=0.67 wall=36.4s rc=0
+2026-12-25 06:14:45 OK  M_I2M_32k_gate_r3                  slots=10240 prefill=   1255 decode= 182.2 acc=0.67 wall=36.3s rc=0
+2026-12-25 06:15:32 OK  M_I2M_32k_pair_r3                  slots=10240 prefill=   1254 decode= 175.3 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:15:32 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 06:15:34 clean: window complete; power profile back to power-saver

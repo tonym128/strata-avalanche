@@ -1,0 +1,327 @@
+diff --git a/engine/include/strata/core/kqp_amd.hpp b/engine/include/strata/core/kqp_amd.hpp
+index c795d08..be25fbd 100644
+--- a/engine/include/strata/core/kqp_amd.hpp
++++ b/engine/include/strata/core/kqp_amd.hpp
+@@ -12,6 +12,7 @@
+ // Both switches are OFF by default. Exact mode keeps only optimizations whose temp=0 greedy output
+ // matches switch OFF identically; fast mode enables the full fused prefill & wide-batch kernels.
+ #pragma once
++#include "strata/core/r9700_16g.hpp"
+ 
+ #include <atomic>
+ #include <cstdint>
+@@ -59,7 +60,7 @@ inline bool arch_eq(const char* gcn, const char* target, size_t len) {
+ }
+ 
+ inline bool r9700_props_ok(const char* gcn, int integrated, uint64_t vram, int mp_count) {
+-    return arch_eq(gcn, "gfx1201", 7) && integrated == 0 && vram >= kKqpR9700MinVramBytes &&
++    return arch_eq(gcn, "gfx1201", 7) && integrated == 0 && vram >= r9700_min_vram(8, kKqpR9700MinVramBytes) &&
+            (mp_count == 64 || mp_count == 32);
+ }
+ 
+diff --git a/engine/include/strata/core/r9700_16g.hpp b/engine/include/strata/core/r9700_16g.hpp
+new file mode 100644
+index 0000000..28927b6
+--- /dev/null
++++ b/engine/include/strata/core/r9700_16g.hpp
+@@ -0,0 +1,11 @@
++// STRATA_R9700_16G=BITS (opt-in, default off): let the 16 GB RX 9070 XT (gfx1201, 64 CUs, the R9700's chip) through the
++// R9700 card guards. 1 = r9700_q4 (verify), 2 = r9700_q4_draft, 4 = r9700_q4_pf (prompt), 8 = kqp_amd.
++#pragma once
++#include <cstdint>
++#include <cstdlib>
++namespace strata::core {
++inline uint64_t r9700_min_vram(int bit, uint64_t stock) {
++    const char* v = std::getenv("STRATA_R9700_16G");
++    return (v && (std::atoi(v) & bit)) ? (15ULL << 30) : stock;
++}
++}  // namespace strata::core
+diff --git a/engine/include/strata/core/r9700_q4.hpp b/engine/include/strata/core/r9700_q4.hpp
+index 1967bc3..bf9f32a 100644
+--- a/engine/include/strata/core/r9700_q4.hpp
++++ b/engine/include/strata/core/r9700_q4.hpp
+@@ -14,6 +14,7 @@
+ // r9700_q4_resolve below). strata-q4-lite has its own (src/q4lite/q4_r9700.hpp): off unless STRATA_R9700_Q4=1 there.
+ #pragma once
+ 
++#include "strata/core/r9700_16g.hpp"
+ #include <atomic>
+ #include <cstdint>
+ #include <cstdio>
+@@ -82,7 +83,7 @@ inline bool is_gfx1201(const char* gcn) {
+ /// The card guard's rule (pure): a discrete Radeon AI PRO R9700 = gfx1201, not integrated, >= 30 GiB, 64 CUs (Linux) or
+ /// 32 WGPs (Windows). RX 9070 / 9070 XT (16 GB) and gfx1151 fail it.
+ inline bool r9700_card_props_ok(const char* gcn_arch, int integrated, uint64_t total_mem, int mp_count) {
+-    return r9700_detail::is_gfx1201(gcn_arch) && integrated == 0 && total_mem >= kR9700MinVramBytes &&
++    return r9700_detail::is_gfx1201(gcn_arch) && integrated == 0 && total_mem >= r9700_min_vram(1, kR9700MinVramBytes) &&
+            (mp_count == 64 || mp_count == 32);
+ }
+ 
+diff --git a/engine/include/strata/core/r9700_q4_draft.hpp b/engine/include/strata/core/r9700_q4_draft.hpp
+index bc79ff5..3750d68 100644
+--- a/engine/include/strata/core/r9700_q4_draft.hpp
++++ b/engine/include/strata/core/r9700_q4_draft.hpp
+@@ -17,6 +17,7 @@
+ #include "strata/core/halo_env.hpp"
+ #include "strata/core/kqp_amd.hpp"
+ #include "strata/core/r9700_q4.hpp"
++#include "strata/core/r9700_16g.hpp"
+ #include "strata/kernels/window_limits.hpp"
+ 
+ #if defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+@@ -41,7 +42,7 @@ inline bool r9700_q4_draft_card(int dev) {
+     if (cudaGetDeviceProperties(&p, dev) != cudaSuccess) { (void)cudaGetLastError(); return false; }
+     const bool is_gfx1201 = p.gcnArchName[0] != '\0' && std::strstr(p.gcnArchName, "gfx1201") != nullptr;
+     const bool cu_ok = (p.multiProcessorCount == 64 || p.multiProcessorCount == 32);
+-    const bool vram_ok = static_cast<uint64_t>(p.totalGlobalMem) >= (30ULL << 30);
++    const bool vram_ok = static_cast<uint64_t>(p.totalGlobalMem) >= r9700_min_vram(2, 30ULL << 30);
+     return is_gfx1201 && cu_ok && vram_ok && (p.integrated == 0);
+ }
+ #endif
+diff --git a/engine/include/strata/core/r9700_q4_pf.hpp b/engine/include/strata/core/r9700_q4_pf.hpp
+index 1e986f7..a7d2f9b 100644
+--- a/engine/include/strata/core/r9700_q4_pf.hpp
++++ b/engine/include/strata/core/r9700_q4_pf.hpp
+@@ -1,4 +1,5 @@
+ #pragma once
++#include "strata/core/r9700_16g.hpp"
+ // engine/include/strata/core/r9700_q4_pf.hpp
+ // R9700 (gfx1201, discrete, >= 30 GiB VRAM) Qwen4 prefill switch & card guard.
+ // Umbrella (resolved once for the whole main engine by r9700_q4_resolve, strata/core/r9700_q4.hpp):
+@@ -47,7 +48,7 @@ inline bool r9700_pf_device_ok(int dev = -1) {
+             const size_t alen = colon ? static_cast<size_t>(colon - p.gcnArchName) : std::strlen(p.gcnArchName);
+             const bool is_g1201 = (alen == 7 && std::strncmp(p.gcnArchName, "gfx1201", 7) == 0);
+             const bool is_disc = (p.integrated == 0);
+-            const bool is_32g = (p.totalGlobalMem >= (size_t(30) << 30));
++            const bool is_32g = (p.totalGlobalMem >= ::strata::core::r9700_min_vram(4, uint64_t(30) << 30));
+             const bool is_64cu = (p.multiProcessorCount == 64 || p.multiProcessorCount == 32);
+             ok = is_g1201 && is_disc && is_32g && is_64cu;
+         } else {
+diff --git a/engine/include/strata/hip_compat/intrinsics.hpp b/engine/include/strata/hip_compat/intrinsics.hpp
+index 6e650fd..50f7f10 100644
+--- a/engine/include/strata/hip_compat/intrinsics.hpp
++++ b/engine/include/strata/hip_compat/intrinsics.hpp
+@@ -108,9 +108,39 @@ __device__ __forceinline__ void syncwarp(uint32_t mask = 0xffffffffu) {
+ }
+ #endif
+ 
++#if !defined(STRATA_NO_DPP_SHFL) && (defined(__gfx1200__) || defined(__gfx1201__))
++// A lane exchange with a compile-time power-of-two mask (every warp_sum / warp_max butterfly) in registers: DPP16 row_xmask inside a
++// 16-lane row, v_permlanex16 across the two rows. HIP's __shfl_xor is ds_bpermute_b32, a round trip through the LDS unit. The same
++// value moves, and a lane whose partner is inactive reads 0 as ds_bpermute gives it, so results are bitwise the same.
++__device__ __forceinline__ uint32_t dpp_xor_u32(uint32_t v, int m) {
++    switch (m) {
++        case 1:  return (uint32_t) __builtin_amdgcn_update_dpp(0, (int) v, 0x161, 0xf, 0xf, false);
++        case 2:  return (uint32_t) __builtin_amdgcn_update_dpp(0, (int) v, 0x162, 0xf, 0xf, false);
++        case 4:  return (uint32_t) __builtin_amdgcn_update_dpp(0, (int) v, 0x164, 0xf, 0xf, false);
++        case 8:  return (uint32_t) __builtin_amdgcn_update_dpp(0, (int) v, 0x168, 0xf, 0xf, false);
++        default: return __builtin_amdgcn_permlanex16(0u, v, 0x76543210u, 0xfedcba98u, false, false);
++    }
++}
++#define STRATA_DPP_SHFL 1
++#endif
++
+ template <typename T>
+ __device__ __forceinline__ T shfl_xor_sync(uint32_t mask, T value, int lane_mask, int width = 32) {
+     require_full_wave_mask(mask);
++#if defined(STRATA_DPP_SHFL)
++    if constexpr (sizeof(T) == 4 || sizeof(T) == 8) {
++        // constant once the butterfly's loop is unrolled; anything else keeps the general path
++        if (__builtin_constant_p(lane_mask) && (lane_mask == 1 || lane_mask == 2 || lane_mask == 4 || lane_mask == 8 || lane_mask == 16)) {
++            uint32_t w[sizeof(T) / 4];
++            __builtin_memcpy(w, &value, sizeof(T));
++#pragma unroll
++            for (unsigned i = 0; i < sizeof(T) / 4; ++i) w[i] = dpp_xor_u32(w[i], lane_mask);
++            T out;
++            __builtin_memcpy(&out, w, sizeof(T));
++            return out;
++        }
++    }
++#endif
+     return __shfl_xor(value, lane_mask, width);
+ }
+ 
+diff --git a/engine/src/core/verify.cpp b/engine/src/core/verify.cpp
+index 100fc56..5478245 100644
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -4852,7 +4852,18 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+             // IQ1_M, --spec 4): the routing 3.34 -> 1.39 ms a window, decode +9%.  STRATA_ROUTE_PER_TOKEN=1 or
+             // STRATA_ROUTE_WIN=0: the per-token calls.
+             if (scratch_ss.meta_only) { err = "verify: moe_route_window cannot run on a metadata-only session"; return false; }
+-            if (!moe_route_window(wt, g, l, K, scratch_ss.moe, mixed_ + tb * N, logits_ + tb * NE, ids_ + tb * K, w_ + tb * K, n,
++            // STRATA_ROUTE_GATE=1 (with STRATA_LFUSE and STRATA_MMVF_ROWS): the shared expert's gate rides in the router projection's launch
++            // here too, as it does for the 512 x 10 router; the combine then applies it.  Two launches fewer a layer, the same values.
++            static const bool route_gate = [] { const char* v = std::getenv("STRATA_ROUTE_GATE"); return v != nullptr && v[0] == '1'; }();
++            if (route_gate && n > 1 && w_sgi != nullptr && w_sgi->kind == WeightKind::Bf16InF32 && w_sgi->data != nullptr &&
++                w_router != nullptr && w_router->kind == WeightKind::Bf16InF32 && w_router->data != nullptr) {
++                try {
++                    sg_ready = bf16_gemv_fp32_mmvf_multi_aux(mixed_ + tb * N, N, (const uint16_t*) w_router->data, logits_ + tb * NE, NE, N,
++                                                             NE, n, (const uint16_t*) w_sgi->data, sh_g_ + tb, 1, cs);
++                    if (sg_ready) router_top10(logits_ + tb * NE, n, (int) NE, (int) K, ids_ + tb * K, w_ + tb * K, cs);
++                } catch (const std::exception& e) { err = "verify router (gate): " + std::string(e.what()); return false; }
++            }
++            if (!sg_ready && !moe_route_window(wt, g, l, K, scratch_ss.moe, mixed_ + tb * N, logits_ + tb * NE, ids_ + tb * K, w_ + tb * K, n,
+                                   cs, err))
+                 return false;
+         } else {
+diff --git a/engine/src/kernels/cuda/native_mmvq.cu b/engine/src/kernels/cuda/native_mmvq.cu
+index a03b78f..0f3d865 100644
+--- a/engine/src/kernels/cuda/native_mmvq.cu
++++ b/engine/src/kernels/cuda/native_mmvq.cu
+@@ -1976,11 +1976,70 @@ bool q8_v70_pair_launch(const Q80Block* w1, const Q80Block* w2, const Q81Block*
+     return true;
+ }
+ #endif
++int g_onewave_test = -1;   // tests: overrides STRATA_MMVQ_ONEWAVE
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++// STRATA_MMVQ_ONEWAVE=R (2, 4, 8 or 16 rows per block; 0 = off): the multi-column GEMV for rows so short that only the first of the
++// default layout's four warps has a block to read (n_in / DIV * T <= 32 threads: K-quants with n_in <= 512, such as Qwen4-35B's
++// shared expert down projection, 512 -> 2048). One 32-lane wave per block; each lane's value, the three idle warps' + 0.0f and
++// the warp tree are native_mmvq_multi_kernel's, so every output is bitwise the same.
++template<typename F, int NCOLS, int ROWS>
++__launch_bounds__(WARP)
++__global__ void mmvq_onewave_kernel(const typename F::Block* __restrict__ w, const Q81Block* __restrict__ x, float* __restrict__ y,
++                                    int n_in, int n_out) {
++    const int tid = int(threadIdx.x);
++    const int row0 = ROWS * int(blockIdx.x);
++    if (row0 >= n_out) return;   // grid_pad blocks
++    const int blocks_per_row = n_in / F::DIV, x_stride = n_in / Q8K;
++    const int kbx = tid / F::T, kqs = F::kqs(tid);
++    float tmp[NCOLS][ROWS] = {};
++    if (kbx < blocks_per_row) {
++        typename F::W wv[ROWS];
++#pragma unroll
++        for (int i = 0; i < ROWS; ++i) wv[i] = F::load(w + std::size_t(row0 + i) * blocks_per_row + kbx, kqs);
++#pragma unroll
++        for (int j = 0; j < NCOLS; ++j) {
++            const Q81Block* xj = x + std::size_t(j) * x_stride + kbx * F::KBY;
++#pragma unroll
++            for (int i = 0; i < ROWS; ++i) tmp[j][i] += F::apply(wv[i], xj, kqs);
++        }
++    }
++#pragma unroll
++    for (int j = 0; j < NCOLS; ++j) {
++#pragma unroll
++        for (int i = 0; i < ROWS; ++i) {
++            const float v = warp_sum(tmp[j][i] + 0.0f);
++            if (tid == i) y[std::size_t(j) * n_out + row0 + i] = v;
++        }
++    }
++}
++int mmvq_onewave_rows() {
++    static const int r = [] { const char* v = std::getenv("STRATA_MMVQ_ONEWAVE"); return v ? std::atoi(v) : 0; }();
++    return r;
++}
++template<typename F, int NCOLS>
++bool mmvq_onewave_launch(const typename F::Block* w, const Q81Block* x, float* y, int n_in, int n_out, cudaStream_t s, int rows) {
++    if constexpr (F::DIV != QK || NCOLS > 8) return false;
++    else {
++        if (rows <= 0 || n_out % 16 != 0 || n_in / F::DIV * F::T > WARP) return false;
++        switch (rows) {
++            case 2:  mmvq_onewave_kernel<F, NCOLS, 2><<<grid_pad(unsigned(n_out / 2), WARP), WARP, 0, s>>>(w, x, y, n_in, n_out); return true;
++            case 4:  mmvq_onewave_kernel<F, NCOLS, 4><<<grid_pad(unsigned(n_out / 4), WARP), WARP, 0, s>>>(w, x, y, n_in, n_out); return true;
++            case 8:  mmvq_onewave_kernel<F, NCOLS, 8><<<grid_pad(unsigned(n_out / 8), WARP), WARP, 0, s>>>(w, x, y, n_in, n_out); return true;
++            case 16: mmvq_onewave_kernel<F, NCOLS, 16><<<grid_pad(unsigned(n_out / 16), WARP), WARP, 0, s>>>(w, x, y, n_in, n_out); return true;
++            default: return false;
++        }
++    }
++}
++#endif
++
+ template<typename F, int NCOLS>
+ void launch_multi_n(const void* weights, const void* x_q8_1, float* y, int n_in, int n_out, cudaStream_t s) {
+     const auto* w = static_cast<const typename F::Block*>(weights);
+     const auto* x = static_cast<const Q81Block*>(x_q8_1);
+     if (b6_launch<F, NCOLS>(w, x, y, n_in, n_out, s)) return;   // STRATA_B6_MMVQ_ROWS
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++    if (mmvq_onewave_launch<F, NCOLS>(w, x, y, n_in, n_out, s, g_onewave_test >= 0 ? g_onewave_test : mmvq_onewave_rows())) return;
++#endif
+ #if !defined(__HIPCC__)
+     if (q8_v70_launch<F, NCOLS>(w, x, y, n_in, n_out, s)) return;   // STRATA_Q8_V70
+ #endif
+@@ -5483,6 +5542,7 @@ void native_q45_k_packed_unregister(const void* gguf_weights) {
+ 
+ void native_mmvq_set_multi_exact(bool exact) { g_multi_exact = exact; }
+ bool native_mmvq_multi_exact() { return g_multi_exact; }
++void native_mmvq_set_onewave(int rows) { g_onewave_test = rows; }
+ void native_mmvq_set_b6_rows(int mode) { g_b6_rows = mode; }
+ int native_mmvq_b6_rows() { return b6_rows_mode(); }
+ 
+@@ -5944,9 +6004,53 @@ void q8_0_pair_launch(const Q80Block* w1, const Q80Block* w2, const Q81Block* x,
+             w1, x, y1, n_in, n_out, w2, y2);
+ }
+ 
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++// STRATA_LFUSE_PAIR_KQ (default on under STRATA_LFUSE): the pair for K-quants, the shared expert's gate + up of the Unsloth
++// low-bit files.  Two rows per block and the exact layout, as launch_multi_n runs each matrix alone: the same bits.
++template<typename F, int NCOLS>
++void kq_pair_launch(const void* w1, const void* w2, const void* x, float* y1, float* y2, int n_in, int n_out, cudaStream_t s) {
++    using B = typename F::Block;
++    const dim3 threads(WARP, WARPS);
++    const unsigned grid = grid_pad(unsigned(n_out), WARP * WARPS);   // n_out / 2 blocks per matrix, two matrices
++    if (s26_tsum_on())
++        native_mmvq_multi_kernel<F, NCOLS, WARPS, 2, true, true><<<grid, threads, 0, s>>>((const B*) w1, (const Q81Block*) x, y1, n_in, n_out, (const B*) w2, y2);
++    else
++        native_mmvq_multi_kernel<F, NCOLS, WARPS, 2, false, true><<<grid, threads, 0, s>>>((const B*) w1, (const Q81Block*) x, y1, n_in, n_out, (const B*) w2, y2);
++}
++template<typename F>
++bool kq_pair(const void* w1, const void* w2, const void* x, float* y1, float* y2, int n_in, int n_out, int ncols, cudaStream_t s) {
++    switch (ncols) {
++        case 2: kq_pair_launch<F, 2>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        case 3: kq_pair_launch<F, 3>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        case 4: kq_pair_launch<F, 4>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        case 5: kq_pair_launch<F, 5>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        case 6: kq_pair_launch<F, 6>(w1, w2, x, y1, y2, n_in, n_out, s); break;
++        default: return false;
++    }
++    launch_check();
++    return true;
++}
++bool kq_pair_on() {
++    static const bool on = [] {
++        const char* v = std::getenv("STRATA_LFUSE_PAIR_KQ");
++        const char* r1 = std::getenv("STRATA_NO_MMVQ_ROWS2");   // one row per block asked for: not this layout
++        return (v == nullptr || v[0] != '0') && (r1 == nullptr || r1[0] == '\0' || r1[0] == '0');
++    }();
++    return on;
++}
++#endif
+ bool native_mmvq_pair(int ggml_type, const void* w1, const void* w2, const void* x_q8_1, float* y1, float* y2,
+                       int n_in, int n_out, int ncols, void* stream) {
+     using F = SmallTraits<Q80Block, 8>;
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++    if ((ggml_type == 12 || ggml_type == 13 || ggml_type == 14) && kq_pair_on() && g_multi_exact && b6_rows_mode() == 0 && ncols >= 2 &&
++        ncols <= 6 && n_out > 0 && (n_out & 1) == 0 && n_in > 0 && n_in % QK == 0 && w1 && w2 && x_q8_1 && y1 && y2 && stream) {
++        const auto st = static_cast<cudaStream_t>(stream);
++        if (ggml_type == 12) return kq_pair<Q4KTraits>(w1, w2, x_q8_1, y1, y2, n_in, n_out, ncols, st);
++        if (ggml_type == 13) return kq_pair<Q5KTraits>(w1, w2, x_q8_1, y1, y2, n_in, n_out, ncols, st);
++        return kq_pair<Q6KTraits>(w1, w2, x_q8_1, y1, y2, n_in, n_out, ncols, st);
++    }
++#endif
+     // only where both calls would run native_mmvq_multi_kernel<F, ncols, WARPS, 1> (exact layout, not packed)
+     const int max_pair =
+ #if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
+diff --git a/engine/src/kernels/cuda/native_moe.cu b/engine/src/kernels/cuda/native_moe.cu
+index 776bd66..aa6779d 100644
+--- a/engine/src/kernels/cuda/native_moe.cu
++++ b/engine/src/kernels/cuda/native_moe.cu
+@@ -29,6 +29,7 @@
+ #include "strata/core/wide_lfuse_16.hpp"
+ #include "strata/kernels/verify_kernels.hpp"
+ #include "strata/core/geometry.hpp"
++#include <cstdlib>
+ #include <cuda_runtime.h>
+ #include <atomic>
+ #include <cstddef>
+@@ -253,8 +254,9 @@ bool launch_combine(const float* parts, const float* weights, const float* share
+     // Opt-in STRATA_WIDE_LFUSE_16=1 at T=9..16 keeps combine_k_vec4<ZADD,true> so non-nv8211 CUDA / HIP never demote 4x to scalar.
+     const bool wide_gated_vec4 =
+         strata::core::wide_lfuse_16_gated_vec4_allowed(strata::core::wide_lfuse_16_enabled(), GATED, n_tok);
++    static const bool route_gate = [] { const char* v = std::getenv("STRATA_ROUTE_GATE"); return v != nullptr && v[0] == '1'; }();
+     const bool vector = (vec4_combine_supported(parts, shared, output, n_embd, k) && (!GATED || shared != nullptr) &&
+-        ((!ZADD && !GATED) || strata::nv8211_current() || wide_gated_vec4));
++        ((!ZADD && !GATED) || strata::nv8211_current() || wide_gated_vec4 || route_gate));
+     return launch_selected<ZADD, GATED>(vector, parts, weights, shared, output, n_embd, k, n_tok, s, sg);
+ }
+ }

@@ -1,0 +1,13 @@
+2026-12-25 23:27:35 clean: stage gate42: waiting for an idle CPU and 10m without chat
+2026-12-25 23:27:46 clean: stage gate42: 5 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 23:28:25 OK  RG42_I2M_32k_base_r1               slots=10240 prefill=   3751 decode= 195.7 acc=0.56 wall=25.9s rc=0
+2026-12-25 23:29:01 OK  RG42_I2M_32k_gate_r1               slots=10240 prefill=   3758 decode= 199.5 acc=0.56 wall=25.5s rc=0
+2026-12-25 23:29:37 OK  RG42_I2M_32k_arch_r1               slots=10240 prefill=   3764 decode= 207.9 acc=0.60 wall=25.1s rc=0
+2026-12-25 23:30:13 OK  RG42_I2M_32k_gate2_r1              slots=10240 prefill=   3756 decode= 200.1 acc=0.56 wall=25.5s rc=0
+2026-12-25 23:30:49 OK  RG42_I2M_32k_base2_r1              slots=10240 prefill=   3759 decode= 196.3 acc=0.56 wall=25.7s rc=0
+2026-12-25 23:30:49 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 23:30:52 clean: window complete; power profile back to power-saver

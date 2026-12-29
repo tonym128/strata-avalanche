@@ -1,0 +1,38 @@
+2026-12-25 00:57:25 clean: stage tune: waiting for an idle CPU and 10m without chat
+2026-12-25 01:07:35 clean: stage tune: 30 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 01:09:17 OK  T_I2S_32k_code_base_r1             slots=10240 prefill=   1056 decode= 146.0 acc=0.74 wall=88.7s rc=0
+2026-12-25 01:09:28 waiting for an idle CPU: 5.95 cores used by {'python3': 5.18, 'firefox': 0.39, 'Isolated Web Co': 0.09}
+2026-12-25 01:09:58 waiting for an idle CPU: 5.53 cores used by {'python3': 4.7, 'awnes': 0.36, 'firefox': 0.16}
+2026-12-25 01:10:29 waiting for an idle CPU: 6.38 cores used by {'python3': 5.93, 'firefox': 0.13, 'Isolated Web Co': 0.09}
+2026-12-25 01:10:59 waiting for an idle CPU: 2.56 cores used by {'python3': 2.29, 'firefox': 0.08, 'Isolated Web Co': 0.04}
+2026-12-25 01:11:30 waiting for an idle CPU: 7.22 cores used by {'python3': 6.9, 'firefox': 0.09, 'kwin_wayland': 0.05}
+2026-12-25 01:12:00 waiting for an idle CPU: 2.55 cores used by {'python3': 1.65, 'clang': 0.46, 'firefox': 0.11}
+2026-12-25 01:12:31 waiting for an idle CPU: 7.59 cores used by {'xemu': 3.69, 'chromium': 2.21, 'python3': 0.99}
+2026-12-25 01:13:01 waiting for an idle CPU: 4.78 cores used by {'xemu': 3.92, 'python3': 0.17, 'firefox': 0.15}
+2026-12-25 01:13:32 waiting for an idle CPU: 5.43 cores used by {'xemu': 3.91, 'python3': 0.9, 'cc1plus': 0.12}
+2026-12-25 01:14:02 waiting for an idle CPU: 5.97 cores used by {'xemu': 3.92, 'python3': 1.63, 'firefox': 0.08}
+2026-12-25 01:14:33 CPU still busy after 5 min: 7.84 cores, {'python3': 3.84, 'xemu': 3.58, 'firefox': 0.08}
+2026-12-25 01:15:56 OK  T_I2S_32k_code_spec2_r1            slots=10240 prefill=   1198 decode= 125.7 acc=0.83 wall=82.9s rc=0
+2026-12-25 01:16:06 waiting for an idle CPU: 6.71 cores used by {'xemu': 3.92, 'python3': 2.19, 'opencode': 0.19}
+2026-12-25 01:16:37 waiting for an idle CPU: 9.0 cores used by {'python3': 5.62, 'xemu': 3.05, 'pico8': 0.11}
+2026-12-25 01:17:07 waiting for an idle CPU: 5.3 cores used by {'xemu': 3.94, 'python3': 1.0, 'pico8': 0.08}
+2026-12-25 01:17:38 waiting for an idle CPU: 5.54 cores used by {'xemu': 3.93, 'python3': 1.0, 'firefox': 0.15}
+2026-12-25 01:18:08 waiting for an idle CPU: 4.7 cores used by {'xemu': 3.93, 'Isolated Web Co': 0.17, 'firefox': 0.14}
+2026-12-25 01:18:39 waiting for an idle CPU: 5.37 cores used by {'xemu': 3.93, 'python3': 0.6, 'Isolated Web Co': 0.33}
+2026-12-25 01:19:09 waiting for an idle CPU: 4.55 cores used by {'xemu': 3.93, 'python3': 0.19, 'firefox': 0.1}
+2026-12-25 01:19:40 waiting for an idle CPU: 5.15 cores used by {'xemu': 3.94, 'python3': 0.98, 'pico8': 0.09}
+2026-12-25 01:20:10 waiting for an idle CPU: 8.79 cores used by {'python3': 5.08, 'xemu': 3.44, 'pico8': 0.11}
+2026-12-25 01:20:41 waiting for an idle CPU: 5.21 cores used by {'xemu': 3.94, 'python3': 1.0, 'pico8': 0.08}
+2026-12-25 01:21:11 CPU still busy after 5 min: 7.32 cores, {'xemu': 3.52, 'python3': 3.38, 'cc1plus': 0.12}
+2026-12-25 01:22:32 OK  T_I2S_32k_code_spec4_r1            slots=10240 prefill=   1177 decode= 156.3 acc=0.65 wall=81.3s rc=0
+2026-12-25 01:22:43 waiting for an idle CPU: 7.2 cores used by {'python3': 7.06, 'pico8': 0.06, 'claude': 0.03}
+2026-12-25 01:23:14 waiting for an idle CPU: 8.88 cores used by {'python3': 8.72, 'pico8': 0.07, '2.1.357': 0.03}
+2026-12-25 01:23:44 waiting for an idle CPU: 5.22 cores used by {'python3': 5.08, 'pico8': 0.05, 'claude': 0.03}
+2026-12-25 01:25:18 OK  T_I2S_32k_code_lookup12_r1         slots=10240 prefill=   1232 decode= 158.6 acc=0.72 wall=63.3s rc=0
+2026-12-25 01:25:18 clean: abort marker seen; stopping here
+2026-12-25 01:25:18 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 01:25:20 clean: window complete; power profile back to power-saver

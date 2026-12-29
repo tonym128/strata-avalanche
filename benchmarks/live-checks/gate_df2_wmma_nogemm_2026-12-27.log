@@ -1,0 +1,11 @@
+=== ABBA 7-KIND CONFIRM ===
+MEAN  base_1             geomean_tps=306.4 mean_ms/r=11.50 | chat=10.06 code=11.60 edit=14.46 think=11.72 json=11.70 digest=11.27 story=9.68
+MEAN  champ_1            geomean_tps=302.2 mean_ms/r=11.28 | chat=9.93 code=11.53 edit=13.63 think=11.78 json=11.57 digest=11.00 story=9.55
+champ_agent: solved 20/20, fixed 60/60, broke 0, turns 130, tokens 35329, calls 227, errors {}, time 257.7s (12.9s/task)
+=== CHECK STACKING ON CHAMP ===
+MEAN  champ_skv          geomean_tps=305.6 mean_ms/r=11.40 | chat=10.04 code=11.53 edit=13.74 think=11.91 json=11.66 digest=11.29 story=9.66
+MEAN  champ_hq4          geomean_tps=304.8 mean_ms/r=11.30 | chat=9.94 code=11.55 edit=13.67 think=11.74 json=11.61 digest=11.04 story=9.55
+MEAN  champ_voc          geomean_tps=305.4 mean_ms/r=11.33 | chat=9.96 code=11.55 edit=13.69 think=11.86 json=11.65 digest=11.06 story=9.57
+MEAN  champ_gemm4_21     geomean_tps=297.1 mean_ms/r=11.47 | chat=10.12 code=11.74 edit=13.91 think=11.81 json=11.77 digest=11.18 story=9.73
+MEAN  base_2             geomean_tps=289.6 mean_ms/r=12.26 | chat=10.06 code=12.79 edit=14.67 think=13.20 json=13.32 digest=11.58 story=10.19
+=== ROUND 11 DONE ===

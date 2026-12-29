@@ -1,0 +1,6 @@
+x-nolfuse-only: faults 0 after 608 s, 68 jobs
+x-nommvf-pad: faults 0 after 607 s, 68 jobs
+=== LONGER 20-MIN SPLIT RUN 2026-12-27 13:42:29 ===
+x-nolfuse-only: faults 1 after 986 s, 126 jobs
+x-nommvf-pad: faults 1 after 601 s, 70 jobs
+=== LONGER SPLIT DONE ===

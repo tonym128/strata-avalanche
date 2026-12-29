@@ -1,0 +1,14 @@
+2026-12-25 09:59:11 clean: stage dpp: waiting for an idle CPU and 10m without chat
+2026-12-25 09:59:21 clean: stage dpp: 6 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 10:00:19 OK  DP_I2M_32k_base_r3                 slots=10240 prefill=   1251 decode= 198.9 acc=0.66 wall=45.0s rc=0
+2026-12-25 10:01:16 OK  DP_I2M_32k_dpp_r3                  slots=10240 prefill=   1253 decode= 202.6 acc=0.66 wall=46.2s rc=0
+2026-12-25 10:02:14 OK  DP_I2M_32k_dpp_r4                  slots=10240 prefill=   1209 decode= 202.6 acc=0.66 wall=46.7s rc=0
+2026-12-25 10:03:04 OK  DP_I2M_32k_base_r4                 slots=10240 prefill=   1249 decode= 194.9 acc=0.66 wall=39.7s rc=0
+2026-12-25 10:03:52 OK  DP_I2M_32k_base_r5                 slots=10240 prefill=   1237 decode= 199.3 acc=0.66 wall=37.5s rc=0
+2026-12-25 10:04:40 OK  DP_I2M_32k_dpp_r5                  slots=10240 prefill=   1257 decode= 201.9 acc=0.66 wall=37.7s rc=0
+2026-12-25 10:04:40 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 10:04:43 clean: window complete; power profile back to power-saver

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/tonym/Projects/strata/benchmarks/live-checks/live_agent_gate.py", line 37, in <module>
+    {"role": "system", "content": ae.SYSTEM},
+                                  ^^^^^^^^^
+AttributeError: module 'agent_eval' has no attribute 'SYSTEM'
+Traceback (most recent call last):
+  File "/home/tonym/Projects/strata/benchmarks/live-checks/live_agent_gate.py", line 37, in <module>
+    {"role": "system", "content": ae.SYSTEM},
+                                  ^^^^^^^^^
+AttributeError: module 'agent_eval' has no attribute 'SYSTEM'
+=== GATE DONE ===

@@ -1,0 +1,13 @@
+2026-12-26 00:02:21 clean: stage df42: waiting for an idle CPU and 10m without chat
+2026-12-26 00:02:32 clean: stage df42: 5 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-26 00:03:08 OK  DF42_I2M_32k_s4_r1                 slots=10240 prefill=   3786 decode= 210.2 acc=0.55 wall=22.9s rc=0
+2026-12-26 00:03:39 OK  DF42_I2M_32k_s5c35_r1              slots=10240 prefill=   3781 decode= 216.9 acc=0.64 wall=20.0s rc=0
+2026-12-26 00:04:09 OK  DF42_I2M_32k_s6c35_r1              slots=10240 prefill=   3786 decode= 223.8 acc=0.62 wall=19.9s rc=0
+2026-12-26 00:04:40 OK  DF42_I2M_32k_s6c50_r1              slots=10240 prefill=   3785 decode= 217.4 acc=0.71 wall=20.1s rc=0
+2026-12-26 00:05:10 OK  DF42_I2M_32k_s8c35_r1              slots=10240 prefill=   3783 decode= 222.2 acc=0.60 wall=19.8s rc=0
+2026-12-26 00:05:10 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-26 00:05:13 clean: window complete; power profile back to power-saver

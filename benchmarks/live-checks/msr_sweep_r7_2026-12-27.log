@@ -1,0 +1,18 @@
+base_1                 tok= 6657 ms=23511 tok/s=283.1 acc=0.654 tok/r=3.12 ms/r=11.017 text=70a786c90175
+hc_persist             tok= 6657 ms=23287 tok/s=285.9 acc=0.655 tok/r=3.12 ms/r=10.917 text=70a786c90175
+graph_prio             tok= 6657 ms=23494 tok/s=283.3 acc=0.654 tok/r=3.12 ms/r=11.009 text=70a786c90175
+gdn_deferred           tok= 6657 ms=23696 tok/s=280.9 acc=0.654 tok/r=3.12 ms/r=11.104 text=70a786c90175
+hc_q8                  tok= 6657 ms=23639 tok/s=281.6 acc=0.654 tok/r=3.12 ms/r=11.077 text=70a786c90175
+l2_pf_1                tok= 6657 ms=25731 tok/s=258.7 acc=0.655 tok/r=3.12 ms/r=12.041 text=05fda0b5c9fb
+fuse_head_gr           tok= 6657 ms=24969 tok/s=266.6 acc=0.654 tok/r=3.12 ms/r=11.701 text=70a786c90175
+gdn_split8             tok= 6518 ms=24496 tok/s=266.1 acc=0.661 tok/r=3.12 ms/r=11.732 text=62c0193bc957
+gdn_split              tok= 6657 ms=24958 tok/s=266.7 acc=0.654 tok/r=3.12 ms/r=11.695 text=70a786c90175
+pack_s8                tok= 6657 ms=25022 tok/s=266.0 acc=0.654 tok/r=3.12 ms/r=11.725 text=70a786c90175
+attn_dpp_off           tok= 6657 ms=25026 tok/s=266.0 acc=0.654 tok/r=3.12 ms/r=11.727 text=70a786c90175
+attn_wmma_off          tok= 6657 ms=23633 tok/s=281.7 acc=0.654 tok/r=3.12 ms/r=11.075 text=70a786c90175
+moe_lds8_off           tok= 6657 ms=24600 tok/s=270.6 acc=0.654 tok/r=3.12 ms/r=11.528 text=70a786c90175
+moe_gu8_off            tok= 6657 ms=24563 tok/s=271.0 acc=0.656 tok/r=3.12 ms/r=11.516 text=89f02c3337d8
+sh_wmma_off            tok= 6657 ms=24239 tok/s=274.6 acc=0.654 tok/r=3.12 ms/r=11.358 text=70a786c90175
+vhead_off              tok= 6657 ms=24147 tok/s=275.7 acc=0.654 tok/r=3.12 ms/r=11.315 text=70a786c90175
+base_2                 tok= 6657 ms=24002 tok/s=277.4 acc=0.654 tok/r=3.12 ms/r=11.232 text=05fda0b5c9fb
+=== MSR R7 DONE ===

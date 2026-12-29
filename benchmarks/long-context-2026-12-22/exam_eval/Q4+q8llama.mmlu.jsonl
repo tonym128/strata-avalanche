@@ -1,0 +1,877 @@
+{"id": "12054", "cat": "engineering", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "# Nozzle Outlet Area Calculation\n\n##"}
+{"id": "11922", "cat": "engineering", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "## Solution\n\n**Step 1:"}
+{"id": "10434", "cat": "computer science", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "I need to count the number of labelled"}
+{"id": "5030", "cat": "history", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "187", "cat": "business", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "2897", "cat": "biology", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "2712", "cat": "psychology", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "6309", "cat": "health", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "**A**\n\nThe bleeding is identified"}
+{"id": "4814", "cat": "history", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "1454", "cat": "law", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "# Answer: **B**\n\n##"}
+{"id": "9232", "cat": "physics", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "**B**\n\nThe speed is constant"}
+{"id": "4776", "cat": "history", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "8491", "cat": "math", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "8820", "cat": "math", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "The problem asks for the number of possible"}
+{"id": "4881", "cat": "history", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "414", "cat": "business", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "Note matures June 29. M"}
+{"id": "9089", "cat": "physics", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4937", "cat": "history", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "10440", "cat": "computer science", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "I need to find the 15"}
+{"id": "1050", "cat": "law", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "11254", "cat": "philosophy", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B**\n\nJoseph Butler, in"}
+{"id": "3653", "cat": "chemistry", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "The combustion reaction for ethylbenzene"}
+{"id": "1165", "cat": "law", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nThe fact that the"}
+{"id": "3521", "cat": "biology", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "11787", "cat": "engineering", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C. 2.11"}
+{"id": "5031", "cat": "history", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "2568", "cat": "psychology", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E**\n\nIn Hersey and"}
+{"id": "4362", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "For a van der Waals gas,"}
+{"id": "8753", "cat": "math", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "I need to partition 6 distinct letters"}
+{"id": "6052", "cat": "health", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "**I**\n\nDisulphide"}
+{"id": "5583", "cat": "other", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "11141", "cat": "philosophy", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nIn a conditional syl"}
+{"id": "2015", "cat": "psychology", "gold": "J", "ok": true, "end": "length", "tokens": 8, "text": "**J**\n\nThis refers to Paul"}
+{"id": "9301", "cat": "physics", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A. 0.4 hen"}
+{"id": "10398", "cat": "computer science", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "2426", "cat": "psychology", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "2553", "cat": "psychology", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I**\n\nSleep deprivation is well"}
+{"id": "10125", "cat": "physics", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "8022", "cat": "math", "gold": "C", "ok": true, "end": "stop", "tokens": 7, "text": "C. 687"}
+{"id": "4943", "cat": "history", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "6516", "cat": "health", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B**\n\nAnorexia Nerv"}
+{"id": "8068", "cat": "math", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "The number of ways to select 2"}
+{"id": "8003", "cat": "math", "gold": "J", "ok": false, "end": "stop", "tokens": 6, "text": "D. 21"}
+{"id": "9328", "cat": "physics", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**B. 0.28"}
+{"id": "4884", "cat": "history", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "10592", "cat": "computer science", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "1470", "cat": "law", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4762", "cat": "history", "gold": "C", "ok": true, "end": "stop", "tokens": 4, "text": "**C**"}
+{"id": "661", "cat": "business", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "B. 18,00"}
+{"id": "10564", "cat": "computer science", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nAuthentication is a security"}
+{"id": "10720", "cat": "computer science", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "2310", "cat": "psychology", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "11198", "cat": "philosophy", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "11671", "cat": "engineering", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "# Elementary Steady Inviscid Flow"}
+{"id": "5052", "cat": "history", "gold": "H", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "1752", "cat": "law", "gold": "A", "ok": false, "end": "stop", "tokens": 4, "text": "**E**"}
+{"id": "12096", "cat": "engineering", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "12077", "cat": "engineering", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "5497", "cat": "other", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "10243", "cat": "physics", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "I need to estimate the nuclear radius of"}
+{"id": "1219", "cat": "law", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**E**\n\nThe prosecution explicitly states"}
+{"id": "4945", "cat": "history", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "9118", "cat": "physics", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H. thorium-23"}
+{"id": "11179", "cat": "philosophy", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "8983", "cat": "math", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "The margin of error formula for a proportion"}
+{"id": "3112", "cat": "biology", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "10133", "cat": "physics", "gold": "H", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "1835", "cat": "law", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**G**\n\nThe defendant intentionally pulled"}
+{"id": "8319", "cat": "math", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "3408", "cat": "biology", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "6134", "cat": "health", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "The correct answer is **E**.\n\n"}
+{"id": "409", "cat": "business", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "10569", "cat": "computer science", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "10421", "cat": "computer science", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "6446", "cat": "health", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "5634", "cat": "other", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "7480", "cat": "economics", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "2080", "cat": "psychology", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "**B**\n\nDr. Manzetti"}
+{"id": "9472", "cat": "physics", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "12127", "cat": "engineering", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "4787", "cat": "history", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "2620", "cat": "psychology", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "11838", "cat": "engineering", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I. 1.64"}
+{"id": "3749", "cat": "chemistry", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "We need to find the degree of ion"}
+{"id": "8697", "cat": "math", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "$48 \u00f7 12"}
+{"id": "1469", "cat": "law", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "# **I**\n\nThe mother is"}
+{"id": "4986", "cat": "history", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "4691", "cat": "history", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "4318", "cat": "chemistry", "gold": "J", "ok": true, "end": "length", "tokens": 8, "text": "The answer is **J**.\n\n**"}
+{"id": "2284", "cat": "psychology", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "11066", "cat": "philosophy", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4560", "cat": "chemistry", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**Step 1: Calculate moles"}
+{"id": "5202", "cat": "other", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "9648", "cat": "physics", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E**\n\nThe particle is projected"}
+{"id": "6619", "cat": "health", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**D**\n\nThe patient has a"}
+{"id": "375", "cat": "business", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "6371", "cat": "health", "gold": "J", "ok": true, "end": "stop", "tokens": 4, "text": "**J**"}
+{"id": "2988", "cat": "biology", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nThe transition from forest"}
+{"id": "9443", "cat": "physics", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "The band gap of silicon at 3"}
+{"id": "11675", "cat": "engineering", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "The pressure inside a bubble (with a"}
+{"id": "6296", "cat": "health", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "Based on the principles of HLA inheritance"}
+{"id": "10439", "cat": "computer science", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "2860", "cat": "biology", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "C. 0%\n\nAn individual"}
+{"id": "9823", "cat": "physics", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "# Finding the Force on the Particle\n\n"}
+{"id": "6433", "cat": "health", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G**\n\nThe patient presents with"}
+{"id": "6382", "cat": "health", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nDuring adolescence, girls"}
+{"id": "620", "cat": "business", "gold": "H", "ok": true, "end": "stop", "tokens": 4, "text": "**H**"}
+{"id": "10851", "cat": "philosophy", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "528", "cat": "business", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "B. $70.40"}
+{"id": "7898", "cat": "math", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "4898", "cat": "history", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nIn Periclean"}
+{"id": "4564", "cat": "chemistry", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "3369", "cat": "biology", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "895", "cat": "law", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "# Analysis\n\n## Auto Larceny"}
+{"id": "4781", "cat": "history", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "2102", "cat": "psychology", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4794", "cat": "history", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "11154", "cat": "philosophy", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "4901", "cat": "history", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "11777", "cat": "engineering", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "11934", "cat": "engineering", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "3798", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "# Finding \u0394S at 25"}
+{"id": "10267", "cat": "physics", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "The resistance of a hollow cylinder with current"}
+{"id": "1055", "cat": "law", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nUnder UNCLOS Article"}
+{"id": "1864", "cat": "law", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "# Answer: **I**\n\nThe"}
+{"id": "1704", "cat": "law", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G**\n\nThe **market participant"}
+{"id": "2354", "cat": "psychology", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "8861", "cat": "math", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nUsing Poiseuille"}
+{"id": "5134", "cat": "other", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4699", "cat": "history", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "G\n\nThe development and application of steam"}
+{"id": "3239", "cat": "biology", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "The F\u2082 ratio of **89"}
+{"id": "6706", "cat": "health", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H. Niacin**\n\n"}
+{"id": "5865", "cat": "other", "gold": "A", "ok": true, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "7125", "cat": "economics", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "**A**\n\nResidual non-normal"}
+{"id": "8420", "cat": "math", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "I need to solve x = 1"}
+{"id": "11858", "cat": "engineering", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "E. 0.162"}
+{"id": "3686", "cat": "chemistry", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "The decomposition reaction is:\n\n**2"}
+{"id": "1848", "cat": "law", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B**\n\nLegal positivism is"}
+{"id": "4342", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "#### Setting Up the Frequency Difference\n\nThe"}
+{"id": "1615", "cat": "law", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H**\n\nThe key issue here"}
+{"id": "1308", "cat": "law", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I**\n\nUnder the prevailing modern"}
+{"id": "1178", "cat": "law", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "# Answer: **D**\n\n##"}
+{"id": "6123", "cat": "health", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nVegan diets are"}
+{"id": "12020", "cat": "engineering", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "174", "cat": "business", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "Total gallons: 10 + "}
+{"id": "8659", "cat": "math", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "11244", "cat": "philosophy", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "11409", "cat": "engineering", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "## Solution\n\n**Given:**\n-"}
+{"id": "10702", "cat": "computer science", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "To to find the minimum vertex cover of"}
+{"id": "2317", "cat": "psychology", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "6384", "cat": "health", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "10479", "cat": "computer science", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "2898", "cat": "biology", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "The correct answer is **E**.\n\n"}
+{"id": "10683", "cat": "computer science", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "Let me work through the `compareTo`"}
+{"id": "6577", "cat": "health", "gold": "A", "ok": true, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "2142", "cat": "psychology", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nThe client's prior"}
+{"id": "838", "cat": "business", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this open-to-buy calculation,"}
+{"id": "3978", "cat": "chemistry", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "5412", "cat": "other", "gold": "A", "ok": false, "end": "stop", "tokens": 4, "text": "**F**"}
+{"id": "1312", "cat": "law", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**E**\n\nThe Equal Protection Clause"}
+{"id": "377", "cat": "business", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4723", "cat": "history", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "12114", "cat": "engineering", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "# Solution\n\n## Setting Up the Three"}
+{"id": "10642", "cat": "computer science", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**A. 25**\n\n"}
+{"id": "11949", "cat": "engineering", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**A. 0.12"}
+{"id": "10600", "cat": "computer science", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "2494", "cat": "psychology", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "5764", "cat": "other", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "11342", "cat": "engineering", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "# Wet Bulb Thermometer in Dry"}
+{"id": "458", "cat": "business", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "11117", "cat": "philosophy", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "5070", "cat": "other", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "576", "cat": "business", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**B. 55.0"}
+{"id": "4304", "cat": "chemistry", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "# Solving for the Extent of"}
+{"id": "3004", "cat": "biology", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "7995", "cat": "math", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**Using Chebyshev's In"}
+{"id": "156", "cat": "business", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "B. 3.24%"}
+{"id": "10638", "cat": "computer science", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nStatement A is false"}
+{"id": "4716", "cat": "history", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "5892", "cat": "other", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F. four inches**\n\nA"}
+{"id": "5989", "cat": "other", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**B. $0**\n\nUnder"}
+{"id": "4017", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "D\n\nThe average speed of a gas"}
+{"id": "10382", "cat": "computer science", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "4402", "cat": "chemistry", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "11174", "cat": "philosophy", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "1632", "cat": "law", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "4565", "cat": "chemistry", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4958", "cat": "history", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "5531", "cat": "other", "gold": "F", "ok": false, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "10543", "cat": "computer science", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "2141", "cat": "psychology", "gold": "G", "ok": true, "end": "stop", "tokens": 4, "text": "**G**"}
+{"id": "6574", "cat": "health", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "3399", "cat": "biology", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "The gene is X-linked. Let me"}
+{"id": "4004", "cat": "chemistry", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**Van der Waals equation:**\n\n"}
+{"id": "7722", "cat": "math", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nEach number in option"}
+{"id": "5328", "cat": "other", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nThe teacher's best"}
+{"id": "8276", "cat": "math", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "3^(x\u00b2+4x+"}
+{"id": "5407", "cat": "other", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "6401", "cat": "health", "gold": "D", "ok": true, "end": "stop", "tokens": 8, "text": "**D. Aerobic exercise**"}
+{"id": "8679", "cat": "math", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "1253", "cat": "law", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nThe statement is ad"}
+{"id": "11226", "cat": "philosophy", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "**J**\n\nThe sentence has two"}
+{"id": "7380", "cat": "economics", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**C**\n\nAt a 5"}
+{"id": "5652", "cat": "other", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "11159", "cat": "philosophy", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**D**\n\nPeter Singer argues in"}
+{"id": "10844", "cat": "philosophy", "gold": "J", "ok": true, "end": "stop", "tokens": 4, "text": "**J**"}
+{"id": "7245", "cat": "economics", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B**\n\nMelanie should compare"}
+{"id": "6871", "cat": "economics", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "3462", "cat": "biology", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "5234", "cat": "other", "gold": "E", "ok": true, "end": "stop", "tokens": 5, "text": "E. Open loop"}
+{"id": "12040", "cat": "engineering", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "3803", "cat": "chemistry", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "I need to calculate the theoretical density of"}
+{"id": "10861", "cat": "philosophy", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**B**\n\nThe argument is invalid"}
+{"id": "4686", "cat": "history", "gold": "J", "ok": true, "end": "length", "tokens": 8, "text": "**J**\n\nThe Dred Scott"}
+{"id": "12142", "cat": "engineering", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "The Gibbs free-energy change for solidification"}
+{"id": "7385", "cat": "economics", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "11201", "cat": "philosophy", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "5419", "cat": "other", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "1570", "cat": "law", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nThe creditor's letter"}
+{"id": "6679", "cat": "health", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**I. Acute renal failure**"}
+{"id": "3071", "cat": "biology", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "1545", "cat": "law", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "1713", "cat": "law", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "# Answer: **J**\n\n##"}
+{"id": "5021", "cat": "history", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**G**\n\nThe passage describes Erasmus"}
+{"id": "9058", "cat": "physics", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "## Solution\n\nThe work to expand a"}
+{"id": "854", "cat": "business", "gold": "A", "ok": true, "end": "stop", "tokens": 7, "text": "A. 40%"}
+{"id": "5157", "cat": "other", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "10694", "cat": "computer science", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I**\n\nPCA and SVD"}
+{"id": "10557", "cat": "computer science", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "6785", "cat": "health", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**H. Anorexia**\n\n"}
+{"id": "12225", "cat": "engineering", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "9433", "cat": "physics", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "10307", "cat": "physics", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "The displacement current is given by:\n\n"}
+{"id": "10888", "cat": "philosophy", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "2103", "cat": "psychology", "gold": "B", "ok": false, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "8417", "cat": "math", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "9871", "cat": "physics", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "11456", "cat": "engineering", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D. 1160"}
+{"id": "1975", "cat": "law", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**F**\n\nThe strongest constitutional argument"}
+{"id": "2253", "cat": "psychology", "gold": "A", "ok": true, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "8168", "cat": "math", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "We need to find a number whose cube"}
+{"id": "7281", "cat": "economics", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nWhen GNP grows"}
+{"id": "2736", "cat": "psychology", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "1332", "cat": "law", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nThe key issue is"}
+{"id": "7102", "cat": "economics", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nThe tax multiplier is"}
+{"id": "4215", "cat": "chemistry", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "3372", "cat": "biology", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G**\n\nThe key observation is"}
+{"id": "10686", "cat": "computer science", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "963", "cat": "law", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "# **C. State law, because"}
+{"id": "2505", "cat": "psychology", "gold": "G", "ok": false, "end": "stop", "tokens": 4, "text": "**D**"}
+{"id": "7552", "cat": "economics", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "**A. Cyclic with an upward"}
+{"id": "6940", "cat": "economics", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**G. $42 billion**"}
+{"id": "11207", "cat": "philosophy", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "6270", "cat": "health", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**F. 20 to "}
+{"id": "1398", "cat": "law", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "Based on the principles of evidence law,"}
+{"id": "10339", "cat": "physics", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**B. 1.5**"}
+{"id": "9848", "cat": "physics", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**F**\n\nThe angular frequency for"}
+{"id": "4919", "cat": "history", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "4734", "cat": "history", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4525", "cat": "chemistry", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "**I**\n\nFor an isothermal"}
+{"id": "3768", "cat": "chemistry", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nBy Graham's law"}
+{"id": "2289", "cat": "psychology", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "2994", "cat": "biology", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "6856", "cat": "economics", "gold": "G", "ok": true, "end": "stop", "tokens": 4, "text": "**G**"}
+{"id": "9489", "cat": "physics", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C. 1.27"}
+{"id": "10799", "cat": "philosophy", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "6783", "cat": "health", "gold": "G", "ok": true, "end": "stop", "tokens": 4, "text": "**G**"}
+{"id": "7452", "cat": "economics", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "10523", "cat": "computer science", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "To find the minimum average completion time,"}
+{"id": "11052", "cat": "philosophy", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "5454", "cat": "other", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4966", "cat": "history", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "1117", "cat": "law", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "4357", "cat": "chemistry", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "8720", "cat": "math", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "3\u00b72\u00b2\u2070 + "}
+{"id": "6460", "cat": "health", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nThe energy charge of"}
+{"id": "5218", "cat": "other", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "6975", "cat": "economics", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E**\n\nWhen firms collude"}
+{"id": "7317", "cat": "economics", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**C**\n\nThe Hausman test"}
+{"id": "11262", "cat": "philosophy", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "5135", "cat": "other", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "6112", "cat": "health", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C. Paroxetine**\n\nThis"}
+{"id": "10582", "cat": "computer science", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "10937", "cat": "philosophy", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "1763", "cat": "law", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nUnder Article 1"}
+{"id": "10982", "cat": "philosophy", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nLogical behaviorism holds"}
+{"id": "5534", "cat": "other", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**B**\n\nAs of 2"}
+{"id": "1585", "cat": "law", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "**H**\n\nThis is a case"}
+{"id": "5673", "cat": "other", "gold": "H", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "11482", "cat": "engineering", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "5177", "cat": "other", "gold": "F", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "464", "cat": "business", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E. $180**"}
+{"id": "6129", "cat": "health", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H. Thiamin**\n\n"}
+{"id": "10432", "cat": "computer science", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "I need to find the number of labeled"}
+{"id": "9223", "cat": "physics", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "We need to find the probability of a"}
+{"id": "10586", "cat": "computer science", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nThe trends feature shows"}
+{"id": "1153", "cat": "law", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nThe \"as is"}
+{"id": "11035", "cat": "philosophy", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**B**\n\nThe truth table shows"}
+{"id": "9101", "cat": "physics", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "7147", "cat": "economics", "gold": "D", "ok": true, "end": "stop", "tokens": 4, "text": "**D**"}
+{"id": "6653", "cat": "health", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "2923", "cat": "biology", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "6572", "cat": "health", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "592", "cat": "business", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "274", "cat": "business", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "7186", "cat": "economics", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "# Bi-directional Feedback in a VAR"}
+{"id": "3935", "cat": "chemistry", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**D. 18.0"}
+{"id": "4948", "cat": "history", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "8156", "cat": "math", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "72 = 2\u00b3 \u00b7 "}
+{"id": "3070", "cat": "biology", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C. 0.65"}
+{"id": "8401", "cat": "math", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "From the first equation: 7x"}
+{"id": "6852", "cat": "economics", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "**B. $80,0"}
+{"id": "8710", "cat": "math", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "The product of all positive divisors of"}
+{"id": "9977", "cat": "physics", "gold": "F", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "3075", "cat": "biology", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "11272", "cat": "philosophy", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B. Korea**\n\nSouth Korea"}
+{"id": "6223", "cat": "health", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "5007", "cat": "history", "gold": "J", "ok": true, "end": "stop", "tokens": 4, "text": "**J**"}
+{"id": "5271", "cat": "other", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "**D. $280,"}
+{"id": "5048", "cat": "history", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "128", "cat": "business", "gold": "J", "ok": false, "end": "stop", "tokens": 4, "text": "**G**"}
+{"id": "4391", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "I need to find the mass of the"}
+{"id": "9326", "cat": "physics", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "10364", "cat": "computer science", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "9349", "cat": "physics", "gold": "H", "ok": false, "end": "stop", "tokens": 8, "text": "B. 1.5 inches"}
+{"id": "10011", "cat": "physics", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I. 605 watts"}
+{"id": "6465", "cat": "health", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "1365", "cat": "law", "gold": "H", "ok": false, "end": "stop", "tokens": 4, "text": "**D**"}
+{"id": "7266", "cat": "economics", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "# Solution\n\nUsing the **quantity equation"}
+{"id": "3724", "cat": "chemistry", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nTransition metals have a"}
+{"id": "4855", "cat": "history", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4910", "cat": "history", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "97", "cat": "business", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "11416", "cat": "engineering", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "11646", "cat": "engineering", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "# Steady-State Binary Diffusion ("}
+{"id": "10874", "cat": "philosophy", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nCecilia Mur"}
+{"id": "4764", "cat": "history", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**B. larger brain size**\n\n"}
+{"id": "10368", "cat": "computer science", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "2165", "cat": "psychology", "gold": "G", "ok": true, "end": "stop", "tokens": 4, "text": "**G**"}
+{"id": "762", "cat": "business", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**J**\n\nThe popularity of the"}
+{"id": "10636", "cat": "computer science", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "926", "cat": "law", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H**\n\nThe \"eggshell"}
+{"id": "12041", "cat": "engineering", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "# Finding Boundary Layer Thickness on a Flat"}
+{"id": "11274", "cat": "philosophy", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "11890", "cat": "engineering", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F. 160 \u00b5"}
+{"id": "2728", "cat": "psychology", "gold": "J", "ok": true, "end": "length", "tokens": 8, "text": "**J. superego**\n\n"}
+{"id": "11064", "cat": "philosophy", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nMeno's Par"}
+{"id": "6809", "cat": "health", "gold": "J", "ok": true, "end": "stop", "tokens": 7, "text": "**J. Urea**"}
+{"id": "1672", "cat": "law", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "# Analysis of Burglary Elements\n\n"}
+{"id": "4860", "cat": "history", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "2816", "cat": "biology", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "1845", "cat": "law", "gold": "D", "ok": true, "end": "stop", "tokens": 4, "text": "**D**"}
+{"id": "808", "cat": "business", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "**E**\n\nTo solve this,"}
+{"id": "3113", "cat": "biology", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "The key reasoning:\n\n1. **"}
+{"id": "12011", "cat": "engineering", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nThe phase velocity is"}
+{"id": "191", "cat": "business", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "11615", "cat": "engineering", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "# Solving the State Equation with Imp"}
+{"id": "5637", "cat": "other", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**J**\n\nUnder AR-C Section"}
+{"id": "3490", "cat": "biology", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "2483", "cat": "psychology", "gold": "J", "ok": true, "end": "stop", "tokens": 4, "text": "**J**"}
+{"id": "631", "cat": "business", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "5793", "cat": "other", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nThe correct recommendation is"}
+{"id": "11022", "cat": "philosophy", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "2446", "cat": "psychology", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "460", "cat": "business", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**B. $173."}
+{"id": "8078", "cat": "math", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "# Finding the Curvature of r(t"}
+{"id": "72", "cat": "business", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "4097", "cat": "chemistry", "gold": "H", "ok": false, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "1471", "cat": "law", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "**E**\n\nThe builder's September"}
+{"id": "7356", "cat": "economics", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nThe CPI is calculated"}
+{"id": "7082", "cat": "economics", "gold": "J", "ok": true, "end": "stop", "tokens": 4, "text": "**J**"}
+{"id": "2513", "cat": "psychology", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "10893", "cat": "philosophy", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "10551", "cat": "computer science", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4648", "cat": "chemistry", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**(a) Buffer of 0."}
+{"id": "712", "cat": "business", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "1889", "cat": "law", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**E**\n\nThe man's strongest"}
+{"id": "2983", "cat": "biology", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "7465", "cat": "economics", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "1973", "cat": "law", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**I**\n\nThe youth, as"}
+{"id": "4572", "cat": "chemistry", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "Need to find the heat of fusion of"}
+{"id": "10481", "cat": "computer science", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "I\n\nFinding a shortest cycle (the"}
+{"id": "9327", "cat": "physics", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "7302", "cat": "economics", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "2509", "cat": "psychology", "gold": "C", "ok": false, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "11842", "cat": "engineering", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "787", "cat": "business", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "**A**\n\nThe total insurance is"}
+{"id": "11365", "cat": "engineering", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "The standard Gibbs free energy change is calculated"}
+{"id": "811", "cat": "business", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "5540", "cat": "other", "gold": "D", "ok": true, "end": "stop", "tokens": 4, "text": "**D**"}
+{"id": "2419", "cat": "psychology", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "8746", "cat": "math", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "4367", "cat": "chemistry", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "6795", "cat": "health", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nIn sickle cell"}
+{"id": "3226", "cat": "biology", "gold": "I", "ok": true, "end": "stop", "tokens": 4, "text": "**I**"}
+{"id": "10378", "cat": "computer science", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "609", "cat": "business", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "D\n\nMunicipal bonds are tax"}
+{"id": "7443", "cat": "economics", "gold": "F", "ok": false, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "4991", "cat": "history", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "1236", "cat": "law", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**(C)**\n\nThe neighbor's testimony"}
+{"id": "401", "cat": "business", "gold": "I", "ok": false, "end": "stop", "tokens": 7, "text": "B. 96 days"}
+{"id": "6933", "cat": "economics", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "C\n\nThe present value is calculated as"}
+{"id": "6521", "cat": "health", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C. Transferase**\n\nThe"}
+{"id": "6882", "cat": "economics", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "11910", "cat": "engineering", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "7665", "cat": "economics", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "8785", "cat": "math", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "579", "cat": "business", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "2013", "cat": "psychology", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nThe *Larry P"}
+{"id": "8556", "cat": "math", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H. 612."}
+{"id": "4352", "cat": "chemistry", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "The population ratio for a two-level system"}
+{"id": "9353", "cat": "physics", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "9670", "cat": "physics", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "1292", "cat": "law", "gold": "H", "ok": false, "end": "stop", "tokens": 6, "text": "C. Dispute."}
+{"id": "1540", "cat": "law", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "# Answer: **B**\n\n##"}
+{"id": "11289", "cat": "engineering", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "4684", "cat": "history", "gold": "F", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "6104", "cat": "health", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I**\n\nThis patient with advanced"}
+{"id": "5874", "cat": "other", "gold": "J", "ok": true, "end": "stop", "tokens": 4, "text": "**J**"}
+{"id": "10639", "cat": "computer science", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**E**\n\nBrute-force attacks"}
+{"id": "448", "cat": "business", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "11639", "cat": "engineering", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "# Heat Transfer to Air in a Copper"}
+{"id": "9517", "cat": "physics", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "4767", "cat": "history", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "10677", "cat": "computer science", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "12148", "cat": "engineering", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nUsing pump similarity laws"}
+{"id": "8764", "cat": "math", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "**Setting up the Riemann sum"}
+{"id": "3760", "cat": "chemistry", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "The answer is **F**.\n\n**"}
+{"id": "10476", "cat": "computer science", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nThe most likely explanation"}
+{"id": "10559", "cat": "computer science", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "7651", "cat": "economics", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B**\n\nThe relationship between average"}
+{"id": "7653", "cat": "economics", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "C. The test of significance and confidence"}
+{"id": "10803", "cat": "philosophy", "gold": "C", "ok": true, "end": "stop", "tokens": 4, "text": "C. Extension"}
+{"id": "1083", "cat": "law", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "554", "cat": "business", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "11160", "cat": "philosophy", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "715", "cat": "business", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "**I. $181."}
+{"id": "11061", "cat": "philosophy", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "10621", "cat": "computer science", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "From the insertion trace:\n\n- **"}
+{"id": "1993", "cat": "psychology", "gold": "J", "ok": true, "end": "length", "tokens": 8, "text": "**J. Leiter\u2013R**\n\n"}
+{"id": "11573", "cat": "engineering", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "11503", "cat": "engineering", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "10171", "cat": "physics", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "10819", "cat": "philosophy", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "8790", "cat": "math", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "6187", "cat": "health", "gold": "D", "ok": true, "end": "stop", "tokens": 4, "text": "**D**"}
+{"id": "3044", "cat": "biology", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "7057", "cat": "economics", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "2976", "cat": "biology", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "9206", "cat": "physics", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "**C. Real, inverted, height"}
+{"id": "7824", "cat": "math", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "3196", "cat": "biology", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "11637", "cat": "engineering", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4000", "cat": "chemistry", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "# Finding the Potential for a Proton"}
+{"id": "10616", "cat": "computer science", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "The array is DIMENSION A(1"}
+{"id": "9096", "cat": "physics", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "4845", "cat": "history", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D. affluent foragers**\n\n"}
+{"id": "3313", "cat": "biology", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "4131", "cat": "chemistry", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "We need to find the pH of "}
+{"id": "7713", "cat": "math", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B. 7^3**"}
+{"id": "11479", "cat": "engineering", "gold": "F", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "3158", "cat": "biology", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "11459", "cat": "engineering", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "12123", "cat": "engineering", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H. 8**\n\nA"}
+{"id": "3213", "cat": "biology", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "## Reasoning\n\nThe question asks which"}
+{"id": "1373", "cat": "law", "gold": "C", "ok": true, "end": "stop", "tokens": 4, "text": "**C**"}
+{"id": "4673", "cat": "history", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "**D. 21st century"}
+{"id": "5745", "cat": "other", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "4959", "cat": "history", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "493", "cat": "business", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "B\n\nThe policy was insured for a"}
+{"id": "4949", "cat": "history", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**H**\n\nThe phrase \"concat"}
+{"id": "4210", "cat": "chemistry", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**Answer: A. 7."}
+{"id": "3400", "cat": "biology", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "76", "cat": "business", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nPine and Gil"}
+{"id": "10399", "cat": "computer science", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "To find the number of labelled forests on"}
+{"id": "7261", "cat": "economics", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "9634", "cat": "physics", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "882", "cat": "law", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G**\n\nThe key issue here"}
+{"id": "9942", "cat": "physics", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nThe pressure at the"}
+{"id": "6661", "cat": "health", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "653", "cat": "business", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "11630", "cat": "engineering", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "# Finding K_G for NH\u2083"}
+{"id": "3723", "cat": "chemistry", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nA heterogeneous reaction involves"}
+{"id": "2979", "cat": "biology", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I**\n\nBMR can be"}
+{"id": "10718", "cat": "computer science", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "7531", "cat": "economics", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "7200", "cat": "economics", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "B\n\nThe kinked demand curve"}
+{"id": "3336", "cat": "biology", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D. Proprioceptors**\n\nProp"}
+{"id": "1850", "cat": "law", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E**\n\nThe protective principle of"}
+{"id": "4965", "cat": "history", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "The question refers to a well-known analogy"}
+{"id": "12061", "cat": "engineering", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "# Minimum Power to Cool Air\n\n##"}
+{"id": "5380", "cat": "other", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B. 36%**\n\n"}
+{"id": "8933", "cat": "math", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "The maximum and minimum of two stopping times"}
+{"id": "6372", "cat": "health", "gold": "G", "ok": true, "end": "stop", "tokens": 4, "text": "**G**"}
+{"id": "11828", "cat": "engineering", "gold": "J", "ok": true, "end": "length", "tokens": 8, "text": "**J**\n\nFor dynamic similarity ("}
+{"id": "6381", "cat": "health", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4676", "cat": "history", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "3248", "cat": "biology", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "1086", "cat": "law", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "8427", "cat": "math", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "I need to find the Lagrange error"}
+{"id": "6815", "cat": "health", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "I. Glucagon decreases the rate"}
+{"id": "1206", "cat": "law", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "**H**\n\nThe statute is unconstitutional"}
+{"id": "8878", "cat": "math", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "159", "cat": "business", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "10716", "cat": "computer science", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "11812", "cat": "engineering", "gold": "J", "ok": true, "end": "stop", "tokens": 3, "text": "# J"}
+{"id": "5969", "cat": "other", "gold": "H", "ok": true, "end": "stop", "tokens": 7, "text": "H. Joan Baez"}
+{"id": "6539", "cat": "health", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I**\n\nThe parotid"}
+{"id": "7070", "cat": "economics", "gold": "D", "ok": true, "end": "stop", "tokens": 4, "text": "**D**"}
+{"id": "1560", "cat": "law", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "**D**\n\nThe attorney-client privilege"}
+{"id": "9038", "cat": "math", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "P(X < Y) = \u222b"}
+{"id": "3178", "cat": "biology", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "9226", "cat": "physics", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "**B. 0.75"}
+{"id": "7638", "cat": "economics", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "# Answer: **E**\n\n**"}
+{"id": "4923", "cat": "history", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "6928", "cat": "economics", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "1402", "cat": "law", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nThe sister prevails"}
+{"id": "7255", "cat": "economics", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "3792", "cat": "chemistry", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "6554", "cat": "health", "gold": "G", "ok": true, "end": "stop", "tokens": 4, "text": "**G**"}
+{"id": "4186", "cat": "chemistry", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "**D. 7.0 kg"}
+{"id": "6478", "cat": "health", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "6621", "cat": "health", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "The correct answer is **E**.\n\n"}
+{"id": "2763", "cat": "psychology", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "10240", "cat": "physics", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "5054", "cat": "history", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "11122", "cat": "philosophy", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nLet me verify by"}
+{"id": "9473", "cat": "physics", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "**A. 2.0**"}
+{"id": "4679", "cat": "history", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H**\n\nThe Flushing Rem"}
+{"id": "4752", "cat": "history", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "5837", "cat": "other", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "692", "cat": "business", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "10916", "cat": "philosophy", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "8999", "cat": "math", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "9333", "cat": "physics", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "# Fermi Temperature for Copper\n\nThe"}
+{"id": "1328", "cat": "law", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nThe officers lawfully"}
+{"id": "7271", "cat": "economics", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "7787", "cat": "math", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "11691", "cat": "engineering", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "# Capacitance with Multiple Dielect"}
+{"id": "7828", "cat": "math", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "3212", "cat": "biology", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nGenetic variation must"}
+{"id": "10670", "cat": "computer science", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "2401", "cat": "psychology", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**E**\n\nThe survey method is"}
+{"id": "8176", "cat": "math", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "12120", "cat": "engineering", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "I need to find the total heat transfer"}
+{"id": "11363", "cat": "engineering", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "# Solution\n\n## Given Information\n-"}
+{"id": "6331", "cat": "health", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "7166", "cat": "economics", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G**\n\nLower Japanese incomes \u2192"}
+{"id": "4954", "cat": "history", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "2305", "cat": "psychology", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "429", "cat": "business", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\n**Premium:** $"}
+{"id": "1991", "cat": "psychology", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "**A**\n\nThis is based on"}
+{"id": "3240", "cat": "biology", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "6722", "cat": "health", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "1140", "cat": "law", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**E**\n\nThe pedestrian's statement"}
+{"id": "5451", "cat": "other", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "10752", "cat": "computer science", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "2580", "cat": "psychology", "gold": "C", "ok": true, "end": "stop", "tokens": 4, "text": "**C**"}
+{"id": "6857", "cat": "economics", "gold": "A", "ok": true, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "4364", "cat": "chemistry", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "# Fugacity Coefficient for a"}
+{"id": "407", "cat": "business", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "**H. $4,91"}
+{"id": "11626", "cat": "engineering", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "11943", "cat": "engineering", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "I need to find the currents in a"}
+{"id": "7005", "cat": "economics", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "1233", "cat": "law", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nThe officer had probable"}
+{"id": "4526", "cat": "chemistry", "gold": "G", "ok": false, "end": "stop", "tokens": 7, "text": "B. -80 J"}
+{"id": "5426", "cat": "other", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "\u00a7"}
+{"id": "4777", "cat": "history", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "10386", "cat": "computer science", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "I. **Minimum Spanning Tree**"}
+{"id": "10705", "cat": "computer science", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "# APL Fold Operations on V \u2190"}
+{"id": "10872", "cat": "philosophy", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "10927", "cat": "philosophy", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "474", "cat": "business", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "The problem appears to have a truncated start"}
+{"id": "10733", "cat": "computer science", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "I need to evaluate each statement independently."}
+{"id": "1139", "cat": "law", "gold": "I", "ok": false, "end": "stop", "tokens": 4, "text": "**H**"}
+{"id": "1571", "cat": "law", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "10488", "cat": "computer science", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "4149", "cat": "chemistry", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "3272", "cat": "biology", "gold": "J", "ok": true, "end": "length", "tokens": 8, "text": "**(J)** The descendants would be re"}
+{"id": "3013", "cat": "biology", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "5591", "cat": "other", "gold": "A", "ok": true, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "4994", "cat": "history", "gold": "F", "ok": false, "end": "stop", "tokens": 4, "text": "**H**"}
+{"id": "3738", "cat": "chemistry", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "The standard enthalpy of solution is"}
+{"id": "1995", "cat": "psychology", "gold": "G", "ok": true, "end": "stop", "tokens": 4, "text": "**G**"}
+{"id": "6659", "cat": "health", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "8552", "cat": "math", "gold": "C", "ok": true, "end": "stop", "tokens": 4, "text": "**C**"}
+{"id": "3572", "cat": "chemistry", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E. 1/4**"}
+{"id": "10428", "cat": "computer science", "gold": "J", "ok": false, "end": "stop", "tokens": 7, "text": "**H. Multiple times**"}
+{"id": "8368", "cat": "math", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nThe function f(x"}
+{"id": "2251", "cat": "psychology", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "7442", "cat": "economics", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**F**\n\nIn the short run"}
+{"id": "6357", "cat": "health", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H**\n\nA loud P2"}
+{"id": "12047", "cat": "engineering", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "548", "cat": "business", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "11204", "cat": "philosophy", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "A\n\nKarma and the cycle of"}
+{"id": "11517", "cat": "engineering", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "I need to solve for adiabatic"}
+{"id": "1320", "cat": "law", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nThe 10"}
+{"id": "4780", "cat": "history", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G. Hang-t'u**\n\n"}
+{"id": "11266", "cat": "philosophy", "gold": "I", "ok": false, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "8382", "cat": "math", "gold": "H", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "7348", "cat": "economics", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "1224", "cat": "law", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "6974", "cat": "economics", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "4077", "cat": "chemistry", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nCarbon dioxide is apprec"}
+{"id": "12115", "cat": "engineering", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "2297", "cat": "psychology", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "9228", "cat": "physics", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "The moving clock loses time due to two"}
+{"id": "3127", "cat": "biology", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "5558", "cat": "other", "gold": "A", "ok": true, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "5378", "cat": "other", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "5732", "cat": "other", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "8990", "cat": "math", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\n81 \u00f7"}
+{"id": "6438", "cat": "health", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nCystic fib"}
+{"id": "9230", "cat": "physics", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "I need to find the top of the"}
+{"id": "1686", "cat": "law", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B**\n\nThe cousin, having"}
+{"id": "522", "cat": "business", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "6254", "cat": "health", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "7085", "cat": "economics", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "7293", "cat": "economics", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "6879", "cat": "economics", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "11072", "cat": "philosophy", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "3501", "cat": "biology", "gold": "G", "ok": false, "end": "stop", "tokens": 4, "text": "**H**"}
+{"id": "11239", "cat": "philosophy", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "11074", "cat": "philosophy", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E**\n\nSoft determinism ("}
+{"id": "11818", "cat": "engineering", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "# Solution: Time to Heat Liquid in"}
+{"id": "1863", "cat": "law", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "# Answer: **H**\n\nThe"}
+{"id": "201", "cat": "business", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "3547", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "The chemical shift difference is:\n\n\u0394"}
+{"id": "6997", "cat": "economics", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "5246", "cat": "other", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "8917", "cat": "math", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4840", "cat": "history", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "425", "cat": "business", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**D. April 14**"}
+{"id": "710", "cat": "business", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4808", "cat": "history", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "10058", "cat": "physics", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "307", "cat": "business", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "2453", "cat": "psychology", "gold": "B", "ok": false, "end": "stop", "tokens": 4, "text": "**E**"}
+{"id": "6366", "cat": "health", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "1642", "cat": "law", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "**B**\n\nThe cousin conveyed only"}
+{"id": "10871", "cat": "philosophy", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "10760", "cat": "computer science", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "4340", "cat": "chemistry", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4935", "cat": "history", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "802", "cat": "business", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "B. $88.50"}
+{"id": "6838", "cat": "economics", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "6571", "cat": "health", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nWomen over age "}
+{"id": "3455", "cat": "biology", "gold": "A", "ok": true, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "978", "cat": "law", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "# Answer: **A**\n\n##"}
+{"id": "9886", "cat": "physics", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "# Solution\n\n## Setting Up the Problem"}
+{"id": "10767", "cat": "computer science", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "We are given four codewords:"}
+{"id": "5004", "cat": "history", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "6745", "cat": "health", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "9800", "cat": "physics", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "B. 400vps"}
+{"id": "7295", "cat": "economics", "gold": "A", "ok": true, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "3655", "cat": "chemistry", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "The maximum non-expansion work from a"}
+{"id": "11921", "cat": "engineering", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "11548", "cat": "engineering", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "# Connecting Bar Design \u2013 Euler Buckling"}
+{"id": "8196", "cat": "math", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "I need to count the number of different"}
+{"id": "4059", "cat": "chemistry", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "3950", "cat": "chemistry", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "4693", "cat": "history", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "2690", "cat": "psychology", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "11302", "cat": "engineering", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nThe maximum discharge without"}
+{"id": "1334", "cat": "law", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C**\n\nThe standard of care"}
+{"id": "6546", "cat": "health", "gold": "B", "ok": false, "end": "stop", "tokens": 4, "text": "**G**"}
+{"id": "4440", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "The precession angle is given by:"}
+{"id": "2887", "cat": "biology", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "5876", "cat": "other", "gold": "J", "ok": false, "end": "stop", "tokens": 4, "text": "**A**"}
+{"id": "4409", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "We need to find the enthalpy"}
+{"id": "5178", "cat": "other", "gold": "C", "ok": false, "end": "stop", "tokens": 7, "text": "**H. Direct marketing**"}
+{"id": "4830", "cat": "history", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "The question asks which of the following was"}
+{"id": "4563", "cat": "chemistry", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "E = hc/\u03bb\n\nh ="}
+{"id": "7288", "cat": "economics", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "**J**\n\nCountry A: "}
+{"id": "9702", "cat": "physics", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "7661", "cat": "economics", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "5728", "cat": "other", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nPolitics has experienced the"}
+{"id": "8936", "cat": "math", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "# Finding $y''_{xx}$"}
+{"id": "917", "cat": "law", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "# Analysis of Subject-Matter Jurisdiction"}
+{"id": "5208", "cat": "other", "gold": "B", "ok": false, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "2438", "cat": "psychology", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B**\n\nBilling an insurance company"}
+{"id": "173", "cat": "business", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "5598", "cat": "other", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "7416", "cat": "economics", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nWhen American income falls"}
+{"id": "2846", "cat": "biology", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G. Extrachromosomal inheritance"}
+{"id": "3007", "cat": "biology", "gold": "E", "ok": true, "end": "stop", "tokens": 4, "text": "**E**"}
+{"id": "5352", "cat": "other", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "# Finding the Dividend Growth Rate\n\n"}
+{"id": "11123", "cat": "philosophy", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "4936", "cat": "history", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "G\n\nCarbon isotope analysis (specific"}
+{"id": "3161", "cat": "biology", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "A\n\nThe key enzyme in the synaptic"}
+{"id": "2296", "cat": "psychology", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "**B**\n\nBalance (equilib"}
+{"id": "9761", "cat": "physics", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "# Retinal Image Separation of Head"}
+{"id": "10791", "cat": "philosophy", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "2731", "cat": "psychology", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "7041", "cat": "economics", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "**D**\n\nBoth events shift the"}
+{"id": "9469", "cat": "physics", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "The bow wave apex angle is 3"}
+{"id": "10049", "cat": "physics", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I**\n\nGauss's law"}
+{"id": "1246", "cat": "law", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "# Answer: **F**\n\n##"}
+{"id": "11957", "cat": "engineering", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**C. 520 B"}
+{"id": "8398", "cat": "math", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "F(3.02) \u2248"}
+{"id": "2508", "cat": "psychology", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "6455", "cat": "health", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E. Increased ketogenesis**\n\n"}
+{"id": "11774", "cat": "engineering", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "# Transformer Regulation and Efficiency Calculation\n\n##"}
+{"id": "10933", "cat": "philosophy", "gold": "C", "ok": true, "end": "stop", "tokens": 4, "text": "**C**"}
+{"id": "872", "cat": "law", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G**\n\nThe farmer's use"}
+{"id": "8252", "cat": "math", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "10925", "cat": "philosophy", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4489", "cat": "chemistry", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "To calculate the fugacity of carbon dioxide"}
+{"id": "4976", "cat": "history", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "2925", "cat": "biology", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "287", "cat": "business", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "$3,000 - $"}
+{"id": "9768", "cat": "physics", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "The mean count rate from the 1"}
+{"id": "11276", "cat": "philosophy", "gold": "J", "ok": true, "end": "length", "tokens": 8, "text": "**J**\n\nThe rule that each"}
+{"id": "10741", "cat": "computer science", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4499", "cat": "chemistry", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "I need to solve three parts using Hess"}
+{"id": "11230", "cat": "philosophy", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "1056", "cat": "law", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "6095", "cat": "health", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C. Klinefelter syndrome"}
+{"id": "1509", "cat": "law", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "F\n\nUnder the **Erie Railroad"}
+{"id": "9646", "cat": "physics", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "The center of mass of a uniform solid"}
+{"id": "10528", "cat": "computer science", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**Statement 1:** PCA performs eig"}
+{"id": "3508", "cat": "biology", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "9335", "cat": "physics", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**D. 5.03"}
+{"id": "812", "cat": "business", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I. $6.77"}
+{"id": "3859", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "The problem asks for the concentration in ppm"}
+{"id": "2546", "cat": "psychology", "gold": "I", "ok": true, "end": "stop", "tokens": 4, "text": "**I**"}
+{"id": "10517", "cat": "computer science", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "C. {AND, OR}\n\n"}
+{"id": "4942", "cat": "history", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "6142", "cat": "health", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "**F. Passive artificial**\n\nThe"}
+{"id": "1772", "cat": "law", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**I**\n\nThe tenant's statutory"}
+{"id": "736", "cat": "business", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "10430", "cat": "computer science", "gold": "J", "ok": false, "end": "stop", "tokens": 7, "text": "B. 500"}
+{"id": "8426", "cat": "math", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "G\n\n**Reasoning:**\n\nf"}
+{"id": "10004", "cat": "physics", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "The transition temperature shifts with pressure according to"}
+{"id": "769", "cat": "business", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "H. 720\n\n**"}
+{"id": "3560", "cat": "chemistry", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "The two copper blocks are placed in contact"}
+{"id": "2526", "cat": "psychology", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nThis describes a **"}
+{"id": "10964", "cat": "philosophy", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "11211", "cat": "philosophy", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F**\n\nIn Aquinas's"}
+{"id": "5645", "cat": "other", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "8412", "cat": "math", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "Looking at n\u00b2 + 3n"}
+{"id": "11619", "cat": "engineering", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "2210", "cat": "psychology", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "487", "cat": "business", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "**Schedule (1):** $8,"}
+{"id": "7765", "cat": "math", "gold": "D", "ok": false, "end": "stop", "tokens": 7, "text": "B. 0.0"}
+{"id": "11499", "cat": "engineering", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "I need to find P(A \u222a"}
+{"id": "7668", "cat": "economics", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "10684", "cat": "computer science", "gold": "J", "ok": true, "end": "stop", "tokens": 6, "text": "J. nextAvailableID"}
+{"id": "7800", "cat": "math", "gold": "C", "ok": true, "end": "length", "tokens": 8, "text": "**C. 6.68"}
+{"id": "2086", "cat": "psychology", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "3087", "cat": "biology", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "3385", "cat": "biology", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E. stabilizing selection**\n\n"}
+{"id": "9613", "cat": "physics", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "The problem states that the probability of occupying"}
+{"id": "11045", "cat": "philosophy", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "# Analysis of Norcross's Discussion of"}
+{"id": "5538", "cat": "other", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B**\n\nHand knitting requires at"}
+{"id": "2131", "cat": "psychology", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "5507", "cat": "other", "gold": "H", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "9692", "cat": "physics", "gold": "F", "ok": true, "end": "length", "tokens": 8, "text": "**F. -0.48"}
+{"id": "4482", "cat": "chemistry", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "For a hydroxyacid (A-B"}
+{"id": "3431", "cat": "biology", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "4030", "cat": "chemistry", "gold": "J", "ok": false, "end": "stop", "tokens": 8, "text": "B. 6.10"}
+{"id": "3727", "cat": "chemistry", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "166", "cat": "business", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**Cost function:** C(x) ="}
+{"id": "9030", "cat": "math", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "10013", "cat": "physics", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "The surface gravity of a uniform sphere is"}
+{"id": "10902", "cat": "philosophy", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "I need to construct a truth table for"}
+{"id": "6390", "cat": "health", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A. Chylomicrons**"}
+{"id": "313", "cat": "business", "gold": "D", "ok": false, "end": "stop", "tokens": 7, "text": "**A. Corporate brands.**"}
+{"id": "9097", "cat": "physics", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "**B. 1.40"}
+{"id": "4375", "cat": "chemistry", "gold": "H", "ok": false, "end": "length", "tokens": 8, "text": "F\u2082 + Cl\u2082 \u2192 2"}
+{"id": "10734", "cat": "computer science", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "The network architecture is:\n\n- **"}
+{"id": "6669", "cat": "health", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "8638", "cat": "math", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "4341", "cat": "chemistry", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "For a nitronyl nitroxide"}
+{"id": "11121", "cat": "philosophy", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "The premises are:\n\n1. A"}
+{"id": "2598", "cat": "psychology", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "7821", "cat": "math", "gold": "C", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "11229", "cat": "philosophy", "gold": "I", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4284", "cat": "chemistry", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**E**\n\nGrignard re"}
+{"id": "10921", "cat": "philosophy", "gold": "H", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "5000", "cat": "history", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I**\n\nHomo floresiens"}
+{"id": "6006", "cat": "health", "gold": "E", "ok": true, "end": "stop", "tokens": 2, "text": "E"}
+{"id": "8508", "cat": "math", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "243", "cat": "business", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "B. $72.15"}
+{"id": "12031", "cat": "engineering", "gold": "C", "ok": false, "end": "length", "tokens": 8, "text": "The boundary layer thickness, shear stress,"}
+{"id": "1674", "cat": "law", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E**\n\nThe Commerce Clause ("}
+{"id": "485", "cat": "business", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "10553", "cat": "computer science", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "5433", "cat": "other", "gold": "H", "ok": true, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "7217", "cat": "economics", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "# Solution\n\n**Step 1:"}
+{"id": "4520", "cat": "chemistry", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "4140", "cat": "chemistry", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "The overall equilibrium is:\n\nH\u2082"}
+{"id": "10482", "cat": "computer science", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "2211", "cat": "psychology", "gold": "F", "ok": false, "end": "stop", "tokens": 4, "text": "**C**"}
+{"id": "6333", "cat": "health", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "2771", "cat": "psychology", "gold": "H", "ok": true, "end": "stop", "tokens": 6, "text": "H. tertiary prevention."}
+{"id": "10529", "cat": "computer science", "gold": "C", "ok": true, "end": "stop", "tokens": 4, "text": "**C**"}
+{"id": "7481", "cat": "economics", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "**C. $1200"}
+{"id": "5025", "cat": "history", "gold": "A", "ok": false, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "11436", "cat": "engineering", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "# Statistical Thermodynamic Calculation of Kp"}
+{"id": "2551", "cat": "psychology", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "The answer is **D**.\n\nThe"}
+{"id": "8191", "cat": "math", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "D. 30.36"}
+{"id": "8779", "cat": "math", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "4680", "cat": "history", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A. Progressive Liberals**\n\nThe"}
+{"id": "8551", "cat": "math", "gold": "H", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "3732", "cat": "chemistry", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**B**\n\nUsing the Ryd"}
+{"id": "3997", "cat": "chemistry", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "\u03b8 = hc\u1e7d/k ="}
+{"id": "9707", "cat": "physics", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "**I**\n\n**Fringe spacing"}
+{"id": "12082", "cat": "engineering", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "4951", "cat": "history", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "10390", "cat": "computer science", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "**Statement 1:** When data is"}
+{"id": "3268", "cat": "biology", "gold": "H", "ok": false, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "3085", "cat": "biology", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "9392", "cat": "physics", "gold": "E", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "10759", "cat": "computer science", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "7248", "cat": "economics", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "The MA process is:\n\n$$y"}
+{"id": "11569", "cat": "engineering", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "10605", "cat": "computer science", "gold": "B", "ok": true, "end": "stop", "tokens": 4, "text": "**B**"}
+{"id": "5042", "cat": "history", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "1066", "cat": "law", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "Based on the principles of evidence law ("}
+{"id": "5998", "cat": "other", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "5863", "cat": "other", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "H"}
+{"id": "3066", "cat": "biology", "gold": "G", "ok": true, "end": "stop", "tokens": 2, "text": "G"}
+{"id": "3274", "cat": "biology", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G. endosperm**\n\n"}
+{"id": "7772", "cat": "math", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**D. 20 m/s"}
+{"id": "10604", "cat": "computer science", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4882", "cat": "history", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "3675", "cat": "chemistry", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "We need to find the mass of nickel"}
+{"id": "651", "cat": "business", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**B. $1,54"}
+{"id": "10678", "cat": "computer science", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "11829", "cat": "engineering", "gold": "A", "ok": false, "end": "length", "tokens": 8, "text": "# Three-Phase Rectifier: Over"}
+{"id": "1479", "cat": "law", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nThe first sentence of"}
+{"id": "10449", "cat": "computer science", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "9444", "cat": "physics", "gold": "I", "ok": true, "end": "length", "tokens": 8, "text": "Looking at this problem, I need to"}
+{"id": "10453", "cat": "computer science", "gold": "G", "ok": false, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "6716", "cat": "health", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "8114", "cat": "math", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H**\n\nThe key principle of"}
+{"id": "5248", "cat": "other", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nDirect primaries shifted power"}
+{"id": "11951", "cat": "engineering", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "539", "cat": "business", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "# Declining Balance Depreciation \u2014"}
+{"id": "10943", "cat": "philosophy", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nAccording to Cicero"}
+{"id": "10838", "cat": "philosophy", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "2493", "cat": "psychology", "gold": "I", "ok": true, "end": "stop", "tokens": 2, "text": "I"}
+{"id": "1147", "cat": "law", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "396", "cat": "business", "gold": "J", "ok": false, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "9983", "cat": "physics", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "# Finding Maximum Permissible Distance\n\n##"}
+{"id": "667", "cat": "business", "gold": "J", "ok": true, "end": "stop", "tokens": 4, "text": "**J**"}
+{"id": "693", "cat": "business", "gold": "H", "ok": false, "end": "stop", "tokens": 8, "text": "**C. Job enrichment theory**"}
+{"id": "11813", "cat": "engineering", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "6043", "cat": "health", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "8151", "cat": "math", "gold": "F", "ok": true, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "4075", "cat": "chemistry", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "2759", "cat": "psychology", "gold": "D", "ok": true, "end": "length", "tokens": 8, "text": "**D**\n\nDr. Pann"}
+{"id": "11083", "cat": "philosophy", "gold": "E", "ok": false, "end": "length", "tokens": 8, "text": "**G**\n\nAccording to Gill's"}
+{"id": "10039", "cat": "physics", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B. 0.05"}
+{"id": "8287", "cat": "math", "gold": "J", "ok": false, "end": "length", "tokens": 8, "text": "**D. 38 inches**"}
+{"id": "10775", "cat": "philosophy", "gold": "D", "ok": false, "end": "length", "tokens": 8, "text": "**Statement 1:** (~M "}
+{"id": "7029", "cat": "economics", "gold": "A", "ok": true, "end": "length", "tokens": 8, "text": "**A**\n\nDuring a recession,"}
+{"id": "225", "cat": "business", "gold": "H", "ok": true, "end": "length", "tokens": 8, "text": "**H. $7,21"}
+{"id": "3270", "cat": "biology", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E**\n\nIn high-temperature"}
+{"id": "4922", "cat": "history", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "5034", "cat": "history", "gold": "E", "ok": true, "end": "length", "tokens": 8, "text": "**E. Mississippian**"}
+{"id": "2804", "cat": "biology", "gold": "B", "ok": true, "end": "length", "tokens": 8, "text": "**B**\n\nA shoot tip contains"}
+{"id": "11077", "cat": "philosophy", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}
+{"id": "2407", "cat": "psychology", "gold": "A", "ok": true, "end": "stop", "tokens": 2, "text": "A"}
+{"id": "3125", "cat": "biology", "gold": "J", "ok": true, "end": "stop", "tokens": 2, "text": "J"}
+{"id": "2611", "cat": "psychology", "gold": "G", "ok": false, "end": "length", "tokens": 8, "text": "# Punishment and Extinction: Their"}
+{"id": "411", "cat": "business", "gold": "B", "ok": false, "end": "length", "tokens": 8, "text": "**H. 0.89"}
+{"id": "10531", "cat": "computer science", "gold": "C", "ok": true, "end": "stop", "tokens": 2, "text": "C"}
+{"id": "2016", "cat": "psychology", "gold": "C", "ok": false, "end": "stop", "tokens": 5, "text": "H. auditory receptors"}
+{"id": "11039", "cat": "philosophy", "gold": "D", "ok": false, "end": "stop", "tokens": 2, "text": "F"}
+{"id": "5701", "cat": "other", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G. Ceres**\n\nC"}
+{"id": "6671", "cat": "health", "gold": "G", "ok": true, "end": "length", "tokens": 8, "text": "**G**\n\nThis patient's presentation"}
+{"id": "10732", "cat": "computer science", "gold": "B", "ok": true, "end": "stop", "tokens": 2, "text": "B"}
+{"id": "6905", "cat": "economics", "gold": "I", "ok": false, "end": "length", "tokens": 8, "text": "**B**\n\nIn a perfectly competitive"}
+{"id": "10403", "cat": "computer science", "gold": "F", "ok": false, "end": "length", "tokens": 8, "text": "The correct answer is **A**.\n\n"}
+{"id": "3347", "cat": "biology", "gold": "D", "ok": true, "end": "stop", "tokens": 2, "text": "D"}

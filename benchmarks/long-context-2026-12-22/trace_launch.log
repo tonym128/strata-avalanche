@@ -1,0 +1,9 @@
+2026-12-25 04:57:46 clean: stage trace: waiting for an idle CPU and 10m without chat
+2026-12-25 05:06:45 clean: stage trace: 2 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 05:07:40 OK  TR_I2M_32k_plain_r1                slots=10240 prefill=   1231 decode= 144.3 acc=0.67 wall=40.8s rc=0
+2026-12-25 05:08:30 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 05:08:33 clean: window complete; power profile back to power-saver

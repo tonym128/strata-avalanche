@@ -1,0 +1,19 @@
+{
+ "label": "v0.2.42d",
+ "turns": 105,
+ "tokens": 251429,
+ "calls": {
+  "run": 41,
+  "write_file": 13,
+  "edit_file": 35,
+  "look": 4,
+  "read_file": 5
+ },
+ "errors": 24,
+ "cut_off": 11,
+ "shortened": 50,
+ "end": "http 400: b'{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: prompt (134999 tokens) leaves no room to answer in the context (131072); requests are never truncated\"}}'",
+ "wait_model_s": 1408.2206733226776,
+ "wait_tools_s": 3.0185248851776123,
+ "minutes": 23.5
+}

@@ -1,0 +1,6 @@
+{"label": "chr_py", "ts": 1798341209.3046436, "prompt_tokens": 1214, "completion_tokens": 16384, "reasoning_tokens": 12304, "seconds": 96.84, "tok_s": 169.2}
+{"label": "levels_py", "ts": 1798341248.036376, "prompt_tokens": 1565, "completion_tokens": 16384, "reasoning_tokens": 12304, "seconds": 38.65, "tok_s": 423.9}
+{"label": "chr_py_v2", "ts": 1798341293.5224092, "prompt_tokens": 1215, "completion_tokens": 15500, "reasoning_tokens": 0, "seconds": 38.34, "tok_s": 404.2}
+{"label": "levels_py_v2", "ts": 1798341329.756431, "prompt_tokens": 1566, "completion_tokens": 14886, "reasoning_tokens": 0, "seconds": 36.19, "tok_s": 411.4}
+{"label": "main_s", "ts": 1798341408.7666514, "prompt_tokens": 2459, "completion_tokens": 16384, "reasoning_tokens": 0, "seconds": 58.05, "tok_s": 282.2}
+{"label": "main_s_v2", "ts": 1798341440.3581321, "prompt_tokens": 1940, "completion_tokens": 4717, "reasoning_tokens": 0, "seconds": 16.96, "tok_s": 278.1}

@@ -1,0 +1,26 @@
+2026-12-25 06:19:00 clean: stage layout: waiting for an idle CPU and 10m without chat
+2026-12-25 06:19:11 clean: stage layout: 16 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 06:20:02 OK  R_I2M_32k_base_r1                  slots=10240 prefill=   1204 decode= 176.1 acc=0.67 wall=38.1s rc=0
+2026-12-25 06:20:50 OK  R_I2M_32k_qdedup_r1                slots=10240 prefill=   1234 decode= 167.3 acc=0.67 wall=37.3s rc=0
+2026-12-25 06:21:37 OK  R_I2M_32k_rows2_r1                 slots=10240 prefill=   1254 decode= 183.3 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:22:24 OK  R_I2M_32k_rows4_r1                 slots=10240 prefill=   1252 decode= 177.2 acc=0.67 wall=36.6s rc=0
+2026-12-25 06:23:11 OK  R_I2M_32k_rows8_r1                 slots=10240 prefill=   1249 decode= 176.2 acc=0.67 wall=36.7s rc=0
+2026-12-25 06:23:58 OK  R_I2M_32k_rdna_r1                  slots=10240 prefill=   1255 decode= 185.7 acc=0.69 wall=36.4s rc=0
+2026-12-25 06:24:46 OK  R_I2M_32k_rdnaall_r1               slots=10240 prefill=   1254 decode= 147.7 acc=0.49 wall=37.2s rc=0
+2026-12-25 06:29:41 FAIL R_I2M_32k_rdnagr_r1                slots=10240 prefill=      0 decode=   0.0 acc=0.00 wall=284.5s rc=-6
+2026-12-25 06:29:41 GPU busy before R_I2M_32k_rdnagr_r2; waiting
+2026-12-25 06:29:41 waiting: engines=[] vram=13.4 GiB avalanche_recent=False
+2026-12-25 06:38:17 FAIL R_I2M_32k_rdnagr_r2                slots=10240 prefill=      0 decode=   0.0 acc=0.00 wall=474.9s rc=-6
+2026-12-25 06:39:05 OK  R_I2M_32k_rdnaall_r2               slots=10240 prefill=   1258 decode= 151.8 acc=0.49 wall=37.1s rc=0
+2026-12-25 06:39:52 OK  R_I2M_32k_rdna_r2                  slots=10240 prefill=   1251 decode= 185.9 acc=0.69 wall=36.6s rc=0
+2026-12-25 06:40:40 OK  R_I2M_32k_rows8_r2                 slots=10240 prefill=   1203 decode= 177.2 acc=0.67 wall=37.7s rc=0
+2026-12-25 06:41:27 OK  R_I2M_32k_rows4_r2                 slots=10240 prefill=   1254 decode= 182.8 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:42:14 OK  R_I2M_32k_rows2_r2                 slots=10240 prefill=   1254 decode= 183.3 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:43:01 OK  R_I2M_32k_qdedup_r2                slots=10240 prefill=   1255 decode= 181.6 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:43:48 OK  R_I2M_32k_base_r2                  slots=10240 prefill=   1254 decode= 181.9 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:43:48 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 06:43:51 clean: window complete; power profile back to power-saver

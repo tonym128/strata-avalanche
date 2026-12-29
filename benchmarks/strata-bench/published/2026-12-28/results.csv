@@ -1,0 +1,31 @@
+model,label,metric,description,value,unit,detail
+2bit-live,"2-bit, live engine (v0.2.42g)",gen,"Generation (tok/s, client)",284.10391972914744,tok/s,"median of 24, 200.4-396.0"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",gen,"Generation (tok/s, client)",145.85383450929405,tok/s,"median of 24, 126.5-166.8"
+2bit-live,"2-bit, live engine (v0.2.42g)",gen_engine,"Generation (tok/s, engine log)",274.0960562910767,tok/s,"2 visits, 274.1-274.1"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",gen_engine,"Generation (tok/s, engine log)",145.1515651316509,tok/s,"2 visits, 143.9-146.4"
+2bit-live,"2-bit, live engine (v0.2.42g)",pp512,"Prompt processing, ~512 tokens (tok/s)",2579.4326599035508,tok/s,"median of 6, prompts of 556 tokens"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",pp512,"Prompt processing, ~512 tokens (tok/s)",649.3017435460204,tok/s,"median of 6, prompts of 556 tokens"
+2bit-live,"2-bit, live engine (v0.2.42g)",pp4096,"Prompt processing, ~4,096 tokens (tok/s)",4667.644423839083,tok/s,"median of 6, prompts of 3,769 tokens"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",pp4096,"Prompt processing, ~4,096 tokens (tok/s)",1550.2496039752,tok/s,"median of 6, prompts of 3,769 tokens"
+2bit-live,"2-bit, live engine (v0.2.42g)",pp32768,"Prompt processing, ~32,768 tokens (tok/s)",6448.00690868845,tok/s,"median of 6, prompts of 31,181 tokens"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",pp32768,"Prompt processing, ~32,768 tokens (tok/s)",2850.6179115096584,tok/s,"median of 6, prompts of 31,181 tokens"
+2bit-live,"2-bit, live engine (v0.2.42g)",ttft32768,"Time to first token, ~32,768-token prompt (s)",4.835760044166818,s,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",ttft32768,"Time to first token, ~32,768-token prompt (s)",10.938330227392726,s,
+2bit-live,"2-bit, live engine (v0.2.42g)",ttft,"Time to first token, short prompt (ms)",92.57592703215778,ms,median of 6
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",ttft,"Time to first token, short prompt (ms)",191.5271650068462,ms,median of 6
+2bit-live,"2-bit, live engine (v0.2.42g)",vram_loaded_gib,"VRAM used, model loaded (GiB)",15.861595153808594,GiB,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",vram_loaded_gib,"VRAM used, model loaded (GiB)",15.759525299072266,GiB,
+2bit-live,"2-bit, live engine (v0.2.42g)",vram_peak_gib,VRAM peak during the tests (GiB),15.862251281738281,GiB,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",vram_peak_gib,VRAM peak during the tests (GiB),15.831180572509766,GiB,
+2bit-live,"2-bit, live engine (v0.2.42g)",gen_power_avg_w,Board power while generating (W),297.0128205128205,W,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",gen_power_avg_w,Board power while generating (W),238.22121547187584,W,
+2bit-live,"2-bit, live engine (v0.2.42g)",tok_per_j,Generation per watt (tok/s per W),0.9565375637274356,tok/J,
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",tok_per_j,Generation per watt (tok/s per W),0.6122621539831469,tok/J,
+2bit-live,"2-bit, live engine (v0.2.42g)",ppl,Wikitext-2 perplexity (lower is better),7.0733,,"± 0.047, ctx 512, chunks all"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",ppl,Wikitext-2 perplexity (lower is better),7.1902,,"± 0.049, ctx 512, chunks all"
+2bit-live,"2-bit, live engine (v0.2.42g)",humaneval,HumanEval pass@1 (%),92.6829268292683,%,152/164
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",humaneval,HumanEval pass@1 (%),93.29268292682927,%,153/164
+2bit-live,"2-bit, live engine (v0.2.42g)",gsm8k,GSM8K accuracy (%),97.2,%,243/250
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",gsm8k,GSM8K accuracy (%),97.6,%,244/250
+2bit-live,"2-bit, live engine (v0.2.42g)",contest,Autumn 2026 contest problems solved (%),57.4468085106383,%,"27/47 in 180 min, 16 cut short"
+3bit-ours,"3-bit, our engine (v0.2.42q3s, safe switches)",contest,Autumn 2026 contest problems solved (%),57.4468085106383,%,"27/47 in 307 min, 13 cut short"

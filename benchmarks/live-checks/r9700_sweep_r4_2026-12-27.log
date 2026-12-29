@@ -1,0 +1,10 @@
+base_1 replies 8 tokens 6656 ms 23171 tok/s 287.3 text fbbbb2330b08
+moeh_hc_1 replies 8 tokens 6590 ms 22513 tok/s 292.7 text 4fa4dc588a39
+moeh_hc_2 replies 8 tokens 6602 ms 22687 tok/s 291.0 text 841a311379a0
+base_2 replies 8 tokens 6657 ms 23234 tok/s 286.5 text d9fdab4d347a
+moeh_only_1 replies 8 tokens 6590 ms 22514 tok/s 292.7 text 4fa4dc588a39
+moeh_hc_gd replies 8 tokens 6590 ms 22541 tok/s 292.4 text 4fa4dc588a39
+moeh_hc_gp replies 8 tokens 6590 ms 22500 tok/s 292.9 text 4fa4dc588a39
+moeh_wmma replies 8 tokens 6247 ms 22265 tok/s 280.6 text 83b39901e85c
+base_3 replies 8 tokens 6657 ms 23260 tok/s 286.2 text a2e8e427e69b
+=== ROUND 4 DONE ===

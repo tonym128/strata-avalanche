@@ -1,0 +1,16 @@
+2026-12-25 08:52:58 clean: stage dvquick: waiting for an idle CPU and 10m without chat
+2026-12-25 08:53:08 clean: stage dvquick: 8 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 08:54:07 OK  DQ_I2M_32k_base_r1                 slots=10240 prefill=   1242 decode= 180.1 acc=0.67 wall=44.9s rc=0
+2026-12-25 08:54:54 OK  DQ_I2M_32k_px96_r1                 slots=10240 prefill=   1256 decode= 190.3 acc=0.67 wall=36.4s rc=0
+2026-12-25 08:55:42 OK  DQ_I2M_32k_px64_r1                 slots=10240 prefill=   1244 decode= 183.6 acc=0.63 wall=36.8s rc=0
+2026-12-25 08:56:29 OK  DQ_I2M_32k_dv44_r1                 slots=10240 prefill=   1242 decode= 193.0 acc=0.66 wall=36.7s rc=0
+2026-12-25 08:57:22 OK  DQ_I2M_32k_dv44_r2                 slots=10240 prefill=   1252 decode= 192.8 acc=0.66 wall=42.6s rc=0
+2026-12-25 08:58:20 OK  DQ_I2M_32k_px64_r2                 slots=10240 prefill=   1255 decode= 186.2 acc=0.63 wall=47.5s rc=0
+2026-12-25 08:59:15 OK  DQ_I2M_32k_px96_r2                 slots=10240 prefill=   1255 decode= 182.6 acc=0.66 wall=44.4s rc=0
+2026-12-25 09:00:11 OK  DQ_I2M_32k_base_r2                 slots=10240 prefill=   1254 decode= 182.2 acc=0.67 wall=45.2s rc=0
+2026-12-25 09:00:11 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 09:00:14 clean: window complete; power profile back to power-saver

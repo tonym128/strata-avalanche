@@ -1,0 +1,86 @@
+19:58:06 doc    71.5 s free 233 MiB 
+19:58:10 doc     4.2 s free 233 MiB 
+19:58:13 same    2.9 s free 233 MiB 
+19:58:34 doc    21.3 s free 229 MiB 
+19:58:41 pair    7.3 s free 229 MiB BAD text changed
+19:58:45 same    3.2 s free 229 MiB BAD text changed
+19:58:51 pair    6.2 s free 229 MiB BAD text changed; text changed
+19:58:59 doc     8.5 s free 229 MiB 
+19:59:12 doc    13.0 s free 229 MiB 
+19:59:20 pair    7.3 s free 229 MiB BAD text changed; text changed
+19:59:23 doc     3.6 s free 229 MiB 
+19:59:47 doc    23.7 s free 229 MiB 
+19:59:54 pair    7.4 s free 229 MiB BAD text changed; text changed
+19:59:55 tool    0.6 s free 229 MiB 
+19:59:57 think   2.3 s free 228 MiB 
+19:59:59 think   2.0 s free 228 MiB 
+20:00:13 doc    14.0 s free 228 MiB 
+20:00:17 same    3.5 s free 228 MiB BAD text changed
+20:00:37 doc    20.8 s free 228 MiB 
+20:00:42 same    4.8 s free 228 MiB BAD text changed
+20:00:51 doc     8.7 s free 228 MiB 
+20:00:59 doc     8.2 s free 228 MiB 
+20:01:06 pair    7.0 s free 228 MiB BAD text changed; text changed
+20:01:10 same    3.4 s free 228 MiB 
+20:01:27 doc    17.5 s free 228 MiB 
+20:01:51 doc    24.0 s free 228 MiB 
+20:02:11 doc    20.3 s free 228 MiB 
+20:02:14 think   2.9 s free 228 MiB 
+20:02:18 same    3.9 s free 228 MiB BAD text changed
+20:02:25 pair    6.4 s free 228 MiB BAD text changed; text changed
+20:02:39 doc    14.5 s free 228 MiB 
+20:02:41 doc     1.7 s free 228 MiB 
+20:02:48 pair    6.8 s free 228 MiB BAD text changed; text changed
+20:03:04 doc    16.8 s free 228 MiB 
+20:03:07 think   2.9 s free 228 MiB 
+20:03:11 same    3.7 s free 228 MiB BAD text changed
+20:03:22 doc    11.4 s free 228 MiB 
+20:03:26 same    3.6 s free 228 MiB 
+20:03:33 pair    6.7 s free 228 MiB BAD text changed; text changed
+20:03:33 doc     0.0 s free 228 MiB 
+20:03:46 doc    13.7 s free 228 MiB 
+20:03:50 same    3.2 s free 228 MiB BAD text changed
+20:03:52 same    2.6 s free 228 MiB BAD text changed
+20:03:56 same    3.4 s free 228 MiB BAD text changed
+20:04:02 pair    6.3 s free 228 MiB BAD text changed; text changed
+20:04:02 tool    0.5 s free 228 MiB 
+20:04:08 doc     5.3 s free 228 MiB 
+20:04:11 same    3.6 s free 228 MiB BAD text changed
+20:04:12 tool    0.5 s free 228 MiB 
+20:04:12 tool    0.2 s free 228 MiB 
+20:04:18 pair    6.2 s free 228 MiB BAD text changed; text changed
+20:04:30 doc    11.9 s free 228 MiB 
+20:04:48 doc    17.4 s free 228 MiB 
+20:04:52 same    4.0 s free 228 MiB BAD text changed
+20:04:55 doc     3.4 s free 228 MiB 
+20:04:57 think   2.4 s free 228 MiB 
+20:04:59 think   2.0 s free 228 MiB 
+20:05:03 same    3.5 s free 228 MiB BAD text changed
+20:05:07 same    3.6 s free 228 MiB BAD text changed
+20:05:10 same    3.5 s free 228 MiB BAD text changed
+20:05:16 pair    6.3 s free 228 MiB BAD text changed; text changed
+20:05:19 think   2.4 s free 228 MiB 
+20:05:37 doc    18.5 s free 228 MiB 
+20:05:54 doc    16.7 s free 228 MiB 
+20:05:57 same    3.2 s free 228 MiB BAD text changed
+20:06:00 same    3.2 s free 228 MiB BAD text changed
+20:06:07 pair    6.4 s free 228 MiB BAD text changed; text changed
+20:06:10 same    3.4 s free 228 MiB BAD text changed
+20:06:14 same    3.4 s free 228 MiB BAD text changed
+20:06:17 same    3.5 s free 228 MiB BAD text changed
+20:06:20 same    3.2 s free 228 MiB BAD text changed
+20:06:23 think   2.3 s free 228 MiB 
+20:06:26 same    3.0 s free 228 MiB BAD text changed
+20:06:28 same    2.6 s free 228 MiB BAD text changed
+20:06:29 tool    0.5 s free 228 MiB 
+20:06:29 tool    0.3 s free 228 MiB 
+20:06:31 think   2.2 s free 228 MiB 
+20:06:35 same    3.7 s free 228 MiB BAD text changed
+20:06:38 doc     2.9 s free 228 MiB 
+20:06:41 same    3.5 s free 228 MiB BAD text changed
+20:06:44 same    3.1 s free 228 MiB BAD text changed
+20:06:48 same    3.2 s free 228 MiB BAD text changed
+20:06:50 same    2.8 s free 228 MiB BAD text changed
+20:06:53 doc     3.1 s free 228 MiB 
+20:07:00 doc     6.6 s free 228 MiB 
+SOAK 85 jobs, 38 bad, least free 228 MiB

@@ -1,0 +1,1020 @@
+2026-12-22 23:33:21 stage AB: 58 cases to run (0 already done); waiting for a quiet GPU
+2026-12-22 23:33:21 waiting: engines=['98162 /opt/strata/engine/strata-vision', '98167 /opt/strata/engine/strata'] vram=15.8 GiB avalanche_recent=False
+2026-12-22 23:38:22 waiting: engines=['98162 /opt/strata/engine/strata-vision', '98167 /opt/strata/engine/strata'] vram=15.8 GiB avalanche_recent=False
+2026-12-22 23:43:23 waiting: engines=['98162 /opt/strata/engine/strata-vision', '98167 /opt/strata/engine/strata'] vram=15.8 GiB avalanche_recent=False
+2026-12-22 23:44:53 GPU quiet; stopping the live strata container
+2026-12-22 23:46:45 OK  A_Q3_base_32k                      slots=7483 prefill=   1192 decode=  47.3 acc=0.52 wall=111.0s rc=0
+2026-12-22 23:48:58 OK  A_Q3_base_64k                      slots=7483 prefill=   1172 decode=  67.8 acc=0.71 wall=133.6s rc=0
+2026-12-22 23:52:00 OK  A_Q3_base_128k                     slots=7483 prefill=   1168 decode= 121.2 acc=0.77 wall=181.5s rc=0
+2026-12-22 23:53:51 OK  A_Q4_base_32k                      slots=5370 prefill=   1309 decode= 101.5 acc=0.54 wall=110.8s rc=0
+2026-12-22 23:56:02 OK  A_Q4_base_64k                      slots=5370 prefill=   1387 decode=  99.1 acc=0.48 wall=131.6s rc=0
+2026-12-22 23:58:39 OK  A_Q4_base_128k                     slots=5362 prefill=   1389 decode=  47.9 acc=0.43 wall=157.2s rc=0
+2026-12-23 00:01:29 OK  B_Q3_kv_int8_64k                   slots=7435 prefill=   1325 decode=  32.5 acc=0.72 wall=169.1s rc=0
+2026-12-23 00:04:12 OK  B_Q3_kv_int8_128k                  slots=7435 prefill=   1334 decode= 111.8 acc=0.66 wall=163.4s rc=0
+2026-12-23 00:06:03 OK  B_Q3_kv_q4_0_64k                   slots=7542 prefill=   1268 decode= 127.4 acc=0.78 wall=111.3s rc=0
+2026-12-23 00:08:50 OK  B_Q3_kv_q4_0_128k                  slots=7542 prefill=   1233 decode= 170.7 acc=0.83 wall=166.4s rc=0
+2026-12-23 00:10:40 OK  B_Q3_kvres_20480_64k               slots=7546 prefill=   1234 decode= 120.7 acc=0.73 wall=110.4s rc=0
+2026-12-23 00:13:27 OK  B_Q3_kvres_20480_128k              slots=7546 prefill=   1267 decode= 131.8 acc=0.78 wall=166.6s rc=0
+2026-12-23 00:15:29 OK  B_Q3_kvres_65536_64k               slots=7315 prefill=   1175 decode= 130.4 acc=0.72 wall=122.2s rc=0
+2026-12-23 00:18:20 OK  B_Q3_kvres_65536_128k              slots=7315 prefill=   1241 decode= 125.6 acc=0.79 wall=171.1s rc=0
+2026-12-23 00:20:06 OK  B_Q3_spec_2_64k                    slots=7484 prefill=   1236 decode= 117.5 acc=0.92 wall=105.9s rc=0
+2026-12-23 00:24:22 OK  B_Q3_spec_2_128k                   slots=7484 prefill=    647 decode= 108.1 acc=0.96 wall=256.4s rc=0
+2026-12-23 00:27:38 OK  B_Q3_spec_4_64k                    slots=7482 prefill=    782 decode=  20.8 acc=0.48 wall=195.9s rc=0
+2026-12-23 00:33:49 OK  B_Q3_spec_4_128k                   slots=7482 prefill=    957 decode=   6.0 acc=0.63 wall=370.3s rc=0
+2026-12-23 00:37:30 OK  B_Q3_pcie_0.25_64k                 slots=7498 prefill=    995 decode=  22.1 acc=0.73 wall=220.9s rc=0
+2026-12-23 00:43:44 OK  B_Q3_pcie_0.25_128k                slots=7498 prefill=    669 decode=  28.2 acc=0.75 wall=373.6s rc=0
+2026-12-23 00:46:19 OK  B_Q3_chunk_16k_64k                 slots=7498 prefill=   1165 decode=  73.5 acc=0.69 wall=154.6s rc=0
+2026-12-23 00:50:44 OK  B_Q3_chunk_16k_128k                slots=7498 prefill=    688 decode=  33.7 acc=0.79 wall=265.6s rc=0
+2026-12-23 00:54:27 OK  B_Q3_fewrows_flip_64k              slots=7498 prefill=    594 decode=  28.5 acc=0.75 wall=222.0s rc=0
+2026-12-23 00:59:56 OK  B_Q3_fewrows_flip_128k             slots=7498 prefill=    770 decode=  23.9 acc=0.78 wall=329.4s rc=0
+2026-12-23 01:02:44 OK  B_Q3_plram_flip_64k                slots=7498 prefill=    892 decode=  37.4 acc=0.72 wall=168.3s rc=0
+2026-12-23 01:07:36 OK  B_Q3_plram_flip_128k               slots=7498 prefill=    708 decode=  26.6 acc=0.64 wall=291.8s rc=0
+2026-12-23 01:12:08 OK  B_Q3_reserve_1024_64k              slots=7162 prefill=    706 decode=   8.0 acc=0.75 wall=271.9s rc=0
+2026-12-23 01:16:51 OK  B_Q3_reserve_1024_128k             slots=7162 prefill=   1060 decode=  41.2 acc=0.79 wall=282.4s rc=0
+2026-12-23 01:20:02 OK  B_Q3_reserve_2048_64k              slots=6490 prefill=   1049 decode=  38.5 acc=0.71 wall=191.5s rc=0
+2026-12-23 01:23:59 OK  B_Q3_reserve_2048_128k             slots=6490 prefill=   1146 decode=  91.6 acc=0.85 wall=236.9s rc=0
+2026-12-23 01:26:44 OK  B_Q3_base_repeat_64k               slots=7498 prefill=   1153 decode=  78.7 acc=0.71 wall=164.5s rc=0
+2026-12-23 01:29:39 OK  B_Q3_base_repeat_128k              slots=7498 prefill=   1225 decode=  90.7 acc=0.64 wall=174.9s rc=0
+2026-12-23 01:31:58 OK  B_Q4_kv_int8_64k                   slots=5343 prefill=   1537 decode=  67.6 acc=0.42 wall=139.6s rc=0
+2026-12-23 01:34:36 OK  B_Q4_kv_int8_128k                  slots=5343 prefill=   1622 decode=  66.7 acc=0.47 wall=157.6s rc=0
+2026-12-23 01:36:33 OK  B_Q4_kv_q4_0_64k                   slots=5427 prefill=   1421 decode=  70.4 acc=0.46 wall=117.4s rc=0
+2026-12-23 01:39:13 OK  B_Q4_kv_q4_0_128k                  slots=5427 prefill=   1473 decode=  73.3 acc=0.50 wall=159.2s rc=0
+2026-12-23 01:41:12 OK  B_Q4_kvres_20480_64k               slots=5431 prefill=   1379 decode=  70.8 acc=0.44 wall=119.3s rc=0
+2026-12-23 01:43:55 OK  B_Q4_kvres_20480_128k              slots=5431 prefill=   1464 decode=  69.9 acc=0.51 wall=163.2s rc=0
+2026-12-23 01:45:53 OK  B_Q4_kvres_65536_64k               slots=5251 prefill=   1414 decode=  73.0 acc=0.49 wall=118.2s rc=0
+2026-12-23 01:48:33 OK  B_Q4_kvres_65536_128k              slots=5251 prefill=   1464 decode=  65.8 acc=0.44 wall=159.7s rc=0
+2026-12-23 01:50:30 OK  B_Q4_spec_2_64k                    slots=5383 prefill=   1416 decode=  65.6 acc=0.66 wall=116.7s rc=0
+2026-12-23 01:53:12 OK  B_Q4_spec_2_128k                   slots=5383 prefill=   1428 decode=  64.2 acc=0.68 wall=162.0s rc=0
+2026-12-23 01:55:10 OK  B_Q4_spec_3_64k                    slots=5382 prefill=   1418 decode=  63.3 acc=0.53 wall=117.6s rc=0
+2026-12-23 01:57:49 OK  B_Q4_spec_3_128k                   slots=5382 prefill=   1467 decode=  70.9 acc=0.58 wall=159.7s rc=0
+2026-12-23 01:59:44 OK  B_Q4_pcie_0.25_64k                 slots=5382 prefill=   1415 decode=  75.2 acc=0.49 wall=115.3s rc=0
+2026-12-23 02:02:24 OK  B_Q4_pcie_0.25_128k                slots=5382 prefill=   1466 decode=  65.9 acc=0.43 wall=159.7s rc=0
+2026-12-23 02:04:10 OK  B_Q4_chunk_16k_64k                 slots=5382 prefill=   1450 decode=  70.5 acc=0.46 wall=105.8s rc=0
+2026-12-23 02:06:44 OK  B_Q4_chunk_16k_128k                slots=5382 prefill=   1489 decode=  81.7 acc=0.70 wall=153.7s rc=0
+2026-12-23 02:08:48 OK  B_Q4_fewrows_flip_64k              slots=5382 prefill=   1415 decode=  60.3 acc=0.42 wall=124.3s rc=0
+2026-12-23 02:11:29 OK  B_Q4_fewrows_flip_128k             slots=5382 prefill=   1466 decode=  66.4 acc=0.48 wall=160.8s rc=0
+2026-12-23 02:14:04 OK  B_Q4_plram_flip_64k                slots=5382 prefill=   1479 decode=  64.0 acc=0.40 wall=155.3s rc=0
+2026-12-23 02:17:13 OK  B_Q4_plram_flip_128k               slots=5382 prefill=   1490 decode=  70.0 acc=0.48 wall=188.9s rc=0
+2026-12-23 02:19:26 OK  B_Q4_reserve_512_64k               slots=5638 prefill=   1370 decode=  74.1 acc=0.46 wall=132.9s rc=0
+2026-12-23 02:22:25 OK  B_Q4_reserve_512_128k              slots=5638 prefill=   1411 decode=  65.7 acc=0.46 wall=179.2s rc=0
+2026-12-23 02:24:32 OK  B_Q4_reserve_2048_64k              slots=4866 prefill=   1413 decode=  66.2 acc=0.46 wall=126.8s rc=0
+2026-12-23 02:27:16 OK  B_Q4_reserve_2048_128k             slots=4866 prefill=   1415 decode=  68.4 acc=0.47 wall=163.9s rc=0
+2026-12-23 02:29:15 OK  B_Q4_base_repeat_64k               slots=5382 prefill=   1419 decode=  67.4 acc=0.42 wall=119.1s rc=0
+2026-12-23 02:31:56 OK  B_Q4_base_repeat_128k              slots=5382 prefill=   1461 decode=  68.3 acc=0.48 wall=160.7s rc=0
+2026-12-23 02:31:56 starting the live strata container again
+2026-12-23 02:31:58 done
+2026-12-23 02:32:24 watchdog: matrix script (pid 153888) is gone; container already running
+2026-12-23 11:21:20 window: preflight ok: 12/12 cases to run (58 labels already done); container_running=True
+2026-12-23 11:21:20 window: stopping the live strata container
+2026-12-23 11:21:24 window: GPU free; running 12 confirmation cases, then the trace
+2026-12-23 11:24:49 OK  C_Q3_base128_r1                    slots=7472 prefill=   1108 decode= 100.4 acc=0.78 wall=205.4s rc=0
+2026-12-23 11:27:48 OK  C_Q3_base128_r2                    slots=7481 prefill=   1238 decode= 129.1 acc=0.77 wall=179.0s rc=0
+2026-12-23 11:30:26 OK  C_Q3_base128_r3                    slots=7481 prefill=   1250 decode= 117.8 acc=0.76 wall=158.4s rc=0
+2026-12-23 11:33:07 OK  C_Q3_kvq4_128_r1                   slots=7541 prefill=   1210 decode= 126.2 acc=0.78 wall=160.3s rc=0
+2026-12-23 11:35:59 OK  C_Q3_kvq4_128_r2                   slots=7541 prefill=   1225 decode= 128.2 acc=0.78 wall=171.9s rc=0
+2026-12-23 11:38:36 OK  C_Q3_kvq4_128_r3                   slots=7541 prefill=   1264 decode= 122.4 acc=0.78 wall=157.1s rc=0
+2026-12-23 11:40:24 OK  C_Q3_base64_r1                     slots=7481 prefill=   1255 decode= 127.1 acc=0.72 wall=108.2s rc=0
+2026-12-23 11:42:11 OK  C_Q3_base64_r2                     slots=7481 prefill=   1259 decode= 125.3 acc=0.72 wall=106.9s rc=0
+2026-12-23 11:44:03 OK  C_Q3_base64_r3                     slots=7481 prefill=   1167 decode= 125.6 acc=0.71 wall=112.4s rc=0
+2026-12-23 11:46:04 OK  C_Q3_kvres64_r1                    slots=7312 prefill=   1261 decode=  75.1 acc=0.73 wall=120.6s rc=0
+2026-12-23 11:47:55 OK  C_Q3_kvres64_r2                    slots=7312 prefill=   1144 decode= 139.4 acc=0.69 wall=111.5s rc=0
+2026-12-23 11:49:53 OK  C_Q3_kvres64_r3                    slots=7312 prefill=   1242 decode= 114.2 acc=0.72 wall=117.5s rc=0
+2026-12-23 11:49:53 window: trace attempt csv: rocprofv3 --kernel-trace --memory-copy-trace --output-format csv -d /home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/trace/csv -- <A_Q3_base_128k engine command>
+2026-12-23 11:52:37 window: trace attempt csv: rc=0 wall=164.4s engine_output=577428 chars output_files=2 (221.3 MiB)
+2026-12-23 11:52:38 window: trace output trace/csv/cachiest/1573096_kernel_trace.csv: 216.3 MiB, 627570 lines
+2026-12-23 11:52:38 window: trace output trace/csv/cachiest/1573096_memory_copy_trace.csv: 5.0 MiB, 50994 lines
+2026-12-23 11:52:38 window: traced engine self-report: speculation              197 rounds of 5, drafts accepted 317 of 403 (0.787), 2.61 tokens per round
+2026-12-23 11:52:38 window: traced engine self-report: io path                  file reads: page cache held 24739.9 MB, not 1017.5 MB (mincore at the read); io prefetch on: 0 read ahead, 0 used, 0 unused, 0 skipped (cached), 0 dropped; pread 1030.8 MB in 2061 calls (37.06 ms
+2026-12-23 11:52:38 window: starting the live strata container again
+2026-12-23 11:52:39 window: window complete
+2026-12-23 11:52:50 window: watchdog: window script (pid 1525044) is gone; container already running
+2026-12-23 13:18:32 flags: preflight ok: 24 runs to go; container_running=True
+2026-12-23 13:18:32 flags: stopping the live strata container
+2026-12-23 13:18:37 flags: GPU free; running 24 A/B runs
+2026-12-23 13:21:38 OK  F_Q3_128k_base_r1                  slots=7482 prefill=   1247 decode= 124.8 acc=0.78 wall=180.6s rc=0
+2026-12-23 13:24:34 OK  F_Q3_128k_mk_r1                    slots=7473 prefill=   1252 decode= 130.1 acc=0.79 wall=176.1s rc=0
+2026-12-23 13:27:29 OK  F_Q3_128k_qf_r1                    slots=7482 prefill=   1255 decode= 122.1 acc=0.78 wall=175.5s rc=0
+2026-12-23 13:31:01 OK  F_Q3_128k_lf_r1                    slots=7482 prefill=    845 decode= 126.5 acc=0.78 wall=211.5s rc=0
+2026-12-23 13:33:49 OK  F_Q3_128k_oc_r1                    slots=7473 prefill=   1265 decode= 119.1 acc=0.78 wall=168.4s rc=0
+2026-12-23 13:33:49 flags: starting the live strata container again
+2026-12-23 13:33:50 flags: window complete
+2026-12-23 13:34:03 flags: watchdog: window script (pid 1657842) is gone; container already running
+2026-12-23 14:45:25 flags: preflight ok: 19 runs to go; container_running=True
+2026-12-23 14:45:25 flags: stopping the live strata container
+2026-12-23 14:45:28 flags: GPU free; running 19 A/B runs
+2026-12-23 14:48:37 OK  F_Q3_128k_nowin_r1                 slots=7482 prefill=   1263 decode= 114.6 acc=0.79 wall=189.3s rc=0
+2026-12-23 14:51:21 OK  F_Q3_128k_base_r2                  slots=7482 prefill=   1233 decode= 115.2 acc=0.80 wall=163.8s rc=0
+2026-12-23 14:54:10 OK  F_Q3_128k_qf_r2                    slots=7482 prefill=   1234 decode= 127.3 acc=0.80 wall=169.5s rc=0
+2026-12-23 14:56:49 OK  F_Q3_128k_lf_r2                    slots=7482 prefill=   1239 decode= 130.4 acc=0.80 wall=158.8s rc=0
+2026-12-23 14:59:53 OK  F_Q3_128k_oc_r2                    slots=7482 prefill=   1103 decode= 123.8 acc=0.78 wall=183.7s rc=0
+2026-12-23 15:02:42 OK  F_Q3_128k_nowin_r2                 slots=7482 prefill=   1231 decode= 110.5 acc=0.80 wall=168.9s rc=0
+2026-12-23 15:05:46 OK  F_Q3_128k_mk_r2                    slots=7482 prefill=   1197 decode=  27.8 acc=0.71 wall=183.8s rc=0
+2026-12-23 15:08:39 OK  F_Q3_128k_base_r3                  slots=7482 prefill=   1266 decode= 123.0 acc=0.80 wall=173.1s rc=0
+2026-12-23 15:11:23 OK  F_Q3_128k_lf_r3                    slots=7482 prefill=   1224 decode= 113.5 acc=0.80 wall=164.1s rc=0
+2026-12-23 15:14:09 OK  F_Q3_128k_oc_r3                    slots=7482 prefill=   1180 decode= 138.6 acc=0.76 wall=166.7s rc=0
+2026-12-23 15:16:57 OK  F_Q3_128k_nowin_r3                 slots=7482 prefill=   1266 decode= 105.8 acc=0.80 wall=167.4s rc=0
+2026-12-23 15:20:12 OK  F_Q3_128k_mk_r3                    slots=7482 prefill=   1196 decode=  21.0 acc=0.72 wall=194.9s rc=0
+2026-12-23 15:23:00 OK  F_Q3_128k_qf_r3                    slots=7482 prefill=   1251 decode= 129.8 acc=0.79 wall=168.1s rc=0
+2026-12-23 15:25:50 OK  F_Q3_128k_base_r4                  slots=7482 prefill=   1242 decode=  81.7 acc=0.78 wall=169.8s rc=0
+2026-12-23 15:28:55 OK  F_Q3_128k_oc_r4                    slots=7482 prefill=   1160 decode=  54.2 acc=0.73 wall=185.2s rc=0
+2026-12-23 15:32:05 OK  F_Q3_128k_nowin_r4                 slots=7482 prefill=   1213 decode= 120.7 acc=0.80 wall=190.4s rc=0
+2026-12-23 15:34:59 OK  F_Q3_128k_mk_r4                    slots=7482 prefill=   1252 decode= 134.6 acc=0.79 wall=173.5s rc=0
+2026-12-23 15:37:41 OK  F_Q3_128k_qf_r4                    slots=7482 prefill=   1240 decode= 128.1 acc=0.80 wall=161.7s rc=0
+2026-12-23 15:40:21 OK  F_Q3_128k_lf_r4                    slots=7473 prefill=   1229 decode= 121.1 acc=0.80 wall=160.8s rc=0
+2026-12-23 15:40:21 flags: starting the live strata container again
+2026-12-23 15:40:22 flags: window complete
+2026-12-23 15:40:25 flags: watchdog: window script (pid 1717541) is gone; container already running
+2026-12-23 17:43:22 probe: preflight ok: 6 runs to go; container_running=True
+2026-12-23 17:43:22 probe: stopping the live strata container
+2026-12-23 17:43:25 probe: GPU free; running 6 grid-probe runs
+2026-12-23 17:46:30 OK  P_Q3_128k_base_r1                  slots=7483 prefill=   1213 decode=  66.3 acc=0.71 wall=185.1s rc=0
+2026-12-23 17:49:27 OK  P_Q3_128k_mkdef_r1                 slots=7483 prefill=   1236 decode=  59.5 acc=0.76 wall=177.0s rc=0
+2026-12-23 17:52:09 OK  P_Q3_128k_mkdef_r2                 slots=7483 prefill=   1229 decode=  66.5 acc=0.74 wall=162.1s rc=0
+2026-12-23 17:55:05 OK  P_Q3_128k_mk48_r1                  slots=7483 prefill=   1148 decode=  70.0 acc=0.78 wall=175.9s rc=0
+2026-12-23 17:58:00 OK  P_Q3_128k_mk32_r1                  slots=7483 prefill=   1241 decode=  89.5 acc=0.78 wall=175.1s rc=0
+2026-12-23 18:00:38 OK  P_Q3_128k_mk16_r1                  slots=7483 prefill=   1247 decode= 121.5 acc=0.77 wall=157.9s rc=0
+2026-12-23 18:00:38 probe: starting the live strata container again
+2026-12-23 18:00:39 probe: window complete
+2026-12-23 18:00:53 flags: watchdog: window script (pid 1862784) is gone; container already running
+2026-12-23 22:31:28 followup: preflight ok: 8 runs to go; container_running=True
+2026-12-23 22:31:28 followup: stopping the live strata container
+2026-12-23 22:31:30 followup: GPU free; running the CU probe, then 8 follow-up runs
+2026-12-23 22:31:30 followup: CU probe: probe: multiProcessorCount=32 maxThreadsPerMP=2048 clockRate_kHz=2460000 mem_GiB=15.9
+2026-12-23 22:35:17 OK  FU_Q3_128k_base_r1                 slots=7483 prefill=    960 decode=  97.3 acc=0.79 wall=227.0s rc=0
+2026-12-23 22:39:08 OK  FU_Q3_128k_mk32_r1                 slots=7483 prefill=   1132 decode= 123.5 acc=0.71 wall=230.7s rc=0
+2026-12-23 22:42:49 OK  FU_Q3_128k_mk16_r1                 slots=7483 prefill=   1064 decode=  49.5 acc=0.70 wall=221.2s rc=0
+2026-12-23 22:46:27 OK  FU_Q3_128k_qf_r1                   slots=7483 prefill=   1217 decode= 134.0 acc=0.78 wall=217.7s rc=0
+2026-12-23 22:51:12 OK  FU_Q3_128k_mk32_r2                 slots=7483 prefill=    653 decode= 127.1 acc=0.76 wall=285.7s rc=0
+2026-12-23 22:54:46 OK  FU_Q3_128k_mk16_r2                 slots=7483 prefill=   1247 decode= 115.1 acc=0.78 wall=213.7s rc=0
+2026-12-23 22:57:45 OK  FU_Q3_128k_mk32qf_r1               slots=7483 prefill=   1110 decode= 121.7 acc=0.78 wall=179.5s rc=0
+2026-12-23 23:00:31 FAIL FU_Q3_128k_mk16qf_r1               slots=7474 prefill=      0 decode=   0.0 acc=0.00 wall=165.8s rc=-15
+2026-12-23 23:00:31 followup: starting the live strata container again
+2026-12-23 23:00:32 followup: window complete
+2026-12-23 23:00:58 flags: watchdog: window script (pid 2073328) is gone; container already running
+2026-12-24 09:40:11 clean: waiting for an idle CPU: 1.56 cores used by {'python3': 1.02, 'clang': 0.2, 'opencode': 0.1}
+2026-12-24 09:40:38 clean: stage quant: waiting for an idle CPU and 10m without chat
+2026-12-24 22:59:31 clean: stage quant: waiting for an idle CPU and 10m without chat
+2026-12-24 23:29:17 clean: stage low: waiting for an idle CPU and 10m without chat
+2026-12-24 23:29:28 clean: stage low: 16 runs; stopping the live strata container
+2026-12-24 23:33:08 OK  L_Q3_128k_base_r1                  slots=7498 prefill=   1228 decode= 137.5 acc=0.76 wall=205.0s rc=0
+2026-12-24 23:36:10 OK  L_I2S_128k_base_r1                 slots=10240 prefill=   1274 decode= 160.2 acc=0.80 wall=171.9s rc=0
+2026-12-24 23:36:21 FAIL L_I2XS_128k_base_r1                slots=- prefill=      0 decode=   0.0 acc=0.00 wall=0.2s rc=1
+2026-12-24 23:39:51 OK  L_Q4_128k_base_r1                  slots=5379 prefill=   1421 decode=  94.7 acc=0.42 wall=199.3s rc=0
+2026-12-24 23:43:08 OK  L_Q4_128k_base_r2                  slots=5379 prefill=   1489 decode=  94.4 acc=0.42 wall=186.3s rc=0
+2026-12-24 23:43:19 FAIL L_I2XS_128k_base_r2                slots=- prefill=      0 decode=   0.0 acc=0.00 wall=0.5s rc=1
+2026-12-24 23:46:35 OK  L_I2S_128k_base_r2                 slots=10240 prefill=   1266 decode= 162.3 acc=0.80 wall=185.5s rc=0
+2026-12-24 23:49:39 OK  L_Q3_128k_base_r2                  slots=7498 prefill=   1267 decode= 139.3 acc=0.76 wall=173.3s rc=0
+2026-12-24 23:52:28 OK  L_Q3_128k_base_r3                  slots=7498 prefill=   1270 decode= 139.8 acc=0.76 wall=157.5s rc=0
+2026-12-24 23:55:16 OK  L_I2S_128k_base_r3                 slots=10240 prefill=   1274 decode= 160.5 acc=0.79 wall=157.3s rc=0
+2026-12-24 23:55:26 FAIL L_I2XS_128k_base_r3                slots=- prefill=      0 decode=   0.0 acc=0.00 wall=0.2s rc=1
+2026-12-24 23:58:36 OK  L_Q4_128k_base_r3                  slots=5379 prefill=   1442 decode=  98.3 acc=0.42 wall=179.1s rc=0
+2026-12-25 00:01:54 OK  L_Q4_128k_base_r4                  slots=5379 prefill=   1488 decode=  80.8 acc=0.42 wall=186.0s rc=0
+2026-12-25 00:02:05 FAIL L_I2XS_128k_base_r4                slots=- prefill=      0 decode=   0.0 acc=0.00 wall=0.2s rc=1
+2026-12-25 00:04:56 OK  L_I2S_128k_base_r4                 slots=10240 prefill=   1277 decode= 162.1 acc=0.80 wall=160.2s rc=0
+2026-12-25 00:08:05 OK  L_Q3_128k_base_r4                  slots=7498 prefill=   1234 decode= 140.9 acc=0.71 wall=178.1s rc=0
+2026-12-25 00:08:05 clean: starting the live strata container again
+2026-12-25 00:08:07 clean: window complete; power profile back to power-saver
+2026-12-25 00:08:08 clean: stage quality: waiting for an idle CPU and 10m without chat
+2026-12-25 00:08:29 flags: watchdog: window script (pid 3628275) is gone; container already running
+2026-12-25 00:18:27 clean: stage quality: 4 runs; stopping the live strata container
+2026-12-25 00:21:04 quality Q4: rc=0 in 154 s
+2026-12-25 00:23:39 quality Q3: rc=0 in 156 s
+2026-12-25 00:26:05 quality I2S: rc=0 in 145 s
+2026-12-25 00:26:05 quality I2XS: rc=1 in 0 s
+2026-12-25 00:26:05 clean: starting the live strata container again
+2026-12-25 00:26:08 clean: window complete; power profile back to power-saver
+2026-12-25 00:26:27 flags: watchdog: window script (pid 3647414) is gone; container already running
+2026-12-25 00:43:25 clean: stage scan: waiting for an idle CPU and 10m without chat
+2026-12-25 00:43:36 clean: stage scan: 6 runs; stopping the live strata container
+2026-12-25 00:46:27 quality I2M: rc=0 in 160 s
+2026-12-25 00:48:41 quality X0: rc=0 in 133 s
+2026-12-25 00:50:50 quality X8: rc=0 in 130 s
+2026-12-25 00:53:04 quality X16: rc=0 in 133 s
+2026-12-25 00:55:09 quality X24: rc=0 in 125 s
+2026-12-25 00:57:15 quality X32: rc=0 in 126 s
+2026-12-25 00:57:15 clean: starting the live strata container again
+2026-12-25 00:57:17 clean: window complete; power profile back to power-saver
+2026-12-25 00:57:25 clean: stage tune: waiting for an idle CPU and 10m without chat
+2026-12-25 00:57:36 flags: watchdog: window script (pid 3660199) is gone; container already running
+2026-12-25 01:07:35 clean: stage tune: 30 runs; stopping the live strata container
+2026-12-25 01:09:17 OK  T_I2S_32k_code_base_r1             slots=10240 prefill=   1056 decode= 146.0 acc=0.74 wall=88.7s rc=0
+2026-12-25 01:09:28 waiting for an idle CPU: 5.95 cores used by {'python3': 5.18, 'firefox': 0.39, 'Isolated Web Co': 0.09}
+2026-12-25 01:09:58 waiting for an idle CPU: 5.53 cores used by {'python3': 4.7, 'awnes': 0.36, 'firefox': 0.16}
+2026-12-25 01:10:29 waiting for an idle CPU: 6.38 cores used by {'python3': 5.93, 'firefox': 0.13, 'Isolated Web Co': 0.09}
+2026-12-25 01:10:59 waiting for an idle CPU: 2.56 cores used by {'python3': 2.29, 'firefox': 0.08, 'Isolated Web Co': 0.04}
+2026-12-25 01:11:30 waiting for an idle CPU: 7.22 cores used by {'python3': 6.9, 'firefox': 0.09, 'kwin_wayland': 0.05}
+2026-12-25 01:12:00 waiting for an idle CPU: 2.55 cores used by {'python3': 1.65, 'clang': 0.46, 'firefox': 0.11}
+2026-12-25 01:12:31 waiting for an idle CPU: 7.59 cores used by {'xemu': 3.69, 'chromium': 2.21, 'python3': 0.99}
+2026-12-25 01:13:01 waiting for an idle CPU: 4.78 cores used by {'xemu': 3.92, 'python3': 0.17, 'firefox': 0.15}
+2026-12-25 01:13:32 waiting for an idle CPU: 5.43 cores used by {'xemu': 3.91, 'python3': 0.9, 'cc1plus': 0.12}
+2026-12-25 01:14:02 waiting for an idle CPU: 5.97 cores used by {'xemu': 3.92, 'python3': 1.63, 'firefox': 0.08}
+2026-12-25 01:14:33 CPU still busy after 5 min: 7.84 cores, {'python3': 3.84, 'xemu': 3.58, 'firefox': 0.08}
+2026-12-25 01:15:56 OK  T_I2S_32k_code_spec2_r1            slots=10240 prefill=   1198 decode= 125.7 acc=0.83 wall=82.9s rc=0
+2026-12-25 01:16:06 waiting for an idle CPU: 6.71 cores used by {'xemu': 3.92, 'python3': 2.19, 'opencode': 0.19}
+2026-12-25 01:16:37 waiting for an idle CPU: 9.0 cores used by {'python3': 5.62, 'xemu': 3.05, 'pico8': 0.11}
+2026-12-25 01:17:07 waiting for an idle CPU: 5.3 cores used by {'xemu': 3.94, 'python3': 1.0, 'pico8': 0.08}
+2026-12-25 01:17:38 waiting for an idle CPU: 5.54 cores used by {'xemu': 3.93, 'python3': 1.0, 'firefox': 0.15}
+2026-12-25 01:18:08 waiting for an idle CPU: 4.7 cores used by {'xemu': 3.93, 'Isolated Web Co': 0.17, 'firefox': 0.14}
+2026-12-25 01:18:39 waiting for an idle CPU: 5.37 cores used by {'xemu': 3.93, 'python3': 0.6, 'Isolated Web Co': 0.33}
+2026-12-25 01:19:09 waiting for an idle CPU: 4.55 cores used by {'xemu': 3.93, 'python3': 0.19, 'firefox': 0.1}
+2026-12-25 01:19:40 waiting for an idle CPU: 5.15 cores used by {'xemu': 3.94, 'python3': 0.98, 'pico8': 0.09}
+2026-12-25 01:20:10 waiting for an idle CPU: 8.79 cores used by {'python3': 5.08, 'xemu': 3.44, 'pico8': 0.11}
+2026-12-25 01:20:41 waiting for an idle CPU: 5.21 cores used by {'xemu': 3.94, 'python3': 1.0, 'pico8': 0.08}
+2026-12-25 01:21:11 CPU still busy after 5 min: 7.32 cores, {'xemu': 3.52, 'python3': 3.38, 'cc1plus': 0.12}
+2026-12-25 01:22:32 OK  T_I2S_32k_code_spec4_r1            slots=10240 prefill=   1177 decode= 156.3 acc=0.65 wall=81.3s rc=0
+2026-12-25 01:22:43 waiting for an idle CPU: 7.2 cores used by {'python3': 7.06, 'pico8': 0.06, 'claude': 0.03}
+2026-12-25 01:23:14 waiting for an idle CPU: 8.88 cores used by {'python3': 8.72, 'pico8': 0.07, '2.1.357': 0.03}
+2026-12-25 01:23:44 waiting for an idle CPU: 5.22 cores used by {'python3': 5.08, 'pico8': 0.05, 'claude': 0.03}
+2026-12-25 01:25:18 OK  T_I2S_32k_code_lookup12_r1         slots=10240 prefill=   1232 decode= 158.6 acc=0.72 wall=63.3s rc=0
+2026-12-25 01:25:18 clean: abort marker seen; stopping here
+2026-12-25 01:25:18 clean: starting the live strata container again
+2026-12-25 01:25:20 clean: window complete; power profile back to power-saver
+2026-12-25 01:25:32 clean: stage code: waiting for 10m without chat
+2026-12-25 01:25:33 clean: stage code: 3 runs; stopping the live strata container
+2026-12-25 01:25:35 flags: watchdog: restarting the container
+2026-12-25 01:32:31 code_eval I2S: direct 150/164, think 39/41
+2026-12-25 01:42:50 code_eval Q3: direct 153/164, think 39/41
+2026-12-25 01:49:59 code_eval I2M: direct 152/164, think 39/41
+2026-12-25 01:49:59 clean: starting the live strata container again
+2026-12-25 01:50:01 clean: window complete; power profile back to power-saver
+2026-12-25 01:50:03 flags: watchdog: window script (pid 3695972) is gone; container already running
+2026-12-25 01:50:24 code_eval Q3: direct 154/164, think 39/41
+2026-12-25 01:50:27 code_eval I2S: direct 151/164, think 39/41
+2026-12-25 01:50:30 code_eval I2M: direct 154/164, think 39/41
+2026-12-25 01:50:30 clean: stage fit: waiting for an idle CPU and 10m without chat
+2026-12-25 01:51:11 clean: stage fit: 6 runs; stopping the live strata container
+2026-12-25 01:53:22 OK  F2_I2M_128k_base_r1                slots=10171 prefill=   1262 decode= 117.9 acc=0.61 wall=116.6s rc=0
+2026-12-25 01:53:32 waiting for an idle CPU: 10.5 cores used by {'xemu': 9.92, 'Xvfb': 0.23, 'ffmpeg': 0.23}
+2026-12-25 01:54:03 waiting for an idle CPU: 6.48 cores used by {'xemu': 6.15, 'Xvfb': 0.09, 'ffmpeg': 0.05}
+2026-12-25 01:54:33 waiting for an idle CPU: 8.39 cores used by {'xemu': 7.92, 'ffmpeg': 0.2, 'Xvfb': 0.18}
+2026-12-25 01:55:04 waiting for an idle CPU: 5.21 cores used by {'xemu': 4.95, 'Xvfb': 0.08, 'ffmpeg': 0.05}
+2026-12-25 01:55:34 waiting for an idle CPU: 5.54 cores used by {'xemu': 5.3, 'Xvfb': 0.1, 'ffmpeg': 0.09}
+2026-12-25 01:56:05 waiting for an idle CPU: 3.34 cores used by {'xemu': 3.2, 'Xvfb': 0.05, 'ffmpeg': 0.02}
+2026-12-25 01:56:35 waiting for an idle CPU: 2.75 cores used by {'xemu': 2.67, 'Xvfb': 0.03, 'ffmpeg': 0.01}
+2026-12-25 01:57:06 waiting for an idle CPU: 2.8 cores used by {'xemu': 2.67, 'agy': 0.05, 'Xvfb': 0.03}
+2026-12-25 01:57:36 waiting for an idle CPU: 2.74 cores used by {'xemu': 2.67, 'Xvfb': 0.03, 'ffmpeg': 0.01}
+2026-12-25 01:58:07 waiting for an idle CPU: 2.75 cores used by {'xemu': 2.68, 'Xvfb': 0.03, 'ffmpeg': 0.01}
+2026-12-25 01:58:37 CPU still busy after 5 min: 2.81 cores, {'xemu': 2.69, 'forge': 0.04, 'Xvfb': 0.03}
+2026-12-25 02:00:33 OK  F2_I2M_128k_res256_r1              slots=10240 prefill=   1279 decode= 131.5 acc=0.56 wall=115.6s rc=0
+2026-12-25 02:00:44 waiting for an idle CPU: 2.77 cores used by {'xemu': 2.69, 'Xvfb': 0.03, 'ffmpeg': 0.01}
+2026-12-25 02:01:14 waiting for an idle CPU: 2.74 cores used by {'xemu': 2.67, 'Xvfb': 0.03, 'ffmpeg': 0.01}
+2026-12-25 02:01:45 waiting for an idle CPU: 2.74 cores used by {'xemu': 2.67, 'Xvfb': 0.03, 'ffmpeg': 0.01}
+2026-12-25 02:02:15 waiting for an idle CPU: 2.81 cores used by {'xemu': 2.68, 'agy': 0.05, 'Xvfb': 0.03}
+2026-12-25 02:02:46 waiting for an idle CPU: 2.77 cores used by {'xemu': 2.67, 'Xvfb': 0.03, 'dashd': 0.02}
+2026-12-25 02:03:16 waiting for an idle CPU: 1.65 cores used by {'xemu': 1.07, 'python3': 0.49, 'dashd': 0.02}
+2026-12-25 02:03:47 waiting for an idle CPU: 5.56 cores used by {'xemu': 5.31, 'ffmpeg': 0.11, 'Xvfb': 0.1}
+2026-12-25 02:04:17 waiting for an idle CPU: 5.6 cores used by {'xemu': 5.3, 'ffmpeg': 0.16, 'Xvfb': 0.1}
+2026-12-25 02:04:48 waiting for an idle CPU: 5.59 cores used by {'xemu': 5.32, 'ffmpeg': 0.11, 'Xvfb': 0.1}
+2026-12-25 02:05:18 waiting for an idle CPU: 5.59 cores used by {'xemu': 5.3, 'ffmpeg': 0.16, 'Xvfb': 0.1}
+2026-12-25 02:05:49 CPU still busy after 5 min: 2.78 cores, {'xemu': 2.67, 'ffmpeg': 0.05, 'Xvfb': 0.03}
+2026-12-25 02:07:43 OK  F2_I2M_128k_res256_r2              slots=10240 prefill=   1280 decode= 131.7 acc=0.56 wall=114.4s rc=0
+2026-12-25 02:09:48 OK  F2_I2M_128k_base_r2                slots=10171 prefill=   1278 decode= 128.5 acc=0.60 wall=114.2s rc=0
+2026-12-25 02:11:53 OK  F2_I2M_128k_base_r3                slots=10171 prefill=   1271 decode= 128.2 acc=0.61 wall=114.6s rc=0
+2026-12-25 02:13:58 OK  F2_I2M_128k_res256_r3              slots=10240 prefill=   1276 decode= 131.7 acc=0.56 wall=114.0s rc=0
+2026-12-25 02:13:58 clean: starting the live strata container again
+2026-12-25 02:14:01 clean: window complete; power profile back to power-saver
+2026-12-25 02:14:11 flags: watchdog: window script (pid 3737375) is gone; container already running
+2026-12-25 02:15:08 clean: stage agent: waiting for 10m without chat
+2026-12-25 02:15:08 clean: stage agent: 3 runs; stopping the live strata container
+2026-12-25 02:24:14 agent_eval I2M: solved 20/20, bugs fixed 60/60
+2026-12-25 02:33:57 agent_eval Q3: solved 19/20, bugs fixed 57/60
+2026-12-25 02:42:38 agent_eval I2S: solved 20/20, bugs fixed 60/60
+2026-12-25 02:42:38 clean: starting the live strata container again
+2026-12-25 02:42:42 clean: window complete; power profile back to power-saver
+2026-12-25 02:43:08 flags: watchdog: window script (pid 3758605) is gone; container already running
+2026-12-25 02:44:06 clean: stage atune: waiting for an idle CPU and 10m without chat
+2026-12-25 02:44:16 clean: stage atune: 6 runs; stopping the live strata container
+2026-12-25 02:54:02 agent_eval I2M+res256: solved 20/20, bugs fixed 60/60
+2026-12-25 03:04:39 agent_eval Q3+clean: solved 20/20, bugs fixed 60/60
+2026-12-25 03:14:31 agent_eval I2M+lookup12: solved 20/20, bugs fixed 60/60
+2026-12-25 03:24:28 agent_eval I2M+spec4: solved 20/20, bugs fixed 60/60
+2026-12-25 03:34:30 agent_eval I2M+spec4lookup12: solved 20/20, bugs fixed 60/60
+2026-12-25 03:44:44 agent_eval I2M+spec2: solved 20/20, bugs fixed 60/60
+2026-12-25 03:44:44 clean: starting the live strata container again
+2026-12-25 03:44:48 clean: window complete; power profile back to power-saver
+2026-12-25 03:44:49 clean: stage recall: waiting for 10m without chat
+2026-12-25 03:44:49 clean: stage recall: 2 runs; stopping the live strata container
+2026-12-25 03:45:16 flags: watchdog: killing orphaned engine 3871583 /home/tonym/Projects/avalanche/build/gfx1201/strata
+2026-12-25 03:45:16 flags: watchdog: restarting the container
+2026-12-25 03:50:44 clean: starting the live strata container again
+2026-12-25 03:50:47 clean: window complete; power profile back to power-saver
+2026-12-25 03:50:47 clean: stage host: waiting for an idle CPU and 10m without chat
+2026-12-25 03:50:50 flags: watchdog: window script (pid 3871460) is gone; container already running
+2026-12-25 03:50:58 clean: stage host: 12 runs; stopping the live strata container
+2026-12-25 03:54:02 OK  H_Q3_128k_powersave_r1             slots=7498 prefill=   1276 decode= 140.8 acc=0.76 wall=173.4s rc=0
+2026-12-25 03:57:02 OK  H_Q3_128k_busy6_r1                 slots=7498 prefill=   1278 decode= 110.5 acc=0.78 wall=166.6s rc=0
+2026-12-25 03:59:25 OK  H_I2M_128k_powersave_r1            slots=10240 prefill=   1275 decode= 131.9 acc=0.56 wall=130.3s rc=0
+2026-12-25 04:01:42 OK  H_I2M_128k_busy6_r1                slots=10240 prefill=   1269 decode= 131.8 acc=0.56 wall=123.6s rc=0
+2026-12-25 04:03:57 OK  H_I2M_128k_busy6_r2                slots=10240 prefill=   1275 decode= 131.6 acc=0.56 wall=124.7s rc=0
+2026-12-25 04:06:14 OK  H_I2M_128k_powersave_r2            slots=10240 prefill=   1275 decode= 131.9 acc=0.56 wall=124.3s rc=0
+2026-12-25 04:09:13 OK  H_Q3_128k_busy6_r2                 slots=7498 prefill=   1278 decode= 110.8 acc=0.78 wall=165.9s rc=0
+2026-12-25 04:12:04 OK  H_Q3_128k_powersave_r2             slots=7498 prefill=   1280 decode= 139.6 acc=0.75 wall=157.8s rc=0
+2026-12-25 04:15:01 OK  H_Q3_128k_powersave_r3             slots=7498 prefill=   1276 decode= 140.9 acc=0.76 wall=166.5s rc=0
+2026-12-25 04:17:56 OK  H_Q3_128k_busy6_r3                 slots=7498 prefill=   1279 decode=  86.1 acc=0.70 wall=162.3s rc=0
+2026-12-25 04:20:19 OK  H_I2M_128k_powersave_r3            slots=10240 prefill=   1275 decode= 131.7 acc=0.56 wall=130.2s rc=0
+2026-12-25 04:22:35 OK  H_I2M_128k_busy6_r3                slots=10240 prefill=   1274 decode= 131.8 acc=0.56 wall=122.8s rc=0
+2026-12-25 04:22:35 clean: starting the live strata container again
+2026-12-25 04:22:38 clean: window complete; power profile back to power-saver
+2026-12-25 04:22:49 clean: stage recall: waiting for 10m without chat
+2026-12-25 04:22:49 clean: stage recall: 1 runs; stopping the live strata container
+2026-12-25 04:22:58 flags: watchdog: killing orphaned engine 3895644 /home/tonym/Projects/avalanche/build/gfx1201/strata
+2026-12-25 04:22:58 flags: watchdog: restarting the container
+2026-12-25 04:23:00 clean: starting the live strata container again
+2026-12-25 04:23:02 clean: window complete; power profile back to power-saver
+2026-12-25 04:23:02 clean: stage final: waiting for an idle CPU and 10m without chat
+2026-12-25 04:23:13 clean: stage final: 12 runs; stopping the live strata container
+2026-12-25 04:25:26 OK  Z_I2M_128k_spec4_r1                slots=10240 prefill=   1274 decode= 130.5 acc=0.46 wall=120.1s rc=0
+2026-12-25 04:27:39 OK  Z_I2M_128k_lookup12_r1             slots=10240 prefill=   1275 decode= 132.0 acc=0.56 wall=122.5s rc=0
+2026-12-25 04:29:54 OK  Z_I2M_128k_spec4lookup12_r1        slots=10240 prefill=   1248 decode= 130.6 acc=0.46 wall=124.2s rc=0
+2026-12-25 04:32:05 OK  Z_I2M_128k_kvq4_r1                 slots=10240 prefill=   1281 decode= 173.4 acc=0.81 wall=119.9s rc=0
+2026-12-25 04:34:16 OK  Z_I2M_128k_kvq4_r2                 slots=10240 prefill=   1274 decode= 175.3 acc=0.79 wall=120.4s rc=0
+2026-12-25 04:36:28 OK  Z_I2M_128k_spec4lookup12_r2        slots=10240 prefill=   1275 decode= 130.9 acc=0.46 wall=121.5s rc=0
+2026-12-25 04:38:40 OK  Z_I2M_128k_lookup12_r2             slots=10240 prefill=   1275 decode= 131.8 acc=0.56 wall=121.5s rc=0
+2026-12-25 04:40:52 OK  Z_I2M_128k_spec4_r2                slots=10240 prefill=   1275 decode= 130.8 acc=0.46 wall=121.6s rc=0
+2026-12-25 04:43:06 OK  Z_I2M_128k_spec4_r3                slots=10240 prefill=   1248 decode= 130.8 acc=0.46 wall=123.7s rc=0
+2026-12-25 04:45:18 OK  Z_I2M_128k_lookup12_r3             slots=10240 prefill=   1274 decode= 131.7 acc=0.56 wall=121.5s rc=0
+2026-12-25 04:47:30 OK  Z_I2M_128k_spec4lookup12_r3        slots=10240 prefill=   1275 decode= 130.8 acc=0.46 wall=121.4s rc=0
+2026-12-25 04:49:35 OK  Z_I2M_128k_kvq4_r3                 slots=10240 prefill=   1281 decode= 175.2 acc=0.81 wall=114.6s rc=0
+2026-12-25 04:49:35 clean: starting the live strata container again
+2026-12-25 04:49:38 clean: window complete; power profile back to power-saver
+2026-12-25 04:49:39 flags: watchdog: window script (pid 3897207) is gone; container already running
+2026-12-25 04:49:42 clean: stage recall: waiting for 10m without chat
+2026-12-25 04:49:43 clean: stage recall: 1 runs; stopping the live strata container
+2026-12-25 04:54:09 clean: starting the live strata container again
+2026-12-25 04:54:12 clean: window complete; power profile back to power-saver
+2026-12-25 04:54:13 flags: watchdog: window script (pid 3919385) is gone; container already running
+2026-12-25 04:57:46 clean: stage trace: waiting for an idle CPU and 10m without chat
+2026-12-25 05:06:45 clean: stage trace: 2 runs; stopping the live strata container
+2026-12-25 05:07:40 OK  TR_I2M_32k_plain_r1                slots=10240 prefill=   1231 decode= 144.3 acc=0.67 wall=40.8s rc=0
+2026-12-25 05:08:30 clean: starting the live strata container again
+2026-12-25 05:08:33 clean: window complete; power profile back to power-saver
+2026-12-25 05:08:35 flags: watchdog: window script (pid 3924518) is gone; container already running
+2026-12-25 05:09:57 clean: stage launch: waiting for an idle CPU and 10m without chat
+2026-12-25 05:10:07 clean: stage launch: 24 runs; stopping the live strata container
+2026-12-25 05:10:57 OK  Y_I2M_32k_base_r1                  slots=10240 prefill=   1256 decode= 174.9 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:11:44 OK  Y_I2M_32k_lfuse_r1                 slots=10240 prefill=   1251 decode= 175.6 acc=0.67 wall=36.7s rc=0
+2026-12-25 05:12:31 OK  Y_I2M_32k_onetok_r1                slots=10240 prefill=   1252 decode= 175.4 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:13:19 OK  Y_I2M_32k_q8packed_r1              slots=10150 prefill=   1245 decode= 162.8 acc=0.67 wall=37.2s rc=0
+2026-12-25 05:14:06 OK  Y_I2M_32k_q6packed_r1              slots=10240 prefill=   1255 decode= 175.3 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:14:53 OK  Y_I2M_32k_mmvfrows_r1              slots=10240 prefill=   1254 decode= 177.9 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:15:41 OK  Y_I2M_32k_expv2_r1                 slots=10240 prefill=   1229 decode= 175.3 acc=0.67 wall=37.1s rc=0
+2026-12-25 05:16:29 OK  Y_I2M_32k_gdnsplit_r1              slots=10240 prefill=   1255 decode= 159.0 acc=0.67 wall=36.9s rc=0
+2026-12-25 05:17:16 OK  Y_I2M_32k_plebatch_r1              slots=10240 prefill=   1254 decode= 175.0 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:18:06 OK  Y_I2M_32k_sidemix_r1               slots=10240 prefill=   1254 decode=  91.9 acc=0.67 wall=39.2s rc=0
+2026-12-25 05:18:53 OK  Y_I2M_32k_convab_r1                slots=10240 prefill=   1255 decode= 175.9 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:19:40 OK  Y_I2M_32k_noqfuse_r1               slots=10240 prefill=   1252 decode= 173.0 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:20:27 OK  Y_I2M_32k_noqfuse_r2               slots=10240 prefill=   1251 decode= 173.1 acc=0.67 wall=36.7s rc=0
+2026-12-25 05:21:14 OK  Y_I2M_32k_convab_r2                slots=10240 prefill=   1252 decode= 176.4 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:22:04 OK  Y_I2M_32k_sidemix_r2               slots=10240 prefill=   1254 decode=  88.3 acc=0.67 wall=39.4s rc=0
+2026-12-25 05:22:52 OK  Y_I2M_32k_plebatch_r2              slots=10240 prefill=   1252 decode= 173.5 acc=0.67 wall=36.7s rc=0
+2026-12-25 05:23:39 OK  Y_I2M_32k_gdnsplit_r2              slots=10240 prefill=   1247 decode= 171.6 acc=0.67 wall=36.8s rc=0
+2026-12-25 05:24:26 OK  Y_I2M_32k_expv2_r2                 slots=10240 prefill=   1254 decode= 175.2 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:25:13 OK  Y_I2M_32k_mmvfrows_r2              slots=10240 prefill=   1254 decode= 178.0 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:26:01 OK  Y_I2M_32k_q6packed_r2              slots=10240 prefill=   1254 decode= 174.3 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:26:48 OK  Y_I2M_32k_q8packed_r2              slots=10150 prefill=   1249 decode= 162.8 acc=0.67 wall=37.0s rc=0
+2026-12-25 05:27:35 OK  Y_I2M_32k_onetok_r2                slots=10240 prefill=   1254 decode= 175.3 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:28:23 OK  Y_I2M_32k_lfuse_r2                 slots=10240 prefill=   1253 decode= 175.1 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:29:10 OK  Y_I2M_32k_base_r2                  slots=10240 prefill=   1254 decode= 173.2 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:29:10 clean: starting the live strata container again
+2026-12-25 05:29:12 clean: window complete; power profile back to power-saver
+2026-12-25 05:29:14 flags: watchdog: window script (pid 3931210) is gone; container already running
+2026-12-25 05:29:56 clean: stage trace2: waiting for an idle CPU and 10m without chat
+2026-12-25 05:30:07 clean: stage trace2: 3 runs; stopping the live strata container
+2026-12-25 05:32:39 clean: starting the live strata container again
+2026-12-25 05:32:42 clean: window complete; power profile back to power-saver
+2026-12-25 05:32:42 clean: stage combo: waiting for an idle CPU and 10m without chat
+2026-12-25 05:32:53 clean: stage combo: 20 runs; stopping the live strata container
+2026-12-25 05:33:45 OK  W_I2M_32k_base_r1                  slots=10240 prefill=   1228 decode= 175.3 acc=0.67 wall=37.1s rc=0
+2026-12-25 05:34:32 OK  W_I2M_32k_mmvf_r1                  slots=10240 prefill=   1252 decode= 177.8 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:35:19 OK  W_I2M_32k_mmvf_convab_r1           slots=10240 prefill=   1255 decode= 178.7 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:36:06 OK  W_I2M_32k_mmvf_lfuse_onetok_r1     slots=10240 prefill=   1254 decode= 178.2 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:36:53 OK  W_I2M_32k_all5_r1                  slots=10240 prefill=   1254 decode= 180.8 acc=0.67 wall=36.4s rc=0
+2026-12-25 05:37:40 OK  W_I2M_32k_all5_r2                  slots=10240 prefill=   1255 decode= 180.8 acc=0.67 wall=36.4s rc=0
+2026-12-25 05:38:27 OK  W_I2M_32k_mmvf_lfuse_onetok_r2     slots=10240 prefill=   1255 decode= 174.7 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:39:14 OK  W_I2M_32k_mmvf_convab_r2           slots=10240 prefill=   1253 decode= 178.8 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:40:02 OK  W_I2M_32k_mmvf_r2                  slots=10240 prefill=   1232 decode= 179.5 acc=0.67 wall=37.1s rc=0
+2026-12-25 05:40:49 OK  W_I2M_32k_base_r2                  slots=10240 prefill=   1254 decode= 175.6 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:41:36 OK  W_I2M_32k_base_r3                  slots=10240 prefill=   1254 decode= 174.8 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:42:23 OK  W_I2M_32k_mmvf_r3                  slots=10240 prefill=   1255 decode= 179.3 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:43:10 OK  W_I2M_32k_mmvf_convab_r3           slots=10240 prefill=   1254 decode= 180.8 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:43:58 OK  W_I2M_32k_mmvf_lfuse_onetok_r3     slots=10240 prefill=   1211 decode= 179.5 acc=0.67 wall=37.4s rc=0
+2026-12-25 05:44:46 OK  W_I2M_32k_all5_r3                  slots=10240 prefill=   1254 decode= 178.6 acc=0.67 wall=36.7s rc=0
+2026-12-25 05:45:33 OK  W_I2M_32k_all5_r4                  slots=10240 prefill=   1254 decode= 178.9 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:46:20 OK  W_I2M_32k_mmvf_lfuse_onetok_r4     slots=10240 prefill=   1253 decode= 177.7 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:47:07 OK  W_I2M_32k_mmvf_convab_r4           slots=10240 prefill=   1251 decode= 178.8 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:47:54 OK  W_I2M_32k_mmvf_r4                  slots=10240 prefill=   1255 decode= 179.2 acc=0.67 wall=36.5s rc=0
+2026-12-25 05:48:42 OK  W_I2M_32k_base_r4                  slots=10240 prefill=   1254 decode= 175.1 acc=0.67 wall=36.6s rc=0
+2026-12-25 05:48:42 clean: starting the live strata container again
+2026-12-25 05:48:44 clean: window complete; power profile back to power-saver
+2026-12-25 05:48:45 flags: watchdog: window script (pid 3973691) is gone; container already running
+2026-12-25 06:00:25 clean: stage mtrace: waiting for an idle CPU and 10m without chat
+2026-12-25 06:03:59 clean: stage mtrace: 2 runs; stopping the live strata container
+2026-12-25 06:05:51 clean: starting the live strata container again
+2026-12-25 06:05:54 clean: window complete; power profile back to power-saver
+2026-12-25 06:05:54 clean: stage merge: waiting for an idle CPU and 10m without chat
+2026-12-25 06:06:05 clean: stage merge: 12 runs; stopping the live strata container
+2026-12-25 06:06:55 OK  M_I2M_32k_base_r1                  slots=10240 prefill=   1255 decode= 178.1 acc=0.67 wall=36.6s rc=0
+2026-12-25 06:07:42 OK  M_I2M_32k_lfuse_r1                 slots=10240 prefill=   1254 decode= 177.3 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:08:29 OK  M_I2M_32k_gate_r1                  slots=10240 prefill=   1255 decode= 181.9 acc=0.67 wall=36.4s rc=0
+2026-12-25 06:09:16 OK  M_I2M_32k_pair_r1                  slots=10240 prefill=   1255 decode= 177.2 acc=0.67 wall=36.4s rc=0
+2026-12-25 06:10:03 OK  M_I2M_32k_pair_r2                  slots=10240 prefill=   1255 decode= 175.3 acc=0.67 wall=36.4s rc=0
+2026-12-25 06:10:50 OK  M_I2M_32k_gate_r2                  slots=10240 prefill=   1255 decode= 182.3 acc=0.67 wall=36.3s rc=0
+2026-12-25 06:11:37 OK  M_I2M_32k_lfuse_r2                 slots=10240 prefill=   1255 decode= 179.4 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:12:24 OK  M_I2M_32k_base_r2                  slots=10240 prefill=   1255 decode= 178.1 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:13:11 OK  M_I2M_32k_base_r3                  slots=10240 prefill=   1252 decode= 177.5 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:13:58 OK  M_I2M_32k_lfuse_r3                 slots=10240 prefill=   1255 decode= 177.4 acc=0.67 wall=36.4s rc=0
+2026-12-25 06:14:45 OK  M_I2M_32k_gate_r3                  slots=10240 prefill=   1255 decode= 182.2 acc=0.67 wall=36.3s rc=0
+2026-12-25 06:15:32 OK  M_I2M_32k_pair_r3                  slots=10240 prefill=   1254 decode= 175.3 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:15:32 clean: starting the live strata container again
+2026-12-25 06:15:34 clean: window complete; power profile back to power-saver
+2026-12-25 06:15:35 flags: watchdog: window script (pid 4017662) is gone; container already running
+2026-12-25 06:19:00 clean: stage layout: waiting for an idle CPU and 10m without chat
+2026-12-25 06:19:11 clean: stage layout: 16 runs; stopping the live strata container
+2026-12-25 06:20:02 OK  R_I2M_32k_base_r1                  slots=10240 prefill=   1204 decode= 176.1 acc=0.67 wall=38.1s rc=0
+2026-12-25 06:20:50 OK  R_I2M_32k_qdedup_r1                slots=10240 prefill=   1234 decode= 167.3 acc=0.67 wall=37.3s rc=0
+2026-12-25 06:21:37 OK  R_I2M_32k_rows2_r1                 slots=10240 prefill=   1254 decode= 183.3 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:22:24 OK  R_I2M_32k_rows4_r1                 slots=10240 prefill=   1252 decode= 177.2 acc=0.67 wall=36.6s rc=0
+2026-12-25 06:23:11 OK  R_I2M_32k_rows8_r1                 slots=10240 prefill=   1249 decode= 176.2 acc=0.67 wall=36.7s rc=0
+2026-12-25 06:23:58 OK  R_I2M_32k_rdna_r1                  slots=10240 prefill=   1255 decode= 185.7 acc=0.69 wall=36.4s rc=0
+2026-12-25 06:24:46 OK  R_I2M_32k_rdnaall_r1               slots=10240 prefill=   1254 decode= 147.7 acc=0.49 wall=37.2s rc=0
+2026-12-25 06:29:41 FAIL R_I2M_32k_rdnagr_r1                slots=10240 prefill=      0 decode=   0.0 acc=0.00 wall=284.5s rc=-6
+2026-12-25 06:29:41 GPU busy before R_I2M_32k_rdnagr_r2; waiting
+2026-12-25 06:29:41 waiting: engines=[] vram=13.4 GiB avalanche_recent=False
+2026-12-25 06:38:17 FAIL R_I2M_32k_rdnagr_r2                slots=10240 prefill=      0 decode=   0.0 acc=0.00 wall=474.9s rc=-6
+2026-12-25 06:39:05 OK  R_I2M_32k_rdnaall_r2               slots=10240 prefill=   1258 decode= 151.8 acc=0.49 wall=37.1s rc=0
+2026-12-25 06:39:52 OK  R_I2M_32k_rdna_r2                  slots=10240 prefill=   1251 decode= 185.9 acc=0.69 wall=36.6s rc=0
+2026-12-25 06:40:40 OK  R_I2M_32k_rows8_r2                 slots=10240 prefill=   1203 decode= 177.2 acc=0.67 wall=37.7s rc=0
+2026-12-25 06:41:27 OK  R_I2M_32k_rows4_r2                 slots=10240 prefill=   1254 decode= 182.8 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:42:14 OK  R_I2M_32k_rows2_r2                 slots=10240 prefill=   1254 decode= 183.3 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:43:01 OK  R_I2M_32k_qdedup_r2                slots=10240 prefill=   1255 decode= 181.6 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:43:48 OK  R_I2M_32k_base_r2                  slots=10240 prefill=   1254 decode= 181.9 acc=0.67 wall=36.5s rc=0
+2026-12-25 06:43:48 clean: starting the live strata container again
+2026-12-25 06:43:51 clean: window complete; power profile back to power-saver
+2026-12-25 06:43:53 flags: watchdog: window script (pid 4037890) is gone; container already running
+2026-12-25 07:18:23 clean: stage long: waiting for an idle CPU and 10m without chat
+2026-12-25 07:31:43 clean: stage long: waiting for an idle CPU and 10m without chat
+2026-12-25 07:31:54 clean: stage long: 3 runs; stopping the live strata container
+2026-12-25 08:17:34 clean: starting the live strata container again
+2026-12-25 08:17:37 clean: window complete; power profile back to power-saver
+2026-12-25 08:17:38 flags: watchdog: window script (pid 4100813) is gone; container already running
+2026-12-25 08:21:27 clean: stage minp: waiting for an idle CPU and 10m without chat
+2026-12-25 08:21:38 clean: stage minp: 6 runs; stopping the live strata container
+2026-12-25 08:31:01 agent_eval I2M+prod: solved 20/20, bugs fixed 60/60
+2026-12-25 08:40:44 agent_eval I2M+s4p5: solved 20/20, bugs fixed 60/60
+2026-12-25 08:50:05 agent_eval I2M+s6p5: solved 20/20, bugs fixed 60/60
+2026-12-25 08:51:52 clean: interrupted
+2026-12-25 08:51:52 clean: starting the live strata container again
+2026-12-25 08:52:58 clean: stage dvquick: waiting for an idle CPU and 10m without chat
+2026-12-25 08:53:08 clean: stage dvquick: 8 runs; stopping the live strata container
+2026-12-25 08:54:07 OK  DQ_I2M_32k_base_r1                 slots=10240 prefill=   1242 decode= 180.1 acc=0.67 wall=44.9s rc=0
+2026-12-25 08:54:54 OK  DQ_I2M_32k_px96_r1                 slots=10240 prefill=   1256 decode= 190.3 acc=0.67 wall=36.4s rc=0
+2026-12-25 08:55:42 OK  DQ_I2M_32k_px64_r1                 slots=10240 prefill=   1244 decode= 183.6 acc=0.63 wall=36.8s rc=0
+2026-12-25 08:56:29 OK  DQ_I2M_32k_dv44_r1                 slots=10240 prefill=   1242 decode= 193.0 acc=0.66 wall=36.7s rc=0
+2026-12-25 08:57:22 OK  DQ_I2M_32k_dv44_r2                 slots=10240 prefill=   1252 decode= 192.8 acc=0.66 wall=42.6s rc=0
+2026-12-25 08:58:20 OK  DQ_I2M_32k_px64_r2                 slots=10240 prefill=   1255 decode= 186.2 acc=0.63 wall=47.5s rc=0
+2026-12-25 08:59:15 OK  DQ_I2M_32k_px96_r2                 slots=10240 prefill=   1255 decode= 182.6 acc=0.66 wall=44.4s rc=0
+2026-12-25 09:00:11 OK  DQ_I2M_32k_base_r2                 slots=10240 prefill=   1254 decode= 182.2 acc=0.67 wall=45.2s rc=0
+2026-12-25 09:00:11 clean: starting the live strata container again
+2026-12-25 09:00:14 clean: window complete; power profile back to power-saver
+2026-12-25 09:00:15 flags: watchdog: window script (pid 4156378) is gone; container already running
+2026-12-25 09:17:02 clean: stage dvocab: waiting for an idle CPU and 10m without chat
+2026-12-25 09:27:31 clean: stage onewave: waiting for an idle CPU and 10m without chat
+2026-12-25 09:28:12 clean: stage onewave: 6 runs; stopping the live strata container
+2026-12-25 09:29:18 OK  OW_I2M_32k_base_r1                 slots=10240 prefill=   1260 decode= 191.8 acc=0.66 wall=50.2s rc=0
+2026-12-25 09:29:29 waiting for an idle CPU: 1.09 cores used by {'clang++': 1.0, 'curl': 0.02, 'claude': 0.01}
+2026-12-25 09:30:47 OK  OW_I2M_32k_r2_r1                   slots=10240 prefill=   1226 decode= 198.2 acc=0.66 wall=47.9s rc=0
+2026-12-25 09:31:43 OK  OW_I2M_32k_r4_r1                   slots=10240 prefill=   1238 decode= 197.0 acc=0.66 wall=45.3s rc=0
+2026-12-25 09:32:39 OK  OW_I2M_32k_r4_r2                   slots=10240 prefill=   1245 decode= 195.5 acc=0.66 wall=45.2s rc=0
+2026-12-25 09:33:35 OK  OW_I2M_32k_r2_r2                   slots=10240 prefill=   1254 decode= 196.3 acc=0.66 wall=45.5s rc=0
+2026-12-25 09:34:30 OK  OW_I2M_32k_base_r2                 slots=10240 prefill=   1254 decode= 188.8 acc=0.66 wall=44.3s rc=0
+2026-12-25 09:34:30 clean: starting the live strata container again
+2026-12-25 09:34:32 clean: window complete; power profile back to power-saver
+2026-12-25 09:34:33 flags: watchdog: window script (pid 4188683) is gone; container already running
+2026-12-25 09:37:38 clean: stage dpp: waiting for an idle CPU and 10m without chat
+2026-12-25 09:37:49 clean: stage dpp: 4 runs; stopping the live strata container
+2026-12-25 09:38:51 OK  DP_I2M_32k_base_r1                 slots=10240 prefill=   1232 decode= 197.8 acc=0.66 wall=47.6s rc=0
+2026-12-25 09:39:54 OK  DP_I2M_32k_dpp_r1                  slots=10240 prefill=   1241 decode= 202.3 acc=0.66 wall=52.5s rc=0
+2026-12-25 09:40:50 OK  DP_I2M_32k_dpp_r2                  slots=10240 prefill=   1252 decode= 183.7 acc=0.66 wall=45.6s rc=0
+2026-12-25 09:41:01 waiting for an idle CPU: 0.89 cores used by {'sha256sum': 0.81, 'kworker/u48:12-btrfs-endio': 0.02, 'kworker/u48:10-btrfs-endio': 0.01}
+2026-12-25 09:41:31 waiting for an idle CPU: 1.1 cores used by {'sha256sum': 0.82, 'kswapd0': 0.2, 'dashd': 0.02}
+2026-12-25 09:42:53 OK  DP_I2M_32k_base_r2                 slots=10240 prefill=   1244 decode= 177.7 acc=0.66 wall=51.7s rc=0
+2026-12-25 09:42:53 clean: starting the live strata container again
+2026-12-25 09:42:56 clean: window complete; power profile back to power-saver
+2026-12-25 09:42:57 flags: watchdog: window script (pid 8087) is gone; container already running
+2026-12-25 09:43:02 clean: stage mtpwin: waiting for an idle CPU and 10m without chat
+2026-12-25 09:43:13 clean: stage mtpwin: 10 runs; stopping the live strata container
+2026-12-25 09:44:15 OK  MW_I2M_32k_base_r1                 slots=10240 prefill=   1225 decode= 199.2 acc=0.66 wall=48.7s rc=0
+2026-12-25 09:45:11 OK  MW_I2M_32k_w16384_r1               slots=10240 prefill=   1258 decode= 197.1 acc=0.63 wall=45.4s rc=0
+2026-12-25 09:46:06 OK  MW_I2M_32k_w8192_r1                slots=10240 prefill=   1253 decode= 194.8 acc=0.61 wall=44.8s rc=0
+2026-12-25 09:47:02 OK  MW_I2M_32k_w4096_r1                slots=10240 prefill=   1258 decode= 194.4 acc=0.62 wall=45.2s rc=0
+2026-12-25 09:47:57 OK  MW_I2M_32k_w2048_r1                slots=10240 prefill=   1261 decode= 179.1 acc=0.61 wall=44.7s rc=0
+2026-12-25 09:50:11 OK  MW_I2M_128k_base_r1                slots=10240 prefill=   1276 decode= 126.5 acc=0.46 wall=122.7s rc=0
+2026-12-25 09:52:23 OK  MW_I2M_128k_w16384_r1              slots=10240 prefill=   1277 decode= 148.5 acc=0.46 wall=122.2s rc=0
+2026-12-25 09:54:36 OK  MW_I2M_128k_w8192_r1               slots=10240 prefill=   1277 decode= 150.0 acc=0.46 wall=122.2s rc=0
+2026-12-25 09:56:50 OK  MW_I2M_128k_w4096_r1               slots=10240 prefill=   1264 decode= 142.8 acc=0.43 wall=123.1s rc=0
+2026-12-25 09:59:02 OK  MW_I2M_128k_w2048_r1               slots=10240 prefill=   1275 decode= 142.7 acc=0.41 wall=122.0s rc=0
+2026-12-25 09:59:02 clean: starting the live strata container again
+2026-12-25 09:59:05 clean: window complete; power profile back to power-saver
+2026-12-25 09:59:07 flags: watchdog: window script (pid 15395) is gone; container already running
+2026-12-25 09:59:11 clean: stage dpp: waiting for an idle CPU and 10m without chat
+2026-12-25 09:59:21 clean: stage dpp: 6 runs; stopping the live strata container
+2026-12-25 10:00:19 OK  DP_I2M_32k_base_r3                 slots=10240 prefill=   1251 decode= 198.9 acc=0.66 wall=45.0s rc=0
+2026-12-25 10:01:16 OK  DP_I2M_32k_dpp_r3                  slots=10240 prefill=   1253 decode= 202.6 acc=0.66 wall=46.2s rc=0
+2026-12-25 10:02:14 OK  DP_I2M_32k_dpp_r4                  slots=10240 prefill=   1209 decode= 202.6 acc=0.66 wall=46.7s rc=0
+2026-12-25 10:03:04 OK  DP_I2M_32k_base_r4                 slots=10240 prefill=   1249 decode= 194.9 acc=0.66 wall=39.7s rc=0
+2026-12-25 10:03:52 OK  DP_I2M_32k_base_r5                 slots=10240 prefill=   1237 decode= 199.3 acc=0.66 wall=37.5s rc=0
+2026-12-25 10:04:40 OK  DP_I2M_32k_dpp_r5                  slots=10240 prefill=   1257 decode= 201.9 acc=0.66 wall=37.7s rc=0
+2026-12-25 10:04:40 clean: starting the live strata container again
+2026-12-25 10:04:43 clean: window complete; power profile back to power-saver
+2026-12-25 10:04:44 flags: watchdog: window script (pid 33554) is gone; container already running
+2026-12-25 10:04:57 clean: stage mtpwin2: waiting for an idle CPU and 10m without chat
+2026-12-25 10:05:07 clean: stage mtpwin2: 4 runs; stopping the live strata container
+2026-12-25 10:07:17 OK  MX_I2M_128k_base_r1                slots=10240 prefill=   1254 decode= 148.8 acc=0.46 wall=116.6s rc=0
+2026-12-25 10:09:24 OK  MX_I2M_128k_w8192_r1               slots=10240 prefill=   1254 decode= 142.0 acc=0.46 wall=115.9s rc=0
+2026-12-25 10:11:29 OK  MX_I2M_128k_w8192_r2               slots=10240 prefill=   1278 decode= 152.9 acc=0.46 wall=114.0s rc=0
+2026-12-25 10:13:33 OK  MX_I2M_128k_base_r2                slots=10240 prefill=   1276 decode= 149.6 acc=0.46 wall=113.8s rc=0
+2026-12-25 10:13:33 clean: starting the live strata container again
+2026-12-25 10:13:36 clean: window complete; power profile back to power-saver
+2026-12-25 10:13:38 flags: watchdog: window script (pid 43276) is gone; container already running
+2026-12-25 10:17:43 clean: stage pad: waiting for an idle CPU and 10m without chat
+2026-12-25 10:17:54 clean: stage pad: 9 runs; stopping the live strata container
+2026-12-25 10:18:43 OK  PD_I2M_32k_base_r1                 slots=10240 prefill=   1263 decode= 202.3 acc=0.66 wall=36.2s rc=0
+2026-12-25 10:19:30 OK  PD_I2M_32k_pad_r1                  slots=10240 prefill=   1257 decode= 190.1 acc=0.66 wall=36.7s rc=0
+2026-12-25 10:20:17 OK  PD_I2M_32k_padpair_r1              slots=10240 prefill=   1260 decode= 199.3 acc=0.66 wall=36.2s rc=0
+2026-12-25 10:21:04 OK  PD_I2M_32k_padpair_r2              slots=10240 prefill=   1260 decode= 208.5 acc=0.66 wall=36.0s rc=0
+2026-12-25 10:21:51 OK  PD_I2M_32k_pad_r2                  slots=10240 prefill=   1257 decode= 205.0 acc=0.66 wall=36.2s rc=0
+2026-12-25 10:22:37 OK  PD_I2M_32k_base_r2                 slots=10240 prefill=   1259 decode= 200.2 acc=0.66 wall=36.2s rc=0
+2026-12-25 10:23:24 OK  PD_I2M_32k_base_r3                 slots=10240 prefill=   1261 decode= 193.0 acc=0.66 wall=36.4s rc=0
+2026-12-25 10:24:11 OK  PD_I2M_32k_pad_r3                  slots=10240 prefill=   1260 decode= 199.0 acc=0.66 wall=36.2s rc=0
+2026-12-25 10:24:59 OK  PD_I2M_32k_padpair_r3              slots=10240 prefill=   1228 decode= 205.8 acc=0.66 wall=36.8s rc=0
+2026-12-25 10:24:59 clean: starting the live strata container again
+2026-12-25 10:25:01 clean: window complete; power profile back to power-saver
+2026-12-25 10:25:02 flags: watchdog: window script (pid 54359) is gone; container already running
+2026-12-25 10:25:36 clean: stage pad2: waiting for an idle CPU and 10m without chat
+2026-12-25 10:25:47 clean: stage pad2: 9 runs; stopping the live strata container
+2026-12-25 10:26:44 OK  P2_I2M_32k_base_r1                 slots=10240 prefill=   1260 decode= 200.6 acc=0.61 wall=43.9s rc=0
+2026-12-25 10:27:39 OK  P2_I2M_32k_pad_r1                  slots=10240 prefill=   1254 decode= 202.4 acc=0.61 wall=44.1s rc=0
+2026-12-25 10:28:35 OK  P2_I2M_32k_padpair_r1              slots=10240 prefill=   1258 decode= 204.8 acc=0.61 wall=44.8s rc=0
+2026-12-25 10:29:31 OK  P2_I2M_32k_padpair_r2              slots=10240 prefill=   1259 decode= 205.0 acc=0.61 wall=45.0s rc=0
+2026-12-25 10:30:25 OK  P2_I2M_32k_pad_r2                  slots=10240 prefill=   1261 decode= 201.1 acc=0.61 wall=44.0s rc=0
+2026-12-25 10:31:20 OK  P2_I2M_32k_base_r2                 slots=10240 prefill=   1260 decode= 195.5 acc=0.61 wall=44.2s rc=0
+2026-12-25 10:32:15 OK  P2_I2M_32k_base_r3                 slots=10240 prefill=   1260 decode= 197.2 acc=0.61 wall=44.0s rc=0
+2026-12-25 10:33:09 OK  P2_I2M_32k_pad_r3                  slots=10240 prefill=   1260 decode= 202.8 acc=0.61 wall=43.8s rc=0
+2026-12-25 10:34:03 OK  P2_I2M_32k_padpair_r3              slots=10240 prefill=   1260 decode= 204.4 acc=0.61 wall=43.7s rc=0
+2026-12-25 10:34:03 clean: starting the live strata container again
+2026-12-25 10:34:06 clean: window complete; power profile back to power-saver
+2026-12-25 10:34:07 flags: watchdog: window script (pid 68709) is gone; container already running
+2026-12-25 10:34:32 clean: stage dvocab: waiting for an idle CPU and 10m without chat
+2026-12-25 10:34:43 clean: stage dvocab: 4 runs; stopping the live strata container
+2026-12-25 10:38:45 agent_eval I2M+new: solved 10/10, bugs fixed 30/30
+2026-12-25 10:43:25 agent_eval I2M+dv44: solved 10/10, bugs fixed 30/30
+2026-12-25 10:43:44 clean: starting the live strata container again
+2026-12-25 10:43:46 clean: window complete; power profile back to power-saver
+2026-12-25 10:43:47 flags: watchdog: window script (pid 84369) is gone; container already running
+2026-12-25 10:43:52 clean: stage exam: waiting for 10m without chat
+2026-12-25 10:43:53 clean: stage exam: 3 runs; stopping the live strata container
+2026-12-25 10:55:41 exam_eval I2M+prod mmlu: 649/1200 in 698 s
+2026-12-25 11:08:59 exam_eval I2M+prod math: 136/150 in 798 s
+2026-12-25 11:21:30 exam_eval Q3+mmvf mmlu: 656/1200 in 674 s
+2026-12-25 11:39:46 exam_eval Q3+mmvf math: 134/150 in 1097 s
+2026-12-25 11:43:31 clean: interrupted
+2026-12-25 11:43:31 clean: starting the live strata container again
+2026-12-25 11:43:34 clean: window complete; power profile back to power-saver
+2026-12-25 11:43:35 flags: watchdog: window script (pid 101024) is gone; container already running
+2026-12-25 16:42:02 clean: stage stock: waiting for an idle CPU and 10m without chat
+2026-12-25 16:43:14 clean: stage stock: 6 runs; stopping the live strata container
+2026-12-25 16:43:41 agent_eval I2M+gtt: solved 0/10, bugs fixed 0/30
+2026-12-25 16:44:05 agent_eval I2M+new.b: solved 0/10, bugs fixed 0/30
+2026-12-25 16:44:29 agent_eval I2M+stock: solved 0/10, bugs fixed 0/30
+2026-12-25 16:44:52 agent_eval I2M+dv44.b: solved 0/10, bugs fixed 0/30
+2026-12-25 16:45:16 agent_eval I2M+gtt.b: solved 0/10, bugs fixed 0/30
+2026-12-25 16:45:40 agent_eval I2M+stockfit: solved 0/10, bugs fixed 0/30
+2026-12-25 16:45:40 clean: starting the live strata container again
+2026-12-25 16:45:42 clean: window complete; power profile back to power-saver
+2026-12-25 16:45:44 flags: watchdog: window script (pid 352804) is gone; container already running
+2026-12-25 16:46:21 clean: stage stock: waiting for an idle CPU and 10m without chat
+2026-12-25 16:46:32 clean: stage stock: 6 runs; stopping the live strata container
+2026-12-25 16:51:06 agent_eval I2M+gtt: solved 10/10, bugs fixed 30/30
+2026-12-25 16:55:00 agent_eval I2M+new.b: solved 10/10, bugs fixed 30/30
+2026-12-25 17:01:47 agent_eval I2M+stock: solved 10/10, bugs fixed 30/30
+2026-12-25 17:05:55 agent_eval I2M+dv44.b: solved 10/10, bugs fixed 30/30
+2026-12-25 17:09:53 agent_eval I2M+gtt.b: solved 10/10, bugs fixed 30/30
+2026-12-25 17:15:57 agent_eval I2M+stockfit: solved 10/10, bugs fixed 30/30
+2026-12-25 17:15:57 clean: starting the live strata container again
+2026-12-25 17:16:00 clean: window complete; power profile back to power-saver
+2026-12-25 17:16:00 flags: watchdog: window script (pid 362568) is gone; container already running
+2026-12-25 17:21:31 clean: stage stockfix: waiting for an idle CPU and 10m without chat
+2026-12-25 17:31:09 clean: stage stockfix: 8 runs; stopping the live strata container
+2026-12-25 17:32:12 OK  SF_I2M_32k_live_r1                 slots=10240 prefill=   1244 decode= 186.9 acc=0.61 wall=47.6s rc=0
+2026-12-25 17:33:06 OK  SF_I2M_32k_new_r1                  slots=10240 prefill=   1258 decode= 202.5 acc=0.61 wall=43.9s rc=0
+2026-12-25 17:34:06 OK  SF_I2M_32k_stock_r1                slots=9893 prefill=   1361 decode= 135.7 acc=0.72 wall=49.1s rc=0
+2026-12-25 17:35:04 OK  SF_I2M_32k_stockfit_r1             slots=10240 prefill=   1254 decode= 145.3 acc=0.62 wall=47.7s rc=0
+2026-12-25 17:36:03 OK  SF_I2M_32k_stockfit_r2             slots=10240 prefill=   1253 decode= 140.6 acc=0.62 wall=48.3s rc=0
+2026-12-25 17:37:02 OK  SF_I2M_32k_stock_r2                slots=9893 prefill=   1364 decode= 136.4 acc=0.72 wall=48.5s rc=0
+2026-12-25 17:37:57 OK  SF_I2M_32k_new_r2                  slots=10240 prefill=   1259 decode= 205.1 acc=0.61 wall=44.1s rc=0
+2026-12-25 17:38:52 OK  SF_I2M_32k_live_r2                 slots=10240 prefill=   1252 decode= 189.9 acc=0.61 wall=44.5s rc=0
+2026-12-25 17:38:52 clean: starting the live strata container again
+2026-12-25 17:38:54 clean: window complete; power profile back to power-saver
+2026-12-25 17:38:55 clean: stage exam: waiting for 10m without chat
+2026-12-25 17:38:55 clean: stage exam: 1 runs; stopping the live strata container
+2026-12-25 17:50:31 exam_eval Q4 mmlu: 640/1200 in 611 s
+2026-12-25 18:07:40 exam_eval Q4 math: 135/150 in 1029 s
+2026-12-25 18:07:42 clean: starting the live strata container again
+2026-12-25 18:07:45 clean: window complete; power profile back to power-saver
+2026-12-25 18:07:46 clean: stage examref: waiting for 10m without chat
+2026-12-25 18:07:46 clean: stage examref: 2 runs; stopping the live strata container
+2026-12-25 19:09:28 exam_eval Q4+q8llama mmlu: 457/877 in 3603 s
+2026-12-25 19:09:30 clean: starting the live strata container again
+2026-12-25 19:09:33 clean: window complete; power profile back to power-saver
+2026-12-25 19:09:35 flags: watchdog: window script (pid 510232) is gone; container already running
+2026-12-25 19:09:36 clean: stage stockmax: waiting for an idle CPU and 10m without chat
+2026-12-25 19:09:47 clean: stage stockmax: 4 runs; stopping the live strata container
+2026-12-25 19:11:25 OK  SF_I2M_32k_stockmax_r1             slots=10240 prefill=   1189 decode= 184.6 acc=0.61 wall=84.8s rc=0
+2026-12-25 19:12:25 OK  SF_I2M_32k_newb_r1                 slots=10240 prefill=   1259 decode= 206.6 acc=0.61 wall=48.7s rc=0
+2026-12-25 19:13:19 OK  SF_I2M_32k_newb_r2                 slots=10240 prefill=   1245 decode= 197.9 acc=0.61 wall=44.2s rc=0
+2026-12-25 19:14:15 OK  SF_I2M_32k_stockmax_r2             slots=10240 prefill=   1252 decode= 187.3 acc=0.61 wall=44.7s rc=0
+2026-12-25 19:14:15 clean: starting the live strata container again
+2026-12-25 19:14:17 clean: window complete; power profile back to power-saver
+2026-12-25 19:14:19 flags: watchdog: window script (pid 528472) is gone; container already running
+2026-12-25 19:14:21 clean: stage examref: waiting for 10m without chat
+2026-12-25 19:14:21 clean: stage examref: 1 runs; stopping the live strata container
+2026-12-25 19:21:17 exam_eval I2M+llama mmlu: 634/1200 in 403 s
+2026-12-25 19:21:17 clean: starting the live strata container again
+2026-12-25 19:21:20 clean: window complete; power profile back to power-saver
+2026-12-25 19:21:21 flags: watchdog: window script (pid 536090) is gone; container already running
+2026-12-25 19:21:26 clean: stage spec5: waiting for an idle CPU and 10m without chat
+2026-12-25 19:21:37 clean: stage spec5: 3 runs; stopping the live strata container
+2026-12-25 19:25:57 agent_eval I2M+new5: solved 10/10, bugs fixed 30/30
+2026-12-25 19:30:10 agent_eval I2M+new.c: solved 10/10, bugs fixed 30/30
+2026-12-25 19:34:26 agent_eval I2M+new5.b: solved 10/10, bugs fixed 30/30
+2026-12-25 19:34:26 clean: starting the live strata container again
+2026-12-25 19:34:30 clean: window complete; power profile back to power-saver
+2026-12-25 19:34:31 clean: stage now: waiting for an idle CPU and 10m without chat
+2026-12-25 19:35:12 clean: stage now: 6 runs; stopping the live strata container
+2026-12-25 19:36:23 OK  NW_I2M_32k_ours_r1                 slots=10240 prefill=   1155 decode= 200.9 acc=0.61 wall=56.5s rc=0
+2026-12-25 19:37:16 OK  NW_I2M_32k_v42_r1                  slots=9160 prefill=   4830 decode= 139.9 acc=0.75 wall=42.4s rc=0
+2026-12-25 19:38:09 OK  NW_I2M_32k_v42max_r1               slots=9622 prefill=   3168 decode= 155.0 acc=0.59 wall=42.4s rc=0
+2026-12-25 19:39:00 OK  NW_I2M_32k_v42max_r2               slots=9615 prefill=   2945 decode= 155.0 acc=0.61 wall=40.6s rc=0
+2026-12-25 19:39:49 OK  NW_I2M_32k_v42_r2                  slots=9160 prefill=   4943 decode= 143.2 acc=0.75 wall=38.8s rc=0
+2026-12-25 19:40:46 OK  NW_I2M_32k_ours_r2                 slots=10240 prefill=   1255 decode= 205.4 acc=0.61 wall=46.3s rc=0
+2026-12-25 19:40:46 clean: starting the live strata container again
+2026-12-25 19:40:49 clean: window complete; power profile back to power-saver
+2026-12-25 19:40:50 flags: watchdog: window script (pid 563719) is gone; container already running
+2026-12-25 19:44:02 clean: stage nowfit: waiting for an idle CPU and 10m without chat
+2026-12-25 19:44:43 clean: stage nowfit: 4 runs; stopping the live strata container
+2026-12-25 19:45:35 OK  NF_I2M_32k_fit_r1                  slots=10240 prefill=   3115 decode= 171.0 acc=0.64 wall=38.1s rc=0
+2026-12-25 19:46:37 OK  NF_I2M_32k_ours_r1                 slots=10240 prefill=   1260 decode= 205.6 acc=0.61 wall=51.4s rc=0
+2026-12-25 19:47:39 OK  NF_I2M_32k_ours_r2                 slots=10240 prefill=   1227 decode= 205.3 acc=0.61 wall=51.4s rc=0
+2026-12-25 19:48:27 OK  NF_I2M_32k_fit_r2                  slots=10240 prefill=   3199 decode= 171.3 acc=0.64 wall=37.3s rc=0
+2026-12-25 19:48:27 clean: starting the live strata container again
+2026-12-25 19:48:29 clean: window complete; power profile back to power-saver
+2026-12-25 19:48:30 flags: watchdog: window script (pid 579429) is gone; container already running
+2026-12-25 20:02:46 clean: stage src42: waiting for an idle CPU and 10m without chat
+2026-12-25 20:02:57 clean: stage src42: 6 runs; stopping the live strata container
+2026-12-25 20:03:50 OK  S42_I2M_32k_plain_r1               slots=10240 prefill=   2579 decode= 198.7 acc=0.67 wall=39.8s rc=0
+2026-12-25 20:04:37 OK  S42_I2M_32k_ours_r1                slots=10240 prefill=   2794 decode= 196.2 acc=0.61 wall=36.9s rc=0
+2026-12-25 20:05:26 OK  S42_I2M_32k_slowhc_r1              slots=10240 prefill=   2802 decode= 197.9 acc=0.60 wall=37.8s rc=0
+2026-12-25 20:06:13 OK  S42_I2M_32k_slowhc_r2              slots=10240 prefill=   2802 decode= 196.3 acc=0.60 wall=37.0s rc=0
+2026-12-25 20:07:01 OK  S42_I2M_32k_ours_r2                slots=10240 prefill=   2802 decode= 196.3 acc=0.61 wall=36.8s rc=0
+2026-12-25 20:07:49 OK  S42_I2M_32k_plain_r2               slots=10240 prefill=   2575 decode= 200.3 acc=0.68 wall=37.7s rc=0
+2026-12-25 20:07:49 clean: starting the live strata container again
+2026-12-25 20:07:51 clean: window complete; power profile back to power-saver
+2026-12-25 20:07:53 flags: watchdog: window script (pid 599204) is gone; container already running
+2026-12-25 20:07:55 clean: stage sw42: waiting for an idle CPU and 10m without chat
+2026-12-25 20:08:06 clean: stage sw42: 9 runs; stopping the live strata container
+2026-12-25 20:08:58 OK  W42_I2M_32k_base_r1                slots=10240 prefill=   2794 decode= 196.1 acc=0.61 wall=39.1s rc=0
+2026-12-25 20:09:46 OK  W42_I2M_32k_noexpv2_r1             slots=10240 prefill=   2800 decode= 196.3 acc=0.61 wall=36.9s rc=0
+2026-12-25 20:10:33 OK  W42_I2M_32k_noexpv2k_r1            slots=10240 prefill=   2800 decode= 196.0 acc=0.60 wall=36.9s rc=0
+2026-12-25 20:11:39 OK  W42_I2M_32k_noattnv3_r1            slots=10240 prefill=   2797 decode= 195.9 acc=0.60 wall=54.9s rc=0
+2026-12-25 20:12:26 OK  W42_I2M_32k_nosellong_r1           slots=10240 prefill=   2802 decode= 196.3 acc=0.60 wall=36.9s rc=0
+2026-12-25 20:13:14 OK  W42_I2M_32k_nogdnsplit_r1          slots=10240 prefill=   2801 decode= 203.5 acc=0.62 wall=37.0s rc=0
+2026-12-25 20:14:01 OK  W42_I2M_32k_lanecell_r1            slots=10240 prefill=   2934 decode= 197.3 acc=0.61 wall=36.3s rc=0
+2026-12-25 20:14:48 OK  W42_I2M_32k_oldset_r1              slots=10240 prefill=   2934 decode= 201.0 acc=0.60 wall=36.2s rc=0
+2026-12-25 20:15:35 OK  W42_I2M_32k_base2_r1               slots=10240 prefill=   2801 decode= 195.4 acc=0.60 wall=37.0s rc=0
+2026-12-25 20:15:35 clean: starting the live strata container again
+2026-12-25 20:15:38 clean: window complete; power profile back to power-saver
+2026-12-25 20:15:38 flags: watchdog: window script (pid 612275) is gone; container already running
+2026-12-25 20:16:22 clean: stage rd42: waiting for an idle CPU and 10m without chat
+2026-12-25 20:16:33 clean: stage rd42: 6 runs; stopping the live strata container
+2026-12-25 20:17:23 OK  R42_I2M_32k_base_r1                slots=10240 prefill=   2791 decode= 201.0 acc=0.59 wall=36.7s rc=0
+2026-12-25 20:18:11 OK  R42_I2M_32k_i8r24_r1               slots=10240 prefill=   3465 decode= 195.0 acc=0.56 wall=37.4s rc=0
+2026-12-25 20:18:57 OK  R42_I2M_32k_i8r16_r1               slots=10240 prefill=   3616 decode= 191.7 acc=0.56 wall=35.6s rc=0
+2026-12-25 20:19:44 OK  R42_I2M_32k_k8r16_r1               slots=10240 prefill=   2800 decode= 200.5 acc=0.60 wall=36.7s rc=0
+2026-12-25 20:20:30 OK  R42_I2M_32k_i8r24n_r1              slots=10240 prefill=   3558 decode= 189.9 acc=0.56 wall=35.0s rc=0
+2026-12-25 20:21:17 OK  R42_I2M_32k_base2_r1               slots=10240 prefill=   2794 decode= 201.5 acc=0.59 wall=36.9s rc=0
+2026-12-25 20:21:17 clean: starting the live strata container again
+2026-12-25 20:21:20 clean: window complete; power profile back to power-saver
+2026-12-25 20:21:21 flags: watchdog: window script (pid 630689) is gone; container already running
+2026-12-25 20:22:06 clean: stage ck42: waiting for an idle CPU and 10m without chat
+2026-12-25 20:22:17 clean: stage ck42: 6 runs; stopping the live strata container
+2026-12-25 20:23:01 OK  C42_I2M_32k_p32_r1                 slots=10240 prefill=   3340 decode= 191.8 acc=0.57 wall=30.3s rc=0
+2026-12-25 20:23:34 OK  C42_I2M_32k_p16_r1                 slots=10240 prefill=   3751 decode= 195.0 acc=0.57 wall=22.7s rc=0
+2026-12-25 20:24:05 OK  C42_I2M_32k_p8_r1                  slots=10240 prefill=   3673 decode= 195.2 acc=0.57 wall=20.4s rc=0
+2026-12-25 20:24:36 OK  C42_I2M_32k_p4_r1                  slots=10240 prefill=   3446 decode= 195.2 acc=0.57 wall=20.9s rc=0
+2026-12-25 20:25:08 OK  C42_I2M_32k_p16tune_r1             slots=10240 prefill=   3748 decode= 195.2 acc=0.57 wall=20.6s rc=0
+2026-12-25 20:25:48 OK  C42_I2M_32k_p32b_r1                slots=10240 prefill=   3600 decode= 191.9 acc=0.57 wall=30.2s rc=0
+2026-12-25 20:25:48 clean: starting the live strata container again
+2026-12-25 20:25:51 clean: window complete; power profile back to power-saver
+2026-12-25 20:25:51 flags: watchdog: window script (pid 644060) is gone; container already running
+2026-12-25 20:27:13 clean: stage lib42: waiting for an idle CPU and 10m without chat
+2026-12-25 20:27:24 clean: stage lib42: 4 runs; stopping the live strata container
+2026-12-25 20:28:01 OK  L42_I2M_32k_ours_r1                slots=10240 prefill=   3754 decode= 195.6 acc=0.57 wall=24.4s rc=0
+2026-12-25 20:28:31 OK  L42_I2M_32k_pkgbin_r1              slots=10240 prefill=   5259 decode= 186.3 acc=0.58 wall=18.5s rc=0
+2026-12-25 20:28:59 OK  L42_I2M_32k_pkglibs_r1             slots=10240 prefill=   4918 decode= 210.7 acc=0.65 wall=18.2s rc=0
+2026-12-25 20:29:31 OK  L42_I2M_32k_ours2_r1               slots=10240 prefill=   3752 decode= 195.2 acc=0.57 wall=20.7s rc=0
+2026-12-25 20:29:31 clean: starting the live strata container again
+2026-12-25 20:29:33 clean: window complete; power profile back to power-saver
+2026-12-25 20:29:34 clean: stage ag42: waiting for an idle CPU and 10m without chat
+2026-12-25 20:29:44 clean: stage ag42: 2 runs; stopping the live strata container
+2026-12-25 20:32:52 agent_eval I2M+v42: solved 10/10, bugs fixed 30/30
+2026-12-25 20:36:06 agent_eval I2M+v42.b: solved 10/10, bugs fixed 30/30
+2026-12-25 20:36:06 clean: starting the live strata container again
+2026-12-25 20:36:09 clean: window complete; power profile back to power-saver
+2026-12-25 20:36:11 flags: watchdog: window script (pid 664153) is gone; container already running
+2026-12-25 20:36:52 clean: stage lt42: waiting for an idle CPU and 10m without chat
+2026-12-25 20:37:02 clean: stage lt42: 3 runs; stopping the live strata container
+2026-12-25 20:37:37 OK  T42_I2M_32k_lt_r1                  slots=10240 prefill=   3752 decode= 195.3 acc=0.57 wall=21.4s rc=0
+2026-12-25 20:38:06 OK  T42_I2M_32k_ltblas_r1              slots=10240 prefill=   5286 decode= 214.4 acc=0.65 wall=17.7s rc=0
+2026-12-25 20:38:37 OK  T42_I2M_32k_lt2_r1                 slots=10240 prefill=   3744 decode= 194.4 acc=0.57 wall=20.7s rc=0
+2026-12-25 20:38:37 clean: starting the live strata container again
+2026-12-25 20:38:39 clean: window complete; power profile back to power-saver
+2026-12-25 20:38:41 flags: watchdog: window script (pid 683746) is gone; container already running
+2026-12-25 20:39:56 clean: stage q42: waiting for 10m without chat
+2026-12-25 20:39:56 clean: stage q42: 2 runs; stopping the live strata container
+2026-12-25 20:42:09 quality I2M+v42: rc=0 in 129 s
+2026-12-25 20:44:04 quality I2M+v42lt: rc=0 in 115 s
+2026-12-25 20:44:04 clean: starting the live strata container again
+2026-12-25 20:44:07 clean: window complete; power profile back to power-saver
+2026-12-25 20:44:08 flags: watchdog: window script (pid 690613) is gone; container already running
+2026-12-25 20:44:09 clean: stage ag42lt: waiting for an idle CPU and 10m without chat
+2026-12-25 20:44:19 clean: stage ag42lt: 1 runs; stopping the live strata container
+2026-12-25 20:46:57 agent_eval I2M+v42lt: solved 10/10, bugs fixed 30/30
+2026-12-25 20:46:57 clean: starting the live strata container again
+2026-12-25 20:46:59 clean: window complete; power profile back to power-saver
+2026-12-25 20:47:02 flags: watchdog: window script (pid 693367) is gone; container already running
+2026-12-25 20:47:24 clean: stage ex42: waiting for 10m without chat
+2026-12-25 20:47:24 clean: stage ex42: 1 runs; stopping the live strata container
+2026-12-25 20:52:40 exam_eval I2M+v42lt mmlu: 641/1200 in 305 s
+2026-12-25 21:04:33 exam_eval I2M+v42lt math: 135/150 in 713 s
+2026-12-25 21:04:35 clean: starting the live strata container again
+2026-12-25 21:04:38 clean: window complete; power profile back to power-saver
+2026-12-25 21:04:38 flags: watchdog: window script (pid 702880) is gone; container already running
+2026-12-25 21:47:59 exam_eval I2M+v42live mmlu: 642/1200 in 291 s
+2026-12-25 21:59:31 exam_eval I2M+v42live math: 134/150 in 691 s
+2026-12-25 22:00:53 clean: stage tr42: waiting for an idle CPU and 10m without chat
+2026-12-25 22:13:56 clean: stage tr42: 1 runs; stopping the live strata container
+2026-12-25 22:14:41 clean: starting the live strata container again
+2026-12-25 22:14:43 clean: window complete; power profile back to power-saver
+2026-12-25 22:14:44 flags: watchdog: window script (pid 787717) is gone; container already running
+2026-12-25 23:21:06 clean: stage gr42: waiting for an idle CPU and 10m without chat
+2026-12-25 23:21:17 clean: stage gr42: 11 runs; stopping the live strata container
+2026-12-25 23:22:21 OK  G42_I2M_32k_base_r1                slots=10240 prefill=   3756 decode= 192.3 acc=0.56 wall=51.2s rc=0
+2026-12-25 23:22:52 OK  G42_I2M_32k_rpw2_r1                slots=10240 prefill=   3759 decode= 192.4 acc=0.56 wall=20.7s rc=0
+2026-12-25 23:23:23 OK  G42_I2M_32k_rpw1_r1                slots=10240 prefill=   3757 decode= 194.2 acc=0.56 wall=20.7s rc=0
+2026-12-25 23:23:55 OK  G42_I2M_32k_g1_r1                  slots=10240 prefill=   3757 decode= 194.2 acc=0.56 wall=20.6s rc=0
+2026-12-25 23:24:26 OK  G42_I2M_32k_g4_r1                  slots=10240 prefill=   3759 decode= 193.5 acc=0.56 wall=20.6s rc=0
+2026-12-25 23:24:57 OK  G42_I2M_32k_g8_r1                  slots=10240 prefill=   3755 decode= 195.2 acc=0.56 wall=20.5s rc=0
+2026-12-25 23:25:28 OK  G42_I2M_32k_rdna_r1                slots=10240 prefill=   3756 decode= 196.0 acc=0.57 wall=20.7s rc=0
+2026-12-25 23:25:59 OK  G42_I2M_32k_rpw2g4_r1              slots=10240 prefill=   3757 decode= 192.6 acc=0.56 wall=20.6s rc=0
+2026-12-25 23:26:30 OK  G42_I2M_32k_arch_r1                slots=10240 prefill=   3755 decode= 215.9 acc=0.63 wall=20.0s rc=0
+2026-12-25 23:27:01 OK  G42_I2M_32k_archx_r1               slots=10240 prefill=   3758 decode= 196.8 acc=0.56 wall=20.5s rc=0
+2026-12-25 23:27:32 OK  G42_I2M_32k_base2_r1               slots=10240 prefill=   3759 decode= 192.2 acc=0.56 wall=20.6s rc=0
+2026-12-25 23:27:32 clean: starting the live strata container again
+2026-12-25 23:27:35 clean: window complete; power profile back to power-saver
+2026-12-25 23:27:35 flags: watchdog: window script (pid 832973) is gone; container already running
+2026-12-25 23:27:35 clean: stage gate42: waiting for an idle CPU and 10m without chat
+2026-12-25 23:27:46 clean: stage gate42: 5 runs; stopping the live strata container
+2026-12-25 23:28:25 OK  RG42_I2M_32k_base_r1               slots=10240 prefill=   3751 decode= 195.7 acc=0.56 wall=25.9s rc=0
+2026-12-25 23:29:01 OK  RG42_I2M_32k_gate_r1               slots=10240 prefill=   3758 decode= 199.5 acc=0.56 wall=25.5s rc=0
+2026-12-25 23:29:37 OK  RG42_I2M_32k_arch_r1               slots=10240 prefill=   3764 decode= 207.9 acc=0.60 wall=25.1s rc=0
+2026-12-25 23:30:13 OK  RG42_I2M_32k_gate2_r1              slots=10240 prefill=   3756 decode= 200.1 acc=0.56 wall=25.5s rc=0
+2026-12-25 23:30:49 OK  RG42_I2M_32k_base2_r1              slots=10240 prefill=   3759 decode= 196.3 acc=0.56 wall=25.7s rc=0
+2026-12-25 23:30:49 clean: starting the live strata container again
+2026-12-25 23:30:52 clean: window complete; power profile back to power-saver
+2026-12-25 23:30:52 flags: watchdog: window script (pid 853884) is gone; container already running
+2026-12-25 23:31:35 clean: stage arch42: waiting for an idle CPU and 10m without chat
+2026-12-25 23:31:45 clean: stage arch42: 6 runs; stopping the live strata container
+2026-12-25 23:32:25 OK  AR42_I2M_32k_gate_r1               slots=10240 prefill=   3764 decode= 196.9 acc=0.56 wall=25.7s rc=0
+2026-12-25 23:33:00 OK  AR42_I2M_32k_archgate_r1           slots=10240 prefill=   3754 decode= 210.7 acc=0.60 wall=25.0s rc=0
+2026-12-25 23:33:36 OK  AR42_I2M_32k_arch_r1               slots=10240 prefill=   3755 decode= 209.8 acc=0.60 wall=25.1s rc=0
+2026-12-25 23:34:12 OK  AR42_I2M_32k_archgate2_r1          slots=10240 prefill=   3757 decode= 208.4 acc=0.60 wall=25.2s rc=0
+2026-12-25 23:34:47 OK  AR42_I2M_32k_arch2_r1              slots=10240 prefill=   3759 decode= 210.1 acc=0.60 wall=25.0s rc=0
+2026-12-25 23:35:23 OK  AR42_I2M_32k_gate2_r1              slots=10240 prefill=   3760 decode= 199.5 acc=0.56 wall=25.5s rc=0
+2026-12-25 23:35:23 clean: starting the live strata container again
+2026-12-25 23:35:26 clean: window complete; power profile back to power-saver
+2026-12-25 23:35:28 flags: watchdog: window script (pid 864086) is gone; container already running
+2026-12-25 23:35:30 clean: stage st42: waiting for an idle CPU and 10m without chat
+2026-12-25 23:35:40 clean: stage st42: 7 runs; stopping the live strata container
+2026-12-25 23:36:19 OK  ST42_I2M_32k_gate_r1               slots=10240 prefill=   3759 decode= 197.0 acc=0.56 wall=25.7s rc=0
+2026-12-25 23:37:06 OK  ST42_I2M_32k_shstream_r1           slots=10240 prefill=   3754 decode=  98.1 acc=0.54 wall=36.1s rc=0
+2026-12-25 23:37:42 OK  ST42_I2M_32k_convab_r1             slots=10240 prefill=   3750 decode= 199.9 acc=0.56 wall=25.5s rc=0
+2026-12-25 23:38:18 OK  ST42_I2M_32k_onecommit_r1          slots=10240 prefill=   3750 decode= 196.9 acc=0.56 wall=25.7s rc=0
+2026-12-25 23:38:55 OK  ST42_I2M_32k_gate2_r1              slots=10240 prefill=   3754 decode= 199.3 acc=0.56 wall=25.6s rc=0
+2026-12-25 23:39:41 OK  ST42_I2M_32k_shstream2_r1          slots=10240 prefill=   3751 decode=  97.8 acc=0.54 wall=36.2s rc=0
+2026-12-25 23:40:17 OK  ST42_I2M_32k_convab2_r1            slots=10240 prefill=   3750 decode= 200.6 acc=0.56 wall=25.5s rc=0
+2026-12-25 23:40:17 clean: starting the live strata container again
+2026-12-25 23:40:20 clean: window complete; power profile back to power-saver
+2026-12-25 23:40:21 flags: watchdog: window script (pid 876721) is gone; container already running
+2026-12-25 23:40:55 clean: stage ex42n: waiting for 10m without chat
+2026-12-25 23:40:55 clean: stage ex42n: 1 runs; stopping the live strata container
+2026-12-25 23:46:41 exam_eval I2M+v42n mmlu: 638/1200 in 335 s
+2026-12-25 23:57:01 exam_eval I2M+v42n math: 135/150 in 620 s
+2026-12-25 23:57:02 clean: starting the live strata container again
+2026-12-25 23:57:04 clean: window complete; power profile back to power-saver
+2026-12-25 23:57:05 flags: watchdog: window script (pid 890874) is gone; container already running
+2026-12-25 23:57:09 clean: stage b642: waiting for an idle CPU and 10m without chat
+2026-12-25 23:57:20 clean: stage b642: 7 runs; stopping the live strata container
+2026-12-25 23:58:03 OK  B642_I2M_32k_n_r1                  slots=10240 prefill=   3765 decode= 211.7 acc=0.60 wall=29.8s rc=0
+2026-12-25 23:58:46 OK  B642_I2M_32k_dedup_r1              slots=10240 prefill=   3758 decode= 210.7 acc=0.60 wall=31.7s rc=0
+2026-12-25 23:59:30 OK  B642_I2M_32k_b2_r1                 slots=10240 prefill=   3761 decode= 211.1 acc=0.60 wall=34.2s rc=0
+2026-12-26 00:00:12 OK  B642_I2M_32k_b4_r1                 slots=10240 prefill=   3763 decode= 209.6 acc=0.59 wall=31.3s rc=0
+2026-12-26 00:00:54 OK  B642_I2M_32k_n2_r1                 slots=10240 prefill=   3761 decode= 209.2 acc=0.60 wall=31.3s rc=0
+2026-12-26 00:01:36 OK  B642_I2M_32k_dedup2_r1             slots=10240 prefill=   3760 decode= 213.7 acc=0.60 wall=31.3s rc=0
+2026-12-26 00:02:18 OK  B642_I2M_32k_b2b_r1                slots=10240 prefill=   3762 decode= 210.7 acc=0.60 wall=31.3s rc=0
+2026-12-26 00:02:18 clean: starting the live strata container again
+2026-12-26 00:02:20 clean: window complete; power profile back to power-saver
+2026-12-26 00:02:21 clean: stage df42: waiting for an idle CPU and 10m without chat
+2026-12-26 00:02:32 clean: stage df42: 5 runs; stopping the live strata container
+2026-12-26 00:03:08 OK  DF42_I2M_32k_s4_r1                 slots=10240 prefill=   3786 decode= 210.2 acc=0.55 wall=22.9s rc=0
+2026-12-26 00:03:39 OK  DF42_I2M_32k_s5c35_r1              slots=10240 prefill=   3781 decode= 216.9 acc=0.64 wall=20.0s rc=0
+2026-12-26 00:04:09 OK  DF42_I2M_32k_s6c35_r1              slots=10240 prefill=   3786 decode= 223.8 acc=0.62 wall=19.9s rc=0
+2026-12-26 00:04:40 OK  DF42_I2M_32k_s6c50_r1              slots=10240 prefill=   3785 decode= 217.4 acc=0.71 wall=20.1s rc=0
+2026-12-26 00:05:10 OK  DF42_I2M_32k_s8c35_r1              slots=10240 prefill=   3783 decode= 222.2 acc=0.60 wall=19.8s rc=0
+2026-12-26 00:05:10 clean: starting the live strata container again
+2026-12-26 00:05:13 clean: window complete; power profile back to power-saver
+2026-12-26 00:05:14 flags: watchdog: window script (pid 925704) is gone; container already running
+2026-12-26 00:47:42 clean: stage dr42: waiting for an idle CPU and 10m without chat
+2026-12-26 00:58:02 clean: stage dr42: 5 runs; stopping the live strata container
+2026-12-26 01:04:24 clean: starting the live strata container again
+2026-12-26 01:04:27 clean: window complete; power profile back to power-saver
+2026-12-26 01:04:28 flags: watchdog: window script (pid 964646) is gone; container already running
+2026-12-26 01:04:31 clean: stage dq42: waiting for an idle CPU and 10m without chat
+2026-12-26 01:04:42 clean: stage dq42: 2 runs; stopping the live strata container
+2026-12-26 01:07:04 clean: starting the live strata container again
+2026-12-26 01:07:06 clean: window complete; power profile back to power-saver
+2026-12-26 01:07:07 clean: stage wc42: waiting for an idle CPU and 10m without chat
+2026-12-26 01:07:17 clean: stage wc42: 4 runs; stopping the live strata container
+2026-12-26 01:07:53 OK  WC42_I2M_32k_cyc_r1                slots=10240 prefill=   3757 decode= 172.3 acc=0.52 wall=21.2s rc=0
+2026-12-26 01:09:21 clean: starting the live strata container again
+2026-12-26 01:09:24 clean: window complete; power profile back to power-saver
+2026-12-26 01:09:25 clean: stage dr42: waiting for an idle CPU and 10m without chat
+2026-12-26 01:09:36 clean: stage dr42: 6 runs; stopping the live strata container
+2026-12-26 01:16:26 clean: starting the live strata container again
+2026-12-26 01:16:28 clean: window complete; power profile back to power-saver
+2026-12-26 01:16:30 flags: watchdog: window script (pid 987793) is gone; container already running
+2026-12-26 01:20:35 clean: stage gl42: waiting for an idle CPU and 10m without chat
+2026-12-26 01:20:45 clean: stage gl42: 4 runs; stopping the live strata container
+2026-12-26 01:21:20 OK  GL42_I2M_32k_old_r1                slots=10240 prefill=   3769 decode= 208.4 acc=0.56 wall=20.2s rc=0
+2026-12-26 01:21:31 clean: starting the live strata container again
+2026-12-26 01:21:33 clean: window complete; power profile back to power-saver
+2026-12-26 01:21:34 clean: stage td42: waiting for an idle CPU and 10m without chat
+2026-12-26 01:21:34 flags: watchdog: window script (pid 999253) is gone; container already running
+2026-12-26 01:21:44 clean: stage td42: 1 runs; stopping the live strata container
+2026-12-26 01:21:45 clean: stage gl42: waiting for an idle CPU and 10m without chat
+2026-12-26 01:21:56 clean: stage gl42: 3 runs; stopping the live strata container
+2026-12-26 01:22:07 waiting for an idle CPU: 1.02 cores used by {'strata-42lean': 0.63, 'strata-host': 0.32, 'claude': 0.02}
+2026-12-26 01:22:18 clean: starting the live strata container again
+2026-12-26 01:22:20 clean: window complete; power profile back to power-saver
+2026-12-26 01:22:58 OK  GL42_I2M_32k_lean_r1               slots=10240 prefill=   3753 decode= 206.4 acc=0.55 wall=20.7s rc=0
+2026-12-26 01:23:31 OK  GL42_I2M_32k_lean2_r1              slots=10240 prefill=   3757 decode= 202.6 acc=0.55 wall=20.2s rc=0
+2026-12-26 01:24:02 OK  GL42_I2M_32k_lean1_r1              slots=10240 prefill=   3751 decode= 201.5 acc=0.54 wall=20.4s rc=0
+2026-12-26 01:24:02 clean: starting the live strata container again
+2026-12-26 01:24:02 clean: window complete; power profile back to performance
+2026-12-26 01:24:04 flags: watchdog: window script (pid 1001795) is gone; container already running
+2026-12-26 01:25:00 clean: stage dr44: waiting for an idle CPU and 10m without chat
+2026-12-26 01:25:10 clean: stage dr44: 3 runs; stopping the live strata container
+2026-12-26 01:25:21 clean: waiting for an idle CPU: 0.93 cores used by {'containerd': 0.26, 'kworker/u48:4-btrfs-endio': 0.07, 'kworker/u48:13-btrfs-endio': 0.07}
+2026-12-26 01:25:52 clean: waiting for an idle CPU: 1.25 cores used by {'containerd': 1.18, 'claude': 0.01, 'dockerd': 0.01}
+2026-12-26 01:30:30 clean: starting the live strata container again
+2026-12-26 01:30:30 clean: window complete; power profile back to performance
+2026-12-26 01:30:30 flags: watchdog: window script (pid 1009728) is gone; container already running
+2026-12-26 01:30:32 clean: stage ag43: waiting for an idle CPU and 10m without chat
+2026-12-26 01:30:43 clean: stage ag43: 2 runs; stopping the live strata container
+2026-12-26 01:36:39 agent_eval I2M+v42n: solved 20/20, bugs fixed 60/60
+2026-12-26 01:42:16 agent_eval I2M+v42df6p50: solved 20/20, bugs fixed 60/60
+2026-12-26 01:42:16 clean: starting the live strata container again
+2026-12-26 01:42:17 clean: window complete; power profile back to performance
+2026-12-26 01:42:17 flags: watchdog: window script (pid 1016417) is gone; container already running
+2026-12-26 01:42:23 clean: stage ex43: waiting for 10m without chat
+2026-12-26 01:42:23 clean: stage ex43: 1 runs; stopping the live strata container
+2026-12-26 01:48:02 exam_eval I2M+v42df6p50 mmlu: 638/1200 in 330 s
+2026-12-26 01:57:17 exam_eval I2M+v42df6p50 math: 135/150 in 555 s
+2026-12-26 01:57:18 clean: starting the live strata container again
+2026-12-26 01:57:19 clean: window complete; power profile back to performance
+2026-12-26 01:57:19 flags: watchdog: window script (pid 1053103) is gone; container already running
+2026-12-26 06:12:55 agent_eval I2M+v42drs8: solved 20/20, bugs fixed 60/60
+2026-12-26 06:17:36 exam_eval I2M+v42drs8 mmlu: 637/1200 in 263 s
+2026-12-26 06:25:43 exam_eval I2M+v42drs8 math: 134/150 in 487 s
+2026-12-26 06:31:37 agent_eval I2M+v42ds1: solved 20/20, bugs fixed 60/60
+2026-12-26 06:39:28 exam_eval I2M+v42ds1 mmlu: 629/1200 in 329 s
+2026-12-26 06:48:15 exam_eval I2M+v42ds1 math: 132/150 in 526 s
+2026-12-26 06:50:09 agent_eval I2M+v42dpsel: solved 6/6, bugs fixed 18/18
+2026-12-26 06:52:10 agent_eval I2M+v42dpatt: solved 6/6, bugs fixed 18/18
+2026-12-26 07:19:29 agent_eval I2M+v42dpsa: solved 20/20, bugs fixed 60/60
+2026-12-26 09:10:02 agent_eval I2M+v42dpsa.b: solved 20/20, bugs fixed 60/60
+2026-12-26 09:24:08 exam_eval I2M+v42dpsa mmlu: 647/1200 in 313 s
+2026-12-26 09:32:42 exam_eval I2M+v42dpsa math: 134/150 in 514 s
+2026-12-26 09:37:33 agent_eval I2M+v42dpsa2: solved 20/20, bugs fixed 60/60
+2026-12-26 09:52:55 agent_eval I2M+v42dpsc2: solved 20/20, bugs fixed 60/60
+2026-12-26 10:01:44 agent_eval I2M+v42df6p50.t1: solved 20/20, bugs fixed 60/60
+2026-12-26 10:09:19 agent_eval I2M+v42ds1.t1: solved 20/20, bugs fixed 60/60
+2026-12-26 10:17:17 agent_eval I2M+v42dpsa2.t1: solved 20/20, bugs fixed 60/60
+2026-12-26 10:25:40 agent_eval I2M+v42df6p50.t2: solved 20/20, bugs fixed 60/60
+2026-12-26 10:33:34 agent_eval I2M+v42ds1.t2: solved 20/20, bugs fixed 60/60
+2026-12-26 10:40:15 agent_eval I2M+v42dpsa2.t2: solved 20/20, bugs fixed 60/60
+2026-12-26 12:00:21 exam_eval I2M+v42dpsa2 mmlu: 641/1200 in 309 s
+2026-12-26 12:09:01 exam_eval I2M+v42dpsa2 math: 135/150 in 520 s
+2026-12-26 18:46:41 clean: stage up44: waiting for an idle CPU and 10m without chat
+2026-12-26 18:47:22 clean: stage up44: 40 runs; stopping the live strata container
+2026-12-26 18:48:10 OK  U44_I2M_32k_lane-swaps_A1_r1       slots=10240 prefill=   3627 decode= 183.2 acc=0.56 wall=34.8s rc=0
+2026-12-26 18:48:49 OK  U44_I2M_32k_lane-swaps_B1_r1       slots=10240 prefill=   3464 decode= 171.5 acc=0.56 wall=28.3s rc=0
+2026-12-26 18:49:33 OK  U44_I2M_32k_lane-swaps_B2_r1       slots=10240 prefill=   2998 decode= 137.5 acc=0.56 wall=33.3s rc=0
+2026-12-26 18:50:13 OK  U44_I2M_32k_lane-swaps_A2_r1       slots=10240 prefill=   3542 decode= 154.2 acc=0.56 wall=29.7s rc=0
+2026-12-26 18:50:55 OK  U44_I2M_32k_one-wave_A1_r1         slots=10240 prefill=   3634 decode= 147.9 acc=0.56 wall=31.5s rc=0
+2026-12-26 18:51:41 OK  U44_I2M_32k_one-wave_B1_r1         slots=10240 prefill=   2911 decode= 124.2 acc=0.56 wall=34.7s rc=0
+2026-12-26 18:52:24 OK  U44_I2M_32k_one-wave_B2_r1         slots=10240 prefill=   3620 decode= 139.6 acc=0.56 wall=32.7s rc=0
+2026-12-26 18:53:03 OK  U44_I2M_32k_one-wave_A2_r1         slots=10240 prefill=   3615 decode= 169.1 acc=0.56 wall=28.2s rc=0
+2026-12-26 18:53:41 OK  U44_I2M_32k_kquant-pair_A1_r1      slots=10240 prefill=   3618 decode= 185.7 acc=0.56 wall=27.6s rc=0
+2026-12-26 18:54:19 OK  U44_I2M_32k_kquant-pair_B1_r1      slots=10240 prefill=   3572 decode= 188.1 acc=0.56 wall=27.2s rc=0
+2026-12-26 18:54:59 OK  U44_I2M_32k_kquant-pair_B2_r1      slots=10240 prefill=   3626 decode= 152.4 acc=0.56 wall=30.1s rc=0
+2026-12-26 18:55:43 OK  U44_I2M_32k_kquant-pair_A2_r1      slots=10240 prefill=   2814 decode= 145.5 acc=0.56 wall=33.3s rc=0
+2026-12-26 18:56:23 OK  U44_I2M_32k_route-gate_A1_r1       slots=10240 prefill=   3628 decode= 162.8 acc=0.57 wall=28.7s rc=0
+2026-12-26 18:56:33 waiting for an idle CPU: 1.38 cores used by {'moonshine-serve': 1.18, 'chromium': 0.1, 'python3': 0.03}
+2026-12-26 18:57:04 waiting for an idle CPU: 1.58 cores used by {'moonshine-serve': 1.29, 'chromium': 0.1, 'agy': 0.04}
+2026-12-26 18:57:34 waiting for an idle CPU: 1.18 cores used by {'moonshine-serve': 0.93, 'chromium': 0.1, 'python3': 0.02}
+2026-12-26 18:58:34 OK  U44_I2M_32k_route-gate_B1_r1       slots=10240 prefill=   3576 decode= 150.5 acc=0.56 wall=29.8s rc=0
+2026-12-26 18:58:45 waiting for an idle CPU: 1.39 cores used by {'moonshine-serve': 1.18, 'chromium': 0.1, 'python3': 0.03}
+2026-12-26 18:59:43 OK  U44_I2M_32k_route-gate_B2_r1       slots=10240 prefill=   3629 decode= 188.9 acc=0.56 wall=26.9s rc=0
+2026-12-26 19:00:20 OK  U44_I2M_32k_route-gate_A2_r1       slots=10240 prefill=   3626 decode= 189.5 acc=0.56 wall=26.7s rc=0
+2026-12-26 19:00:57 OK  U44_I2M_32k_all_A1_r1              slots=10240 prefill=   3627 decode= 188.8 acc=0.56 wall=26.8s rc=0
+2026-12-26 19:01:34 OK  U44_I2M_32k_all_B1_r1              slots=10240 prefill=   3652 decode= 197.7 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:02:11 OK  U44_I2M_32k_all_B2_r1              slots=10240 prefill=   3651 decode= 198.5 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:02:48 OK  U44_I2M_32k_all_A2_r1              slots=10240 prefill=   3524 decode= 188.4 acc=0.56 wall=27.0s rc=0
+2026-12-26 19:03:26 OK  U44_I2M_32k_all_A2_r2              slots=10240 prefill=   3638 decode= 188.0 acc=0.56 wall=26.7s rc=0
+2026-12-26 19:04:02 OK  U44_I2M_32k_all_B2_r2              slots=10240 prefill=   3649 decode= 198.7 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:04:40 OK  U44_I2M_32k_all_B1_r2              slots=10240 prefill=   3652 decode= 189.6 acc=0.56 wall=26.8s rc=0
+2026-12-26 19:05:17 OK  U44_I2M_32k_all_A1_r2              slots=10240 prefill=   3612 decode= 187.9 acc=0.56 wall=27.0s rc=0
+2026-12-26 19:05:54 OK  U44_I2M_32k_route-gate_A2_r2       slots=10240 prefill=   3704 decode= 191.0 acc=0.56 wall=26.5s rc=0
+2026-12-26 19:06:31 OK  U44_I2M_32k_route-gate_B2_r2       slots=10240 prefill=   3722 decode= 194.5 acc=0.56 wall=26.4s rc=0
+2026-12-26 19:07:08 OK  U44_I2M_32k_route-gate_B1_r2       slots=10240 prefill=   3723 decode= 194.2 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:07:45 OK  U44_I2M_32k_route-gate_A1_r2       slots=10240 prefill=   3724 decode= 190.9 acc=0.56 wall=26.4s rc=0
+2026-12-26 19:08:22 OK  U44_I2M_32k_kquant-pair_A2_r2      slots=10240 prefill=   3725 decode= 191.2 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:08:59 OK  U44_I2M_32k_kquant-pair_B2_r2      slots=10240 prefill=   3725 decode= 192.1 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:09:36 OK  U44_I2M_32k_kquant-pair_B1_r2      slots=10240 prefill=   3720 decode= 190.4 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:10:13 OK  U44_I2M_32k_kquant-pair_A1_r2      slots=10240 prefill=   3725 decode= 190.5 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:10:50 OK  U44_I2M_32k_one-wave_A2_r2         slots=10240 prefill=   3723 decode= 190.6 acc=0.56 wall=26.4s rc=0
+2026-12-26 19:11:27 OK  U44_I2M_32k_one-wave_B2_r2         slots=10240 prefill=   3720 decode= 191.1 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:12:04 OK  U44_I2M_32k_one-wave_B1_r2         slots=10240 prefill=   3729 decode= 189.8 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:12:41 OK  U44_I2M_32k_one-wave_A1_r2         slots=10240 prefill=   3713 decode= 187.3 acc=0.56 wall=26.6s rc=0
+2026-12-26 19:13:18 OK  U44_I2M_32k_lane-swaps_A2_r2       slots=10240 prefill=   3724 decode= 191.0 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:13:55 OK  U44_I2M_32k_lane-swaps_B2_r2       slots=10240 prefill=   3742 decode= 192.6 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:14:31 OK  U44_I2M_32k_lane-swaps_B1_r2       slots=10240 prefill=   3751 decode= 193.1 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:15:08 OK  U44_I2M_32k_lane-swaps_A1_r2       slots=10240 prefill=   3721 decode= 190.3 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:15:08 clean: starting the live strata container again
+2026-12-26 19:15:11 clean: window complete; power profile back to power-saver
+2026-12-26 19:15:12 flags: watchdog: window script (pid 1996657) is gone; container already running
+2026-12-26 19:15:49 clean: stage up44: waiting for an idle CPU and 10m without chat
+2026-12-26 19:16:00 clean: stage up44: 40 runs; stopping the live strata container
+2026-12-26 19:16:39 OK  U44_I2M_32k_lane-swaps_A1_r3       slots=10240 prefill=   3727 decode= 191.0 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:17:16 OK  U44_I2M_32k_lane-swaps_B1_r3       slots=10240 prefill=   3751 decode= 193.0 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:17:53 OK  U44_I2M_32k_lane-swaps_B2_r3       slots=10240 prefill=   3743 decode= 192.7 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:18:30 OK  U44_I2M_32k_lane-swaps_A2_r3       slots=10240 prefill=   3725 decode= 191.3 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:19:07 OK  U44_I2M_32k_one-wave_A1_r3         slots=10240 prefill=   3727 decode= 190.9 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:19:43 OK  U44_I2M_32k_one-wave_B1_r3         slots=10240 prefill=   3725 decode= 192.8 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:20:20 OK  U44_I2M_32k_one-wave_B2_r3         slots=10240 prefill=   3722 decode= 192.3 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:20:57 OK  U44_I2M_32k_one-wave_A2_r3         slots=10240 prefill=   3721 decode= 190.5 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:21:34 OK  U44_I2M_32k_kquant-pair_A1_r3      slots=10240 prefill=   3725 decode= 191.2 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:22:11 OK  U44_I2M_32k_kquant-pair_B1_r3      slots=10240 prefill=   3728 decode= 192.2 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:22:48 OK  U44_I2M_32k_kquant-pair_B2_r3      slots=10240 prefill=   3726 decode= 192.1 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:23:24 OK  U44_I2M_32k_kquant-pair_A2_r3      slots=10240 prefill=   3723 decode= 191.5 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:24:01 OK  U44_I2M_32k_route-gate_A1_r3       slots=10240 prefill=   3724 decode= 191.3 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:24:38 OK  U44_I2M_32k_route-gate_B1_r3       slots=10240 prefill=   3720 decode= 194.8 acc=0.56 wall=26.0s rc=0
+2026-12-26 19:25:15 OK  U44_I2M_32k_route-gate_B2_r3       slots=10240 prefill=   3725 decode= 194.5 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:25:51 OK  U44_I2M_32k_route-gate_A2_r3       slots=10240 prefill=   3714 decode= 191.3 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:26:28 OK  U44_I2M_32k_all_A1_r3              slots=10240 prefill=   3724 decode= 191.0 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:27:05 OK  U44_I2M_32k_all_B1_r3              slots=10240 prefill=   3746 decode= 199.7 acc=0.56 wall=25.8s rc=0
+2026-12-26 19:27:41 OK  U44_I2M_32k_all_B2_r3              slots=10240 prefill=   3746 decode= 199.5 acc=0.56 wall=25.8s rc=0
+2026-12-26 19:28:18 OK  U44_I2M_32k_all_A2_r3              slots=10240 prefill=   3723 decode= 191.0 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:28:55 OK  U44_I2M_32k_all_A2_r4              slots=10240 prefill=   3721 decode= 191.2 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:29:31 OK  U44_I2M_32k_all_B2_r4              slots=10240 prefill=   3748 decode= 199.5 acc=0.56 wall=25.8s rc=0
+2026-12-26 19:30:08 OK  U44_I2M_32k_all_B1_r4              slots=10240 prefill=   3742 decode= 199.1 acc=0.56 wall=25.8s rc=0
+2026-12-26 19:30:44 OK  U44_I2M_32k_all_A1_r4              slots=10240 prefill=   3720 decode= 191.0 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:31:40 OK  U44_I2M_32k_route-gate_A2_r4       slots=10240 prefill=   3722 decode= 191.1 acc=0.56 wall=45.1s rc=0
+2026-12-26 19:32:21 OK  U44_I2M_32k_route-gate_B2_r4       slots=10240 prefill=   3721 decode= 194.4 acc=0.56 wall=29.7s rc=0
+2026-12-26 19:32:58 OK  U44_I2M_32k_route-gate_B1_r4       slots=10240 prefill=   3722 decode= 194.7 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:33:34 OK  U44_I2M_32k_route-gate_A1_r4       slots=10240 prefill=   3724 decode= 190.9 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:34:11 OK  U44_I2M_32k_kquant-pair_A2_r4      slots=10240 prefill=   3723 decode= 190.7 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:34:48 OK  U44_I2M_32k_kquant-pair_B2_r4      slots=10240 prefill=   3723 decode= 192.8 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:35:25 OK  U44_I2M_32k_kquant-pair_B1_r4      slots=10240 prefill=   3726 decode= 192.5 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:36:01 OK  U44_I2M_32k_kquant-pair_A1_r4      slots=10240 prefill=   3724 decode= 190.9 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:36:38 OK  U44_I2M_32k_one-wave_A2_r4         slots=10240 prefill=   3723 decode= 191.3 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:37:15 OK  U44_I2M_32k_one-wave_B2_r4         slots=10240 prefill=   3724 decode= 192.1 acc=0.56 wall=26.1s rc=0
+2026-12-26 19:37:52 OK  U44_I2M_32k_one-wave_B1_r4         slots=10240 prefill=   3726 decode= 192.6 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:38:28 OK  U44_I2M_32k_one-wave_A1_r4         slots=10240 prefill=   3726 decode= 191.3 acc=0.56 wall=26.2s rc=0
+2026-12-26 19:39:05 OK  U44_I2M_32k_lane-swaps_A2_r4       slots=10240 prefill=   3718 decode= 191.2 acc=0.56 wall=26.3s rc=0
+2026-12-26 19:39:42 OK  U44_I2M_32k_lane-swaps_B2_r4       slots=10240 prefill=   3749 decode= 192.8 acc=0.56 wall=26.0s rc=0
+2026-12-26 19:40:23 OK  U44_I2M_32k_lane-swaps_B1_r4       slots=10240 prefill=   3747 decode= 192.8 acc=0.56 wall=30.9s rc=0
+2026-12-26 19:41:07 OK  U44_I2M_32k_lane-swaps_A1_r4       slots=10240 prefill=   3720 decode= 190.9 acc=0.56 wall=32.4s rc=0
+2026-12-26 19:41:07 clean: starting the live strata container again
+2026-12-26 19:41:09 clean: window complete; power profile back to power-saver
+2026-12-26 19:41:10 flags: watchdog: window script (pid 2079935) is gone; container already running

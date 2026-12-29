@@ -1,0 +1,42 @@
+# --- secrets and runtime state: never commit ---
+# .env holds the API key (also in the backup-* folders); data/ holds the live run
+# config (config.json embeds the API key in plaintext), model packs, MTP layers,
+# the learned expert profile, conversation spill and engine logs.
+.env
+!**/.env.example
+docker/strata-qwen4/data/
+
+# --- large profiling artifacts (GPU core dumps are 15 GB+) ---
+*.gpu
+.rocprofv3/
+# regenerable via run_window.py; 222 MiB of CSV per trace
+benchmarks/long-context-2026-12-22/trace/
+# runtime state of the unattended benchmark window
+benchmarks/long-context-2026-12-22/window_fuse.pid
+benchmarks/long-context-2026-12-22/flags_fuse.pid
+benchmarks/long-context-2026-12-22/flags_abort
+benchmarks/long-context-2026-12-22/probe_fuse.pid
+benchmarks/long-context-2026-12-22/probe_abort
+benchmarks/long-context-2026-12-22/fu_fuse.pid
+benchmarks/long-context-2026-12-22/fu_abort
+benchmarks/long-context-2026-12-22/clean_abort
+
+# --- python ---
+__pycache__/
+*.py[cod]
+
+# --- OS / editor noise ---
+.DS_Store
+*.swp
+# per-token dumps, ~5 MB each; the scores are in reports/
+benchmarks/*/quality/*.tsv
+# experimental engine copy; changes are kept in patches/
+build-exp/
+build-42/
+build-44/
+gpucore.*
+benchmarks/*/prompts/math500.jsonl
+benchmarks/*/prompts/mmlu_pro.json
+# one-off server configs hold a throwaway key
+benchmarks/*/*/.*.config.json
+*.pid

@@ -1,0 +1,3 @@
+x-noarch: faults 1 after 541 s, 61 jobs
+x-nolfuse: faults 0 after 731 s, 91 jobs
+x-mtp: faults 0 after 739 s, 100 jobs

@@ -1,0 +1,19 @@
+2026-12-25 23:21:06 clean: stage gr42: waiting for an idle CPU and 10m without chat
+2026-12-25 23:21:17 clean: stage gr42: 11 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 23:22:21 OK  G42_I2M_32k_base_r1                slots=10240 prefill=   3756 decode= 192.3 acc=0.56 wall=51.2s rc=0
+2026-12-25 23:22:52 OK  G42_I2M_32k_rpw2_r1                slots=10240 prefill=   3759 decode= 192.4 acc=0.56 wall=20.7s rc=0
+2026-12-25 23:23:23 OK  G42_I2M_32k_rpw1_r1                slots=10240 prefill=   3757 decode= 194.2 acc=0.56 wall=20.7s rc=0
+2026-12-25 23:23:55 OK  G42_I2M_32k_g1_r1                  slots=10240 prefill=   3757 decode= 194.2 acc=0.56 wall=20.6s rc=0
+2026-12-25 23:24:26 OK  G42_I2M_32k_g4_r1                  slots=10240 prefill=   3759 decode= 193.5 acc=0.56 wall=20.6s rc=0
+2026-12-25 23:24:57 OK  G42_I2M_32k_g8_r1                  slots=10240 prefill=   3755 decode= 195.2 acc=0.56 wall=20.5s rc=0
+2026-12-25 23:25:28 OK  G42_I2M_32k_rdna_r1                slots=10240 prefill=   3756 decode= 196.0 acc=0.57 wall=20.7s rc=0
+2026-12-25 23:25:59 OK  G42_I2M_32k_rpw2g4_r1              slots=10240 prefill=   3757 decode= 192.6 acc=0.56 wall=20.6s rc=0
+2026-12-25 23:26:30 OK  G42_I2M_32k_arch_r1                slots=10240 prefill=   3755 decode= 215.9 acc=0.63 wall=20.0s rc=0
+2026-12-25 23:27:01 OK  G42_I2M_32k_archx_r1               slots=10240 prefill=   3758 decode= 196.8 acc=0.56 wall=20.5s rc=0
+2026-12-25 23:27:32 OK  G42_I2M_32k_base2_r1               slots=10240 prefill=   3759 decode= 192.2 acc=0.56 wall=20.6s rc=0
+2026-12-25 23:27:32 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 23:27:35 clean: window complete; power profile back to power-saver

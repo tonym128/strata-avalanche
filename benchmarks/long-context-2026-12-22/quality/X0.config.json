@@ -1,0 +1,40 @@
+{
+ "exe": "/home/tonym/Projects/avalanche/build/gfx1201/strata",
+ "args": [
+  "--pack",
+  "/home/tonym/Projects/strata/docker/strata-qwen4/data/packs/Qwen4-35B-A3B-MIX-S-Q3L0",
+  "--native",
+  "/home/tonym/Projects/strata/docker/strata-qwen4/data/mix/MIX-S-Q3L0/Qwen4-35B-A3B-MIX-S-Q3L0-00001-of-00002.gguf",
+  "--expert-cache",
+  "auto",
+  "--prefill",
+  "auto",
+  "--max-context",
+  "262144",
+  "--kv",
+  "k8v4",
+  "--kv-resident",
+  "32768",
+  "--pcie-frac",
+  "0",
+  "--vram-reserve-mib",
+  "512",
+  "--resident-budget-gib",
+  "19",
+  "--expert-profile",
+  "/home/tonym/Projects/strata/docker/strata-qwen4/data/run/qwen4-35b-learned-profile.bin",
+  "--native-head-gguf",
+  "/mnt/storage/models/heads/qwen4-35b-a3b-head-q4_0.gguf",
+  "--mtp",
+  "/home/tonym/Projects/strata/docker/strata-qwen4/data/mtp/Qwen4-35B-A3B-MIX-S-Q3L0",
+  "--spec",
+  "3"
+ ],
+ "env": {
+  "STRATA_ROUTE_TAIL_SKIP": "0",
+  "STRATA_HIPBLASLT_TABLE": "on",
+  "STRATA_ROUTE_WIN": "1",
+  "STRATA_PLE_AUTO_RAM": "1",
+  "STRATA_PF_FEWROWS": "1"
+ }
+}

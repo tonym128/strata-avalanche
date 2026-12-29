@@ -1,0 +1,20 @@
+{
+ "label": "v0.2.42q3s",
+ "turns": 195,
+ "tokens": 400115,
+ "calls": {
+  "run": 130,
+  "look": 17,
+  "write_file": 12,
+  "edit_file": 33,
+  "read_file": 9
+ },
+ "errors": 2,
+ "cut_off": 2,
+ "shortened": 7,
+ "repeats": 0,
+ "end": "time",
+ "wait_model_s": 3446.3734364509583,
+ "wait_tools_s": 45.32064414024353,
+ "minutes": 58.2
+}

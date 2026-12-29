@@ -1,0 +1,13 @@
+2026-12-26 01:25:00 clean: stage dr44: waiting for an idle CPU and 10m without chat
+2026-12-26 01:25:10 clean: stage dr44: 3 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-26 01:25:21 clean: waiting for an idle CPU: 0.93 cores used by {'containerd': 0.26, 'kworker/u48:4-btrfs-endio': 0.07, 'kworker/u48:13-btrfs-endio': 0.07}
+2026-12-26 01:25:52 clean: waiting for an idle CPU: 1.25 cores used by {'containerd': 1.18, 'claude': 0.01, 'dockerd': 0.01}
+I2M+v42df6p50.b {'chat': 186.3, 'code': 319.9, 'edit': 406.4, 'think': 331.5, 'json': 312.0, 'digest': 251.4, 'story': 153.7}
+I2M+v42n.b {'chat': 187.1, 'code': 287.9, 'edit': 372.4, 'think': 283.9, 'json': 293.6, 'digest': 261.2, 'story': 154.1}
+I2M+v42df6p35.b {'chat': 187.0, 'code': 316.8, 'edit': 400.2, 'think': 332.7, 'json': 311.2, 'digest': 253.0, 'story': 156.0}
+2026-12-26 01:30:30 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-26 01:30:30 clean: window complete; power profile back to performance

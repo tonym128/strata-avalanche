@@ -1,0 +1,13 @@
+2026-12-26 00:47:42 clean: stage dr42: waiting for an idle CPU and 10m without chat
+2026-12-26 00:58:02 clean: stage dr42: 5 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+I2M+v42n {'chat': 188.2, 'code': 289.7, 'edit': 378.7, 'think': 286.1, 'json': 295.8, 'digest': 262.9, 'story': 155.2}
+I2M+v42df6p35 {'chat': 158.6, 'code': 282.0, 'edit': 366.1, 'think': 289.9, 'json': 300.5, 'digest': 258.9, 'story': 124.7}
+I2M+v42df8p35 {'chat': 127.1, 'code': 250.1, 'edit': 388.0, 'think': 262.4, 'json': 270.1, 'digest': 231.8, 'story': 100.2}
+I2M+v42df8p20 {'chat': 127.1, 'code': 250.1, 'edit': 388.0, 'think': 262.8, 'json': 270.0, 'digest': 231.9, 'story': 100.0}
+I2M+v42df5p35 {'chat': 175.8, 'code': 293.4, 'edit': 379.6, 'think': 292.8, 'json': 305.3, 'digest': 265.1, 'story': 139.4}
+2026-12-26 01:04:24 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-26 01:04:27 clean: window complete; power profile back to power-saver

@@ -1,0 +1,94 @@
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+I2M+v42ds1 {'task': 0, 'turns': 6, 'tokens': 773, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13577, 'fixed': 3, 'broke': 0, 's': 10.9, 'solved': True}
+I2M+v42ds1 {'task': 1, 'turns': 6, 'tokens': 3176, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 16019, 'fixed': 3, 'broke': 0, 's': 19.1, 'solved': True}
+I2M+v42ds1 {'task': 2, 'turns': 6, 'tokens': 973, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12882, 'fixed': 3, 'broke': 0, 's': 11.8, 'solved': True}
+I2M+v42ds1 {'task': 3, 'turns': 6, 'tokens': 912, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13985, 'fixed': 3, 'broke': 0, 's': 12.5, 'solved': True}
+I2M+v42ds1 {'task': 4, 'turns': 6, 'tokens': 674, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12775, 'fixed': 3, 'broke': 0, 's': 9.6, 'solved': True}
+I2M+v42ds1 {'task': 5, 'turns': 6, 'tokens': 749, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14985, 'fixed': 3, 'broke': 0, 's': 11.2, 'solved': True}
+I2M+v42ds1 {'task': 6, 'turns': 6, 'tokens': 1839, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14777, 'fixed': 3, 'broke': 0, 's': 19.3, 'solved': True}
+I2M+v42ds1 {'task': 7, 'turns': 8, 'tokens': 1149, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 12940, 'fixed': 3, 'broke': 0, 's': 15.3, 'solved': True}
+I2M+v42ds1 {'task': 8, 'turns': 6, 'tokens': 788, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13361, 'fixed': 3, 'broke': 0, 's': 10.8, 'solved': True}
+I2M+v42ds1 {'task': 9, 'turns': 6, 'tokens': 690, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12422, 'fixed': 3, 'broke': 0, 's': 10.6, 'solved': True}
+I2M+v42ds1 {'task': 10, 'turns': 6, 'tokens': 5336, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 18614, 'fixed': 3, 'broke': 0, 's': 31.5, 'solved': True}
+I2M+v42ds1 {'task': 11, 'turns': 6, 'tokens': 950, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13326, 'fixed': 3, 'broke': 0, 's': 10.9, 'solved': True}
+I2M+v42ds1 {'task': 12, 'turns': 6, 'tokens': 851, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13583, 'fixed': 3, 'broke': 0, 's': 11.3, 'solved': True}
+I2M+v42ds1 {'task': 13, 'turns': 6, 'tokens': 785, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12793, 'fixed': 3, 'broke': 0, 's': 10.8, 'solved': True}
+I2M+v42ds1 {'task': 14, 'turns': 8, 'tokens': 1563, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14051, 'fixed': 3, 'broke': 0, 's': 13.3, 'solved': True}
+I2M+v42ds1 {'task': 15, 'turns': 6, 'tokens': 727, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13310, 'fixed': 3, 'broke': 0, 's': 10.0, 'solved': True}
+I2M+v42ds1 {'task': 16, 'turns': 6, 'tokens': 1383, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13874, 'fixed': 3, 'broke': 0, 's': 12.2, 'solved': True}
+I2M+v42ds1 {'task': 17, 'turns': 6, 'tokens': 740, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14346, 'fixed': 3, 'broke': 0, 's': 9.9, 'solved': True}
+I2M+v42ds1 {'task': 18, 'turns': 6, 'tokens': 645, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13394, 'fixed': 3, 'broke': 0, 's': 10.0, 'solved': True}
+I2M+v42ds1 {'task': 19, 'turns': 6, 'tokens': 812, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12620, 'fixed': 3, 'broke': 0, 's': 10.1, 'solved': True}
+2026-12-26 06:31:37 agent_eval I2M+v42ds1: solved 20/20, bugs fixed 60/60
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/urllib/request.py", line 1333, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1141, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1085, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 874, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.14/socket.py", line 859, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/code_eval.py", line 161, in wait_ready
+    urllib.request.urlopen(f"http://127.0.0.1:{PORT}/health", timeout=2).read()
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1362, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1336, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/agent_eval.py", line 239, in <module>
+    run(a[1], int(a[2]) if len(a) > 2 else N_RUN)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/agent_eval.py", line 202, in run
+    ce.wait_ready(srv, q)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/code_eval.py", line 164, in wait_ready
+    time.sleep(2)
+    ~~~~~~~~~~^^^
+KeyboardInterrupt
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 

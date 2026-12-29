@@ -1,0 +1,74 @@
+{
+ "segments": [
+  {
+   "name": "code",
+   "first_line": 0,
+   "end_line": 999
+  },
+  {
+   "name": "docs",
+   "first_line": 999,
+   "end_line": 1998
+  },
+  {
+   "name": "english",
+   "first_line": 1998,
+   "end_line": 2997
+  },
+  {
+   "name": "multilingual",
+   "first_line": 2997,
+   "end_line": 3996
+  },
+  {
+   "name": "agent",
+   "first_line": 3996,
+   "end_line": 4995
+  }
+ ],
+ "config": "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/quality/X16.config.json",
+ "args": [
+  "/home/tonym/Projects/avalanche/build/gfx1201/strata",
+  "--serve",
+  "--pack",
+  "/home/tonym/Projects/strata/docker/strata-qwen4/data/packs/Qwen4-35B-A3B-MIX-S-Q3L16",
+  "--native",
+  "/home/tonym/Projects/strata/docker/strata-qwen4/data/mix/MIX-S-Q3L16/Qwen4-35B-A3B-MIX-S-Q3L16-00001-of-00002.gguf",
+  "--vram-reserve-mib",
+  "512",
+  "--resident-budget-gib",
+  "19",
+  "--expert-profile",
+  "/home/tonym/Projects/strata/docker/strata-qwen4/data/run/qwen4-35b-learned-profile.bin",
+  "--native-head-gguf",
+  "/mnt/storage/models/heads/qwen4-35b-a3b-head-q4_0.gguf",
+  "--mtp",
+  "/home/tonym/Projects/strata/docker/strata-qwen4/data/mtp/Qwen4-35B-A3B-MIX-S-Q3L16",
+  "--spec",
+  "3",
+  "--expert-cache",
+  "1",
+  "--adapt-every",
+  "100000",
+  "--pcie-frac",
+  "0",
+  "--suffix-draft",
+  "0",
+  "--prompt-cache",
+  "0",
+  "--kv",
+  "fp16",
+  "--max-context",
+  "1512",
+  "--short-read",
+  "1064",
+  "--prefill",
+  "512"
+ ],
+ "env": [],
+ "expert_cache_lines": [
+  "strata generate: expert cache 1 slots, 0.00 GiB of VRAM; policy is",
+  "strata serve: decode expert cache hit rate: 0.0% (0 hits / 320 lookups)",
+  "strata serve: decode expert cache hit rate: 0.0% (0 hits / 320 lookups)"
+ ]
+}

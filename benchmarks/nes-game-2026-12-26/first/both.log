@@ -1,0 +1,9 @@
+ Container strata-avalanche-strata-1 Running 
+sha256:145a0dc7b41427bc2bb956167ea8501b4e71687b90ae0dc9ed120bc2691a52b3
+{"label": "v0.2.42r", "turns": 681, "tokens": 263708, "calls": {"run": 645, "write_file": 14, "edit_file": 33, "look": 7, "read_file": 1}, "errors": 1, "cut_off": 0, "shortened": 283, "end": "http 400: b'{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: the prompt (130151 tokens) leaves 913 of the 131072-token context, fewer than the 1024 an answer needs; Strata never truncates requests. Shorten the conversation, or send max_tokens 913 or less\"}}'", "wait_model_s": 2873.354067802429, "wait_tools_s": 101.14258074760437, "minutes": 49.6}
+ Container strata-avalanche-strata-1 Recreate 
+ Container strata-avalanche-strata-1 Recreated 
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+sha256:ad5452425d90b1838fccaafb9e6b3f2261cfd2770749c0ad84c719a9fe1a670f
+{"label": "v0.2.42d", "turns": 105, "tokens": 251429, "calls": {"run": 41, "write_file": 13, "edit_file": 35, "look": 4, "read_file": 5}, "errors": 24, "cut_off": 11, "shortened": 50, "end": "http 400: b'{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: prompt (134999 tokens) leaves no room to answer in the context (131072); requests are never truncated\"}}'", "wait_model_s": 1408.2206733226776, "wait_tools_s": 3.0185248851776123, "minutes": 23.5}

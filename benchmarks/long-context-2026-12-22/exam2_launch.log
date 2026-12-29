@@ -1,0 +1,10 @@
+2026-12-25 17:38:55 clean: stage exam: waiting for 10m without chat
+2026-12-25 17:38:55 clean: stage exam: 1 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 17:50:31 exam_eval Q4 mmlu: 640/1200 in 611 s
+2026-12-25 18:07:40 exam_eval Q4 math: 135/150 in 1029 s
+2026-12-25 18:07:42 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 18:07:45 clean: window complete; power profile back to power-saver

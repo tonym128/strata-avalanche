@@ -1,0 +1,1139 @@
+[strata] 2026-12-25 02:44:30 engine started: /home/tonym/Projects/avalanche/build/gfx1201/strata --serve --pack /home/tonym/Projects/strata/docker/strata-qwen4/data/packs/Qwen4-35B-A3B-UD-IQ2_M --native /home/tonym/Projects/strata/docker/strata-qwen4/data/mix/UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf --expert-cache auto --prefill auto --max-context 131072 --kv k8v4 --kv-resident 32768 --pcie-frac 0 --vram-reserve-mib 256 --resident-budget-gib 19 --expert-profile /home/tonym/Projects/strata/docker/strata-qwen4/data/run/qwen4-35b-learned-profile.bin --native-head-gguf /mnt/storage/models/heads/qwen4-35b-a3b-head-q4_0.gguf --mtp /home/tonym/Projects/strata/docker/strata-qwen4/data/mtp/Qwen4-35B-A3B-UD-IQ2_M --spec 3 --conversation-cache-mib 11264
+strata generate: opened 2 GPU queues in a fixed order (STRATA_HIP_QUEUE_PRIME=0 turns it off)
+strata: gfx12 (RDNA4): exact extra switches on by default (STRATA_GFX12_DEFAULTS=0 turns them off; a switch you set is kept): HEAD_MIX_MULTI
+strata: gfx12 (RDNA4): a model with K-quant experts (Unsloth UD-Q4/Q5/Q6_K_XL) reads its prompt on Strata's own kernels; the 'prompt kernels' line below gives the counts
+strata: gfx12 (RDNA4): the matrix-core QSA block scorer is on once a prompt is past 28,672 tokens (+5.7% prompt speed at 98K on an R9700, shorter prompts unchanged; the first-token KL against the warp kernel is 0.002 on average above 30K; STRATA_SELECT_WMMA=0 or STRATA_GFX12_DEFAULTS=0 turns it off)
+strata: gfx12 (RDNA4): 12 exact speed switches on by default (STRATA_GFX12_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE ATTN_LANECELL ATTN_MERGE_V2 TSUM EXPDEC SMALL_UNR GR_Q32_G GR_Q8_PFS
+strata generate: gfx12: --prefill auto may take chunks up to 32768 (STRATA_GFX12_CHUNK=16 keeps 16384, =0 keeps 8192)
+strata generate: memory guard: limit 62.7 GiB (source: meminfo), current 14.4 GiB, reclaimable cache credited 0.0 GiB; available 48.3 GiB (MemAvailable 48.3 GiB), floor 2560 MiB
+strata generate: CPU expert kernels: AVX-2
+strata generate: native pack: /home/tonym/Projects/strata/docker/strata-qwen4/data/packs/Qwen4-35B-A3B-UD-IQ2_M experts (largest blob 1.25 MB), token embedding IQ4_NL in mapped host memory (273 MiB, 0.1 s)
+strata: gfx12 (RDNA4): the hyper-connection projections are read as Q8_0 (quantized at load, decode faster, answers differ slightly); STRATA_HC_Q8=0 keeps the bf16 read
+strata generate: 132 MiB of weights loaded from /home/tonym/Projects/strata/docker/strata-qwen4/data/packs/Qwen4-35B-A3B-UD-IQ2_M in 0.1 s (412 canonical tensors skipped: served natively)
+strata: STRATA_HC_Q8=1: 0.34 GiB of Q8_0 hyper-connection projections for the verify read
+strata generate: 416 native projection matrices, 1304.88 MiB of weights, in 0.6 s
+strata: the PLE table (10.7 GiB) was not locked in RAM: this program may lock only 0.0 GiB (RLIMIT_MEMLOCK). It still works, with the table's pages faulted in but reclaimable; the lock was measured up to 6% faster in decode (#4671). In a systemd service set LimitMEMLOCK=infinity, elsewhere run `ulimit -l unlimited`
+strata generate: --ple-io ram chosen by the residency policy (the table is 10.7 GiB, the expert arena still to fill 11.6 GiB and 47.9 GiB of RAM is available; STRATA_PLE_AUTO_RAM=0 keeps the direct reads, --ple-io direct forces them)
+strata generate: PLE table loaded (not locked) (--ple-io ram chosen by the residency policy) in 0.0 s
+strata generate: profile /home/tonym/Projects/strata/docker/strata-qwen4/data/run/qwen4-35b-learned-profile.bin: 10240 ranked pairs, built for 10240 slots
+strata generate: KV streaming: 32768 of 131072 cells per QSA layer in VRAM, the K/V in 1.00 GiB of pinned RAM
+strata generate: PLE on, table 160003584 rows of /home/tonym/Projects/strata/docker/strata-qwen4/data/mix/UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf
+strata mtp: draft layer loaded (native Q4_K/Q4_K), 542 MiB of VRAM (experts 432, dense 66), files read in 0.13 s (3888 MiB/s)
+strata generate: experimental native Q4_0 head, 286064640 bytes, in 0.0 s
+strata generate: GPU 0: AMD Radeon RX 9070 XT (gfx1201)
+strata generate: experts via mmap (--mmap-experts; the GGUF shards in place, no experts.bin)
+strata generate: the file tier reads through the file cache (46.7 GiB available, 11.6 GiB of it still to be taken by the RAM copy, 0.0 GiB of experts read from the files: the file cache can keep the ones that come back)
+strata generate: file tier (Linux defaults, the GGUF read in place): page-cached experts computed from the mapping (STRATA_COLD_OVERLAP=4), io prefetch with whole-blob preads on 8 I/O threads, the decode's read-ahead only while the page cache has room for it and it pays (STRATA_IO_PF_GATE=1); off: STRATA_COLD_OVERLAP=0, STRATA_IO_PREFETCH=0, STRATA_IO_PF_GATE=0
+strata generate: GPU host-callback thread started before host-core pinning
+strata generate: CPU pool tasks/phase: 18 (automatic), participating threads: 6
+strata generate: CPU pool: 5 workers by default (6 physical cores, 12 logical processors; bounded by every physical core but the host's)
+strata generate: 5 pool workers on logical processors 1,2,3,4,5, the host thread on 0 (draining too) (--host-core first)
+strata generate: CPU workers on logical processors 1-5 (5 workers, one per physical core; host on 0)
+strata aux cpus: threads that are neither pool workers nor the host go to CPUs 6 (off at start; a request's aux_cpus=1 turns it on)
+strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 26 ms (STRATA_PREFILL_WARM=0 skips)
+strata: the prompt attention on matrix cores on (gfx1201) by default; STRATA_HIP_WMMA=0 turns it off
+strata generate: expert cache auto: 12.48 GiB free, 256 MiB reserved (+4 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 10240 slots
+strata generate: expert cache 10240 slots, 11.61 GiB of VRAM; policy is
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: the profile fill asks for 256 pairs ahead (STRATA_FILL_AHEAD)
+strata generate: pre-filled 10240 of 10240 slots from the profile in 3.8 s (3308 MB/s); slot 0 verified
+strata generate: every expert is in the GPU caches (10240 of 10240): the file tier's Linux defaults (io prefetch, the decode gate) are off, the decode reads nothing from it (STRATA_IO_PREFETCH=1 keeps them)
+strata generate: routing-aware prefetch off (every expert is in the GPU caches; STRATA_LOOKAHEAD=1 runs it)
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 5 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.73)
+strata generate: token graph hit path: 10240 resident experts, decided on the device
+strata: prompt kernels: every chunk runs 40 of 40 layers on the FP16 path.
+FileExpertSource: RAM budget 19.00 GiB: 0 of the 0.00 GiB of experts the GPU cache does not hold, by profile rank; the rest are read from the files
+FileExpertSource: the prompt path's lend region: 7770 of its 7770 slots keep their experts in RAM too (8.82 GiB of the budget's remaining 19.00 GiB)
+FileExpertSource: allocating 8.82 GiB page-locked cache complement
+FileExpertSource: copied cache complement through layer 8/40 (2.24 GiB, 0 s)
+FileExpertSource: copied cache complement through layer 16/40 (3.74 GiB, 0 s)
+FileExpertSource: copied cache complement through layer 24/40 (5.22 GiB, 1 s)
+FileExpertSource: copied cache complement through layer 32/40 (7.83 GiB, 1 s)
+FileExpertSource: copied cache complement through layer 40/40 (8.82 GiB, 1 s)
+FileExpertSource: mapped pinned cache complement ready: resident 8.82 GiB, pinned 8.82 GiB in 1 s; page-locked and mapped
+FileExpertSource: 7770 of the prompt path's 7770 lendable slots keep their experts in RAM too
+strata generate: resident RAM mode: 8.82 GiB of experts in RAM (page-locked), 10240 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)
+strata generate: the file tier reads through the file cache (re-checked with the RAM copy built (8.82 GiB): 37.4 GiB available, 0.0 GiB of it still to be taken by the RAM copy, 2.8 GiB of experts read from the files: the file cache can keep the ones that come back)
+strata serve: every expert is in the GPU cache (10240 of 10240): the CPU prefill share has nothing to take, so it is not armed by default (STRATA_PREFILL_CPU_SHARE=auto forces it)
+strata serve: prompt chunk auto: 32768 tokens, a 96-slot ring
+strata serve: the prompt path borrows 7770 CUDA0 cache slots (8.82 GiB)
+prefill: the GGUF experts are 100% in the page cache; the stager takes the RAM profile
+strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata verify: window up to 5 tokens, 40.4 MiB of device buffers (100% VRAM resident: zero-doorbell graph)
+strata serve: conversation cache: SSD tier in /home/tonym/Projects/strata/docker/strata-qwen4/data/conversation-spill/3796231-9cf5ffc6af023be2, up to 32768 MiB
+strata serve: adaptive overlap: off: not in the resident RAM mode unless STRATA_ADAPT_OVERLAP_RESIDENT=1
+strata serve: 832 MiB of VRAM free with everything loaded
+strata serve: after the expert cache was written 886 MiB were free; 54 MiB were taken since (priced: 4 MiB of draft head and buffers + 256 MiB for the rest), 50 MiB of it for the rest
+strata verify: capturing the 1-token window (832 MiB of VRAM free)
+strata verify: captured the 1-token window (upload no error, sync no error) in 339.3 ms
+strata verify: capturing the 2-token window (776 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error) in 4.5 ms
+strata verify: capturing the 3-token window (772 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error) in 4.5 ms
+strata verify: capturing the 4-token window (768 MiB of VRAM free)
+strata verify: captured the 4-token window (upload no error, sync no error) in 4.9 ms
+strata verify: capturing the 5-token window (764 MiB of VRAM free)
+strata verify: captured the 5-token window (upload no error, sync no error) in 4.6 ms
+strata serve: window warm-up: ms per width 1:13 2:11 3:13 4:13 5:14, total 422 ms
+strata prefill: QSA layers: norm + rope in one pass on, attention gate in the attention epilogue off
+strata serve: prompt 460 tokens = 0 reused + 460 read in 776 ms (592.5 tok/s), 15 generated in 98 ms (153.8 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 425 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 12.2 MB from storage (16 major faults) for 12466.7 MB of expert reads
+strata serve: KV streaming: 95.54% of 26920 block reads hit VRAM, 4.8 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 2 of 5 drafts accepted
+strata serve: prompt 505 tokens = 474 reused + 31 read in 100 ms (310.0 tok/s), 132 generated in 564 ms (234.0 tok/s), drafts accepted 93 of 106, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 425 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.41% of 271380 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 30 windows, 81 of 90 drafts accepted
+strata serve: prompt 12871 tokens = 636 reused + 12235 read in 10042 ms (1218.3 tok/s), 27 generated in 147 ms (183.9 tok/s), drafts accepted 17 of 20, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 6597 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.61% of 440830 block reads hit VRAM, 60.3 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 3 of 6 drafts accepted
+strata serve: prompt 12934 tokens = 12897 reused + 37 read in 127 ms (292.2 tok/s), 352 generated in 1735 ms (202.9 tok/s), drafts accepted 236 of 276, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 6597 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.83% of 2638610 block reads hit VRAM, 124.1 MiB read from RAM
+strata serve: suffix drafts: 46 windows, 106 of 138 drafts accepted
+strata serve: prompt 13312 tokens = 13285 reused + 27 read in 97 ms (278.8 tok/s), 16 generated in 85 ms (187.7 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 6597 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.92% of 2869690 block reads hit VRAM, 124.9 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 13346 tokens = 13327 reused + 19 read in 67 ms (284.1 tok/s), 129 generated in 700 ms (184.2 tok/s), drafts accepted 80 of 98, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 6597 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.15% of 3716970 block reads hit VRAM, 127.5 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 3 of 6 drafts accepted
+strata serve: conversation cache: parked 13474 tokens in 103.4 ms; parked=1 bytes=604970672 evictions=0 snapshot_bytes=604970672 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 130 ms (30.8 tok/s), 15 generated in 95 ms (158.5 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 6597 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.15% of 3743890 block reads hit VRAM, 127.5 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 15.2 ms; parked=2 bytes=742433904 evictions=0 snapshot_bytes=137463232 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 46.4 ms; parked=2 bytes=742433904 borrowed=1
+strata serve: prompt 505 tokens = 501 reused + 4 read in 112 ms (35.7 tok/s), 132 generated in 556 ms (237.6 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 6597 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: prompt 12906 tokens = 636 reused + 12270 read in 10105 ms (1214.2 tok/s), 27 generated in 145 ms (186.5 tok/s), drafts accepted 17 of 19, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 12769 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 95.93% of 362620 block reads hit VRAM, 59.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: the graphics driver paused the GPU for 105 ms between requests while Linux moved memory the GPU uses
+strata serve: prompt 12973 tokens = 12932 reused + 41 read in 139 ms (295.7 tok/s), 4608 generated in 18727 ms (246.1 tok/s), drafts accepted 3361 of 3512, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 12769 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.83% of 25005560 block reads hit VRAM, 175.3 MiB read from RAM
+strata serve: suffix drafts: 1020 windows, 3036 of 3060 drafts accepted
+strata serve: prompt 17599 tokens = 17580 reused + 19 read in 102 ms (187.0 tok/s), 600 generated in 3064 ms (195.8 tok/s), drafts accepted 391 of 498, 4 checkpoints
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 12769 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.84% of 28728460 block reads hit VRAM, 182.5 MiB read from RAM
+strata serve: suffix drafts: 82 windows, 202 of 246 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (5229 tokens past the turn checkpoint at 12969)
+strata serve: prompt 18223 tokens = 12969 reused + 5254 read in 5217 ms (1007.1 tok/s), 16 generated in 87 ms (184.0 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 16115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.84% of 28841430 block reads hit VRAM, 183.0 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 18264 tokens = 18238 reused + 26 read in 94 ms (276.1 tok/s), 1387 generated in 7745 ms (179.1 tok/s), drafts accepted 852 of 1171, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 16115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 37730140 block reads hit VRAM, 197.3 MiB read from RAM
+strata serve: suffix drafts: 103 windows, 222 of 309 drafts accepted
+strata serve: prompt 19663 tokens = 19650 reused + 13 read in 58 ms (224.0 tok/s), 16 generated in 72 ms (222.4 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 16115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 37879050 block reads hit VRAM, 197.6 MiB read from RAM
+strata serve: suffix drafts: 4 windows, 11 of 12 drafts accepted
+strata serve: prompt 19697 tokens = 19678 reused + 19 read in 67 ms (283.6 tok/s), 250 generated in 1310 ms (190.8 tok/s), drafts accepted 160 of 198, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 16115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 39450320 block reads hit VRAM, 200.3 MiB read from RAM
+strata serve: suffix drafts: 20 windows, 49 of 60 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=1
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 19946)
+strata serve: conversation cache: parked 19946 tokens in 106.1 ms; parked=2 bytes=1278090396 evictions=0 snapshot_bytes=673119724 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 139 ms (28.7 tok/s), 15 generated in 95 ms (158.7 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 16115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 39477240 block reads hit VRAM, 200.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 15.1 ms; parked=3 bytes=1415600352 evictions=0 snapshot_bytes=137509956 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 42.3 ms; parked=3 bytes=1415600352 borrowed=2
+strata serve: prompt 505 tokens = 501 reused + 4 read in 78 ms (51.1 tok/s), 132 generated in 562 ms (234.9 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 16115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: prompt 11963 tokens = 636 reused + 11327 read in 9414 ms (1203.3 tok/s), 27 generated in 159 ms (170.2 tok/s), drafts accepted 16 of 21, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 22135 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.04% of 378030 block reads hit VRAM, 60.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: the graphics driver paused the GPU for 100 ms between requests while Linux moved memory the GPU uses
+strata serve: prompt 12039 tokens = 11989 reused + 50 read in 168 ms (296.8 tok/s), 432 generated in 2045 ms (211.2 tok/s), drafts accepted 293 of 332, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 22135 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.02% of 3048260 block reads hit VRAM, 120.6 MiB read from RAM
+strata serve: suffix drafts: 56 windows, 151 of 168 drafts accepted
+strata serve: prompt 12497 tokens = 12470 reused + 27 read in 127 ms (212.4 tok/s), 16 generated in 85 ms (187.8 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 22135 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.08% of 3279330 block reads hit VRAM, 121.2 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 12531 tokens = 12512 reused + 19 read in 67 ms (282.3 tok/s), 136 generated in 755 ms (180.1 tok/s), drafts accepted 83 of 105, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 22135 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.27% of 4183130 block reads hit VRAM, 123.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=2
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 12666)
+strata serve: conversation cache: parked 12666 tokens in 101.5 ms; parked=3 bytes=1874635600 evictions=0 snapshot_bytes=596545204 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 136 ms (29.4 tok/s), 15 generated in 94 ms (159.3 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 22135 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.27% of 4210050 block reads hit VRAM, 123.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 15.0 ms; parked=4 bytes=2012091992 evictions=0 snapshot_bytes=137456392 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 41.5 ms; parked=4 bytes=2012091992 borrowed=3
+strata serve: prompt 505 tokens = 501 reused + 4 read in 103 ms (38.7 tok/s), 132 generated in 556 ms (237.2 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 22135 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: prompt 13126 tokens = 636 reused + 12490 read in 10280 ms (1215.0 tok/s), 27 generated in 159 ms (170.0 tok/s), drafts accepted 16 of 21, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 28425 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.03% of 378030 block reads hit VRAM, 60.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: prompt 13203 tokens = 13152 reused + 51 read in 170 ms (299.9 tok/s), 522 generated in 2550 ms (204.7 tok/s), drafts accepted 348 of 406, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 28425 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.12% of 3613070 block reads hit VRAM, 128.3 MiB read from RAM
+strata serve: suffix drafts: 60 windows, 160 of 180 drafts accepted
+strata serve: prompt 13751 tokens = 13724 reused + 27 read in 119 ms (226.0 tok/s), 16 generated in 85 ms (187.9 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 28425 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.17% of 3844150 block reads hit VRAM, 129.0 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 13785 tokens = 13766 reused + 19 read in 67 ms (283.4 tok/s), 143 generated in 769 ms (186.1 tok/s), drafts accepted 89 of 106, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 28425 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.31% of 4758180 block reads hit VRAM, 131.6 MiB read from RAM
+strata serve: the graphics driver paused the GPU for 114 ms between requests while Linux moved memory the GPU uses
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 13927)
+strata serve: conversation cache: parked 13927 tokens in 113.5 ms; parked=4 bytes=2484403896 evictions=0 snapshot_bytes=609768296 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 151 ms (26.5 tok/s), 15 generated in 95 ms (158.5 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 28425 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.32% of 4785100 block reads hit VRAM, 131.6 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.5 ms; parked=4 bytes=2016899288 evictions=1 snapshot_bytes=137466064 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 52.2 ms; parked=4 bytes=2016899288 borrowed=4
+strata serve: prompt 505 tokens = 501 reused + 4 read in 139 ms (28.8 tok/s), 132 generated in 557 ms (237.1 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 28425 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 2.3 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 13474 tokens to the SSD tier (evicted from RAM, written in the background) in 4798.2 ms; on SSD 1, 576 MiB
+strata serve: prompt 12165 tokens = 636 reused + 11529 read in 9566 ms (1205.3 tok/s), 27 generated in 158 ms (170.5 tok/s), drafts accepted 16 of 21, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 34561 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.5 MB from storage (1 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.05% of 378020 block reads hit VRAM, 60.2 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: prompt 12231 tokens = 12191 reused + 40 read in 154 ms (259.4 tok/s), 345 generated in 1591 ms (216.9 tok/s), drafts accepted 237 of 258, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 34561 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.81% of 2457670 block reads hit VRAM, 117.4 MiB read from RAM
+strata serve: suffix drafts: 44 windows, 121 of 132 drafts accepted
+strata serve: prompt 12602 tokens = 12575 reused + 27 read in 92 ms (294.9 tok/s), 16 generated in 85 ms (187.5 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 34561 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.91% of 2688740 block reads hit VRAM, 118.2 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 12636 tokens = 12617 reused + 19 read in 67 ms (284.3 tok/s), 135 generated in 742 ms (181.9 tok/s), drafts accepted 83 of 103, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 34561 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.16% of 3577100 block reads hit VRAM, 120.8 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 12770)
+strata serve: conversation cache: parked 12770 tokens in 133.1 ms; parked=4 bytes=2477051244 evictions=1 snapshot_bytes=597618020 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 168 ms (23.8 tok/s), 15 generated in 94 ms (158.8 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 34561 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.17% of 3604020 block reads hit VRAM, 120.8 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.4 ms; parked=4 bytes=1941389100 evictions=2 snapshot_bytes=137457580 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 37.8 ms; parked=4 bytes=1941389100 borrowed=5
+strata serve: prompt 505 tokens = 501 reused + 4 read in 109 ms (36.6 tok/s), 132 generated in 613 ms (215.4 tok/s), drafts accepted 93 of 106, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 34561 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.24% of 211420 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 30 windows, 81 of 90 drafts accepted
+strata serve: conversation cache: spilled 19946 tokens to the SSD tier (evicted from RAM, written in the background) in 5485.6 ms; on SSD 2, 1218 MiB
+strata serve: prompt 14271 tokens = 636 reused + 13635 read in 11198 ms (1217.6 tok/s), 27 generated in 160 ms (169.1 tok/s), drafts accepted 16 of 22, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 41437 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.09% of 396280 block reads hit VRAM, 62.4 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 3 of 6 drafts accepted
+strata serve: prompt 14366 tokens = 14297 reused + 69 read in 353 ms (195.4 tok/s), 396 generated in 1936 ms (204.6 tok/s), drafts accepted 264 of 305, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 41763 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.72% of 2655660 block reads hit VRAM, 136.7 MiB read from RAM
+strata serve: suffix drafts: 43 windows, 111 of 129 drafts accepted
+strata serve: prompt 14788 tokens = 14761 reused + 27 read in 170 ms (158.8 tok/s), 16 generated in 85 ms (187.2 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 41763 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.81% of 2886740 block reads hit VRAM, 137.8 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 14822 tokens = 14803 reused + 19 read in 67 ms (284.4 tok/s), 191 generated in 1002 ms (190.6 tok/s), drafts accepted 121 of 141, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 41763 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.13% of 4062640 block reads hit VRAM, 142.2 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 5 of 9 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 15012)
+strata serve: conversation cache: parked 15012 tokens in 184.3 ms; parked=4 bytes=2425105276 evictions=2 snapshot_bytes=621173756 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 219 ms (18.2 tok/s), 15 generated in 94 ms (159.2 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 145 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 41763 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.14% of 4089560 block reads hit VRAM, 142.2 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 13.8 ms; parked=4 bytes=1966034936 evictions=3 snapshot_bytes=137474864 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 29.4 ms; parked=4 bytes=1966034936 borrowed=6
+strata serve: prompt 505 tokens = 501 reused + 4 read in 141 ms (28.4 tok/s), 132 generated in 555 ms (237.8 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 41763 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 12666 tokens to the SSD tier (evicted from RAM, written in the background) in 8200.4 ms; on SSD 3, 1787 MiB
+strata serve: prompt 12988 tokens = 636 reused + 12352 read in 10287 ms (1200.8 tok/s), 27 generated in 159 ms (170.0 tok/s), drafts accepted 16 of 21, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 124 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 48053 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 95.92% of 378020 block reads hit VRAM, 62.1 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: the graphics driver paused the GPU for 132 ms between requests while Linux moved memory the GPU uses
+strata serve: prompt 13068 tokens = 13014 reused + 54 read in 199 ms (271.9 tok/s), 792 generated in 4110 ms (192.7 tok/s), drafts accepted 509 of 640, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 48053 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.38% of 5389780 block reads hit VRAM, 135.3 MiB read from RAM
+strata serve: suffix drafts: 76 windows, 184 of 228 drafts accepted
+strata serve: prompt 13886 tokens = 13859 reused + 27 read in 92 ms (294.0 tok/s), 16 generated in 85 ms (187.6 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 48053 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.40% of 5620850 block reads hit VRAM, 135.9 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: the graphics driver paused the GPU for 170 ms between requests while Linux moved memory the GPU uses
+strata serve: prompt 13920 tokens = 13901 reused + 19 read in 67 ms (284.7 tok/s), 169 generated in 966 ms (174.9 tok/s), drafts accepted 101 of 135, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 48053 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.49% of 6755680 block reads hit VRAM, 138.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 2 of 3 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 14088)
+strata serve: conversation cache: parked 14088 tokens in 116.2 ms; parked=4 bytes=2440022712 evictions=3 snapshot_bytes=611462640 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 148 ms (27.0 tok/s), 15 generated in 94 ms (158.9 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 48053 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.49% of 6782600 block reads hit VRAM, 138.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.2 ms; parked=4 bytes=1967720480 evictions=4 snapshot_bytes=137466064 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 32.0 ms; parked=4 bytes=1967720480 borrowed=7
+strata serve: prompt 505 tokens = 501 reused + 4 read in 159 ms (25.1 tok/s), 132 generated in 556 ms (237.6 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 101 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 48053 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 13927 tokens to the SSD tier (evicted from RAM, written in the background) in 5615.8 ms; on SSD 4, 2369 MiB
+strata serve: prompt 11814 tokens = 636 reused + 11178 read in 9519 ms (1174.3 tok/s), 27 generated in 144 ms (187.5 tok/s), drafts accepted 17 of 19, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 53957 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.03% of 362620 block reads hit VRAM, 57.9 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: the graphics driver paused the GPU for 132 ms between requests while Linux moved memory the GPU uses
+strata serve: prompt 11886 tokens = 11840 reused + 46 read in 184 ms (250.3 tok/s), 695 generated in 3528 ms (197.0 tok/s), drafts accepted 451 of 539, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 53957 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.33% of 4614420 block reads hit VRAM, 123.6 MiB read from RAM
+strata serve: suffix drafts: 53 windows, 133 of 159 drafts accepted
+strata serve: prompt 12607 tokens = 12580 reused + 27 read in 111 ms (243.6 tok/s), 16 generated in 85 ms (188.7 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 53957 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.36% of 4845500 block reads hit VRAM, 124.2 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: the graphics driver paused the GPU for 154 ms between requests while Linux moved memory the GPU uses
+strata serve: prompt 12641 tokens = 12622 reused + 19 read in 67 ms (284.3 tok/s), 182 generated in 970 ms (187.6 tok/s), drafts accepted 114 of 139, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 53957 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.48% of 6000860 block reads hit VRAM, 126.5 MiB read from RAM
+strata serve: suffix drafts: 5 windows, 10 of 15 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 12822)
+strata serve: conversation cache: parked 12822 tokens in 94.6 ms; parked=4 bytes=2428415140 evictions=4 snapshot_bytes=598160724 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 127 ms (31.4 tok/s), 15 generated in 900 ms (16.7 tok/s), drafts accepted 9 of 11, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 849 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 53957 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.48% of 6024200 block reads hit VRAM, 126.5 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 3 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 13.6 ms; parked=4 bytes=1968253340 evictions=5 snapshot_bytes=137456220 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 19.2 ms; parked=4 bytes=1968253340 borrowed=8
+strata serve: prompt 505 tokens = 501 reused + 4 read in 55 ms (72.5 tok/s), 132 generated in 562 ms (235.0 tok/s), drafts accepted 93 of 106, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 53957 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.24% of 211420 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 30 windows, 81 of 90 drafts accepted
+strata serve: conversation cache: spilled 12770 tokens to the SSD tier (evicted from RAM, written in the background) in 4631.6 ms; on SSD 5, 2939 MiB
+strata serve: prompt 12636 tokens = 636 reused + 12000 read in 9963 ms (1204.5 tok/s), 27 generated in 145 ms (186.1 tok/s), drafts accepted 17 of 20, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 60211 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.08% of 380880 block reads hit VRAM, 60.2 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 3 of 6 drafts accepted
+strata serve: prompt 12703 tokens = 12662 reused + 41 read in 164 ms (249.5 tok/s), 428 generated in 2108 ms (203.0 tok/s), drafts accepted 284 of 331, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 60211 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.96% of 3025360 block reads hit VRAM, 126.6 MiB read from RAM
+strata serve: suffix drafts: 45 windows, 114 of 135 drafts accepted
+strata serve: prompt 13157 tokens = 13130 reused + 27 read in 92 ms (294.9 tok/s), 16 generated in 86 ms (187.1 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 60211 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.03% of 3256430 block reads hit VRAM, 127.3 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 13191 tokens = 13172 reused + 19 read in 67 ms (284.0 tok/s), 162 generated in 849 ms (190.9 tok/s), drafts accepted 103 of 122, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 60211 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.25% of 4278310 block reads hit VRAM, 130.1 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 13 of 18 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 13352)
+strata serve: conversation cache: parked 13352 tokens in 138.3 ms; parked=4 bytes=2434513232 evictions=5 snapshot_bytes=603716112 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 168 ms (23.9 tok/s), 15 generated in 95 ms (158.4 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 60211 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.25% of 4305230 block reads hit VRAM, 130.1 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.0 ms; parked=4 bytes=1950801164 evictions=6 snapshot_bytes=137461688 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 20.8 ms; parked=4 bytes=1950801164 borrowed=9
+strata serve: prompt 505 tokens = 501 reused + 4 read in 57 ms (69.8 tok/s), 132 generated in 556 ms (237.3 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 60211 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 15012 tokens to the SSD tier (evicted from RAM, written in the background) in 4827.3 ms; on SSD 6, 3531 MiB
+strata serve: prompt 11793 tokens = 636 reused + 11157 read in 9752 ms (1144.1 tok/s), 27 generated in 158 ms (170.5 tok/s), drafts accepted 16 of 21, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 66115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.20% of 378020 block reads hit VRAM, 57.9 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: prompt 11862 tokens = 11819 reused + 43 read in 168 ms (256.0 tok/s), 365 generated in 1707 ms (213.8 tok/s), drafts accepted 249 of 277, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 66115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.88% of 2611760 block reads hit VRAM, 117.7 MiB read from RAM
+strata serve: suffix drafts: 47 windows, 126 of 141 drafts accepted
+strata serve: prompt 12253 tokens = 12226 reused + 27 read in 91 ms (296.4 tok/s), 16 generated in 85 ms (187.8 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 66115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.97% of 2842830 block reads hit VRAM, 118.4 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 12287 tokens = 12268 reused + 19 read in 66 ms (286.9 tok/s), 148 generated in 829 ms (178.5 tok/s), drafts accepted 90 of 118, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 66115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.21% of 3839030 block reads hit VRAM, 121.9 MiB read from RAM
+strata serve: suffix drafts: 4 windows, 6 of 12 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 12434)
+strata serve: conversation cache: parked 12434 tokens in 59.1 ms; parked=4 bytes=2407421780 evictions=6 snapshot_bytes=594082304 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 84 ms (47.4 tok/s), 15 generated in 95 ms (158.6 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 66115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.22% of 3865950 block reads hit VRAM, 121.9 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 13.7 ms; parked=4 bytes=1933413848 evictions=7 snapshot_bytes=137454708 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 18.5 ms; parked=4 bytes=1933413848 borrowed=10
+strata serve: prompt 505 tokens = 501 reused + 4 read in 55 ms (73.0 tok/s), 132 generated in 558 ms (236.5 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 66115 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 14088 tokens to the SSD tier (evicted from RAM, written in the background) in 4744.0 ms; on SSD 7, 4114 MiB
+strata serve: prompt 13333 tokens = 636 reused + 12697 read in 11040 ms (1150.0 tok/s), 27 generated in 159 ms (169.8 tok/s), drafts accepted 16 of 21, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 72523 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.4 MB from storage (95 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 95.97% of 378020 block reads hit VRAM, 61.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: prompt 13408 tokens = 13359 reused + 49 read in 179 ms (273.1 tok/s), 4608 generated in 25113 ms (183.5 tok/s), drafts accepted 2871 of 3963, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 72523 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.85% of 29893830 block reads hit VRAM, 179.8 MiB read from RAM
+strata serve: suffix drafts: 496 windows, 1217 of 1483 drafts accepted
+strata serve: prompt 18034 tokens = 18015 reused + 19 read in 58 ms (325.4 tok/s), 219 generated in 1070 ms (204.7 tok/s), drafts accepted 146 of 172, 4 checkpoints
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 72523 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.85% of 31244320 block reads hit VRAM, 182.8 MiB read from RAM
+strata serve: suffix drafts: 28 windows, 72 of 84 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (4848 tokens past the turn checkpoint at 13404)
+strata serve: prompt 18270 tokens = 13404 reused + 4866 read in 4902 ms (992.7 tok/s), 958 generated in 4943 ms (193.8 tok/s), drafts accepted 619 of 770, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 75635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.2 MB from storage (59 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 36954330 block reads hit VRAM, 192.6 MiB read from RAM
+strata serve: suffix drafts: 94 windows, 244 of 282 drafts accepted
+strata serve: prompt 19240 tokens = 19227 reused + 13 read in 50 ms (258.9 tok/s), 16 generated in 86 ms (186.9 tok/s), drafts accepted 10 of 13, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 75635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 37113520 block reads hit VRAM, 193.0 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 19274 tokens = 19255 reused + 19 read in 67 ms (283.7 tok/s), 145 generated in 819 ms (177.0 tok/s), drafts accepted 88 of 117, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 75635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 38099420 block reads hit VRAM, 194.6 MiB read from RAM
+strata serve: suffix drafts: 5 windows, 10 of 15 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 19418)
+strata serve: conversation cache: parked 19418 tokens in 1774.1 ms; parked=4 bytes=2463509372 evictions=7 snapshot_bytes=667550232 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 1798 ms (2.2 tok/s), 15 generated in 95 ms (158.7 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 1718 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 75635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (1 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 38126340 block reads hit VRAM, 194.6 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.0 ms; parked=4 bytes=2002856936 evictions=8 snapshot_bytes=137508288 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 20.3 ms; parked=4 bytes=2002856936 borrowed=11
+strata serve: prompt 505 tokens = 501 reused + 4 read in 57 ms (70.7 tok/s), 132 generated in 557 ms (237.1 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 75635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (1 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 12822 tokens to the SSD tier (evicted from RAM, written in the background) in 4823.4 ms; on SSD 8, 4684 MiB
+strata serve: prompt 12442 tokens = 636 reused + 11806 read in 13903 ms (849.2 tok/s), 27 generated in 145 ms (186.2 tok/s), drafts accepted 17 of 19, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 3795 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 81889 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.5 MB from storage (114 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 95.81% of 362620 block reads hit VRAM, 61.1 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: prompt 12506 tokens = 12468 reused + 38 read in 396 ms (96.0 tok/s), 4190 generated in 23660 ms (177.1 tok/s), drafts accepted 2540 of 3630, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 1780 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 81889 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.85% of 27665440 block reads hit VRAM, 167.0 MiB read from RAM
+strata serve: suffix drafts: 332 windows, 682 of 996 drafts accepted
+strata serve: prompt 16722 tokens = 16695 reused + 27 read in 92 ms (293.6 tok/s), 138 generated in 781 ms (176.8 tok/s), drafts accepted 83 of 110, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 81889 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.85% of 28646190 block reads hit VRAM, 168.7 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 4 of 6 drafts accepted
+strata serve: prompt 16878 tokens = 16859 reused + 19 read in 67 ms (284.9 tok/s), 175 generated in 941 ms (185.9 tok/s), drafts accepted 109 of 131, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 81889 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (1 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.86% of 29750200 block reads hit VRAM, 170.7 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 17052)
+strata serve: conversation cache: parked 17052 tokens in 66.2 ms; parked=4 bytes=2507948580 evictions=8 snapshot_bytes=642599932 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 3726 ms (1.1 tok/s), 15 generated in 94 ms (159.1 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 5110 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 81889 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.86% of 29777120 block reads hit VRAM, 170.7 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.2 ms; parked=4 bytes=2041707628 evictions=9 snapshot_bytes=137475160 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 19.9 ms; parked=4 bytes=2041707628 borrowed=12
+strata serve: prompt 505 tokens = 501 reused + 4 read in 56 ms (70.9 tok/s), 132 generated in 2289 ms (57.7 tok/s), drafts accepted 93 of 106, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 1727 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 81889 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (1 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.24% of 211420 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 30 windows, 81 of 90 drafts accepted
+strata serve: conversation cache: spilled 13352 tokens to the SSD tier (evicted from RAM, written in the background) in 5161.5 ms; on SSD 9, 5260 MiB
+strata serve: prompt 12790 tokens = 636 reused + 12154 read in 11062 ms (1098.7 tok/s), 27 generated in 160 ms (169.0 tok/s), drafts accepted 16 of 22, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 1098 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 88061 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.5 MB from storage (113 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.20% of 396280 block reads hit VRAM, 60.6 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 3 of 6 drafts accepted
+strata serve: prompt 12862 tokens = 12816 reused + 46 read in 166 ms (276.7 tok/s), 457 generated in 2145 ms (213.0 tok/s), drafts accepted 312 of 358, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 88061 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.01% of 3210270 block reads hit VRAM, 128.4 MiB read from RAM
+strata serve: suffix drafts: 70 windows, 189 of 210 drafts accepted
+strata serve: prompt 13345 tokens = 13318 reused + 27 read in 91 ms (295.1 tok/s), 16 generated in 87 ms (183.9 tok/s), drafts accepted 10 of 15, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 88061 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.07% of 3451610 block reads hit VRAM, 129.1 MiB read from RAM
+strata serve: suffix drafts: 5 windows, 10 of 15 drafts accepted
+strata serve: prompt 13379 tokens = 13360 reused + 19 read in 66 ms (288.3 tok/s), 171 generated in 918 ms (186.4 tok/s), drafts accepted 107 of 134, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 88061 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.28% of 4560790 block reads hit VRAM, 132.0 MiB read from RAM
+strata serve: suffix drafts: 8 windows, 13 of 24 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 13549)
+strata serve: conversation cache: parked 13549 tokens in 60.2 ms; parked=4 bytes=2510048716 evictions=9 snapshot_bytes=605816248 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 95 ms (42.3 tok/s), 15 generated in 94 ms (159.6 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 88061 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (1 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.29% of 4587710 block reads hit VRAM, 132.0 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.0 ms; parked=4 bytes=2053429488 evictions=10 snapshot_bytes=137463076 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 18.5 ms; parked=4 bytes=2053429488 borrowed=13
+strata serve: prompt 505 tokens = 501 reused + 4 read in 55 ms (72.3 tok/s), 132 generated in 556 ms (237.3 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 88061 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (1 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 12434 tokens to the SSD tier (evicted from RAM, written in the background) in 4712.1 ms; on SSD 10, 5827 MiB
+strata serve: prompt 12074 tokens = 636 reused + 11438 read in 9798 ms (1167.4 tok/s), 27 generated in 144 ms (187.4 tok/s), drafts accepted 17 of 19, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 94081 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.5 MB from storage (110 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 95.90% of 362620 block reads hit VRAM, 59.9 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: prompt 12138 tokens = 12100 reused + 38 read in 131 ms (290.3 tok/s), 396 generated in 1937 ms (204.5 tok/s), drafts accepted 264 of 310, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 94081 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.95% of 2822270 block reads hit VRAM, 119.3 MiB read from RAM
+strata serve: suffix drafts: 48 windows, 118 of 144 drafts accepted
+strata serve: prompt 12560 tokens = 12533 reused + 27 read in 91 ms (297.3 tok/s), 16 generated in 85 ms (187.3 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 94081 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.02% of 3053350 block reads hit VRAM, 120.0 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 12594 tokens = 12575 reused + 19 read in 66 ms (286.1 tok/s), 188 generated in 1088 ms (172.8 tok/s), drafts accepted 112 of 156, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 94081 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.29% of 4337090 block reads hit VRAM, 124.7 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 11 of 18 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 12781)
+strata serve: conversation cache: parked 12781 tokens in 60.3 ms; parked=4 bytes=2513708012 evictions=10 snapshot_bytes=597741600 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 89 ms (44.8 tok/s), 15 generated in 80 ms (186.8 tok/s), drafts accepted 9 of 11, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 94081 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (1 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.29% of 4360430 block reads hit VRAM, 124.7 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 3 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 16.0 ms; parked=4 bytes=1983614820 evictions=11 snapshot_bytes=137457040 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 18.4 ms; parked=4 bytes=1983614820 borrowed=14
+strata serve: prompt 505 tokens = 501 reused + 4 read in 57 ms (70.6 tok/s), 132 generated in 559 ms (236.1 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 94081 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (1 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 19418 tokens to the SSD tier (evicted from RAM, written in the background) in 5244.3 ms; on SSD 11, 6463 MiB
+strata serve: prompt 12534 tokens = 636 reused + 11898 read in 10370 ms (1147.4 tok/s), 27 generated in 145 ms (186.6 tok/s), drafts accepted 17 of 19, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 100335 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.1 MB from storage (15 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 95.83% of 362620 block reads hit VRAM, 60.9 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: prompt 12608 tokens = 12560 reused + 48 read in 162 ms (296.5 tok/s), 1153 generated in 6721 ms (171.6 tok/s), drafts accepted 684 of 1003, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 100335 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.58% of 8162720 block reads hit VRAM, 137.2 MiB read from RAM
+strata serve: suffix drafts: 67 windows, 135 of 201 drafts accepted
+strata serve: prompt 13780 tokens = 13760 reused + 20 read in 76 ms (261.8 tok/s), 328 generated in 1637 ms (200.4 tok/s), drafts accepted 215 of 256, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 100335 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.66% of 10155140 block reads hit VRAM, 140.8 MiB read from RAM
+strata serve: suffix drafts: 32 windows, 87 of 96 drafts accepted
+strata serve: prompt 14120 tokens = 14107 reused + 13 read in 50 ms (262.2 tok/s), 16 generated in 85 ms (187.7 tok/s), drafts accepted 10 of 13, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 100335 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.66% of 10314330 block reads hit VRAM, 141.1 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 14154 tokens = 14135 reused + 19 read in 66 ms (286.0 tok/s), 181 generated in 1025 ms (176.5 tok/s), drafts accepted 109 of 145, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 100335 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.69% of 11521030 block reads hit VRAM, 143.3 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 3 of 9 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 14334)
+strata serve: conversation cache: parked 14334 tokens in 63.0 ms; parked=4 bytes=2460261820 evictions=11 snapshot_bytes=614104040 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 91 ms (44.0 tok/s), 15 generated in 94 ms (159.4 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 100335 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.69% of 11547950 block reads hit VRAM, 143.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.2 ms; parked=4 bytes=1955131736 evictions=12 snapshot_bytes=137469848 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 19.4 ms; parked=4 bytes=1955131736 borrowed=15
+strata serve: prompt 505 tokens = 501 reused + 4 read in 56 ms (71.7 tok/s), 132 generated in 557 ms (237.2 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 100335 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 17052 tokens to the SSD tier (evicted from RAM, written in the background) in 5475.0 ms; on SSD 12, 7076 MiB
+strata serve: prompt 12650 tokens = 636 reused + 12014 read in 10486 ms (1145.7 tok/s), 27 generated in 145 ms (186.8 tok/s), drafts accepted 17 of 19, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 106589 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 95.88% of 362620 block reads hit VRAM, 60.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: prompt 12713 tokens = 12676 reused + 37 read in 135 ms (274.7 tok/s), 454 generated in 2415 ms (188.0 tok/s), drafts accepted 288 of 374, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 106589 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.07% of 3320300 block reads hit VRAM, 123.9 MiB read from RAM
+strata serve: suffix drafts: 44 windows, 100 of 132 drafts accepted
+strata serve: prompt 13193 tokens = 13166 reused + 27 read in 91 ms (296.4 tok/s), 16 generated in 85 ms (188.1 tok/s), drafts accepted 10 of 13, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 106589 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.13% of 3551370 block reads hit VRAM, 124.7 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 6 of 9 drafts accepted
+strata serve: prompt 13227 tokens = 13208 reused + 19 read in 66 ms (288.7 tok/s), 188 generated in 1042 ms (180.4 tok/s), drafts accepted 115 of 146, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 106589 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.33% of 4768340 block reads hit VRAM, 128.4 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 2 of 6 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 13414)
+strata serve: conversation cache: parked 13414 tokens in 61.4 ms; parked=4 bytes=2422048432 evictions=12 snapshot_bytes=604386544 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 91 ms (43.8 tok/s), 15 generated in 95 ms (158.1 tok/s), drafts accepted 8 of 13, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 106589 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.34% of 4795260 block reads hit VRAM, 128.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.6 ms; parked=4 bytes=1953694056 evictions=13 snapshot_bytes=137461872 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 19.5 ms; parked=4 bytes=1953694056 borrowed=16
+strata serve: prompt 505 tokens = 501 reused + 4 read in 57 ms (70.6 tok/s), 132 generated in 556 ms (237.4 tok/s), drafts accepted 93 of 97, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 106589 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 198300 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 21 windows, 61 of 63 drafts accepted
+strata serve: conversation cache: spilled 13549 tokens to the SSD tier (evicted from RAM, written in the background) in 4699.5 ms; on SSD 13, 7654 MiB
+strata serve: prompt 12553 tokens = 636 reused + 11917 read in 10396 ms (1146.3 tok/s), 27 generated in 145 ms (186.6 tok/s), drafts accepted 17 of 19, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 112843 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 95.86% of 362620 block reads hit VRAM, 60.5 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 3 drafts accepted
+strata serve: prompt 12621 tokens = 12579 reused + 42 read in 150 ms (280.6 tok/s), 826 generated in 4084 ms (202.2 tok/s), drafts accepted 547 of 656, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 112843 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.38% of 5374470 block reads hit VRAM, 133.3 MiB read from RAM
+strata serve: suffix drafts: 95 windows, 240 of 290 drafts accepted
+strata serve: prompt 13473 tokens = 13446 reused + 27 read in 92 ms (294.0 tok/s), 16 generated in 74 ms (216.7 tok/s), drafts accepted 11 of 14, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 112843 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.1 MB from storage (14 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.41% of 5605540 block reads hit VRAM, 133.9 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 9 of 12 drafts accepted
+strata serve: prompt 13512 tokens = 13488 reused + 24 read in 80 ms (298.8 tok/s), 4608 generated in 21593 ms (213.4 tok/s), drafts accepted 3166 of 4114, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 112843 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 34253550 block reads hit VRAM, 181.8 MiB read from RAM
+strata serve: suffix drafts: 616 windows, 1881 of 2464 drafts accepted
+strata serve: prompt 18138 tokens = 18119 reused + 19 read in 58 ms (327.0 tok/s), 53 generated in 267 ms (198.5 tok/s), drafts accepted 35 of 48, 6 checkpoints
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 112843 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 34684920 block reads hit VRAM, 182.5 MiB read from RAM
+strata serve: suffix drafts: 7 windows, 20 of 28 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (4682 tokens past the turn checkpoint at 13508)
+strata serve: prompt 21155 tokens = 13508 reused + 7647 read in 7248 ms (1055.0 tok/s), 1435 generated in 5661 ms (253.5 tok/s), drafts accepted 1080 of 1272, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 117111 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.87% of 43055080 block reads hit VRAM, 226.1 MiB read from RAM
+strata serve: suffix drafts: 282 windows, 961 of 1128 drafts accepted
+strata serve: prompt 22613 tokens = 22589 reused + 24 read in 82 ms (293.5 tok/s), 1384 generated in 5323 ms (260.0 tok/s), drafts accepted 1052 of 1210, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 117111 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.88% of 51091280 block reads hit VRAM, 240.5 MiB read from RAM
+strata serve: suffix drafts: 274 windows, 958 of 1096 drafts accepted
+strata serve: prompt 24027 tokens = 23996 reused + 31 read in 107 ms (289.5 tok/s), 1805 generated in 7302 ms (247.2 tok/s), drafts accepted 1345 of 1576, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 117111 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.90% of 61700180 block reads hit VRAM, 259.2 MiB read from RAM
+strata serve: suffix drafts: 329 windows, 1149 of 1316 drafts accepted
+strata serve: prompt 25844 tokens = 25831 reused + 13 read in 51 ms (253.0 tok/s), 257 generated in 1252 ms (205.2 tok/s), drafts accepted 174 of 226, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 117111 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.90% of 63348550 block reads hit VRAM, 262.0 MiB read from RAM
+strata serve: suffix drafts: 31 windows, 90 of 124 drafts accepted
+strata serve: prompt 26119 tokens = 26100 reused + 19 read in 67 ms (281.8 tok/s), 305 generated in 1733 ms (176.0 tok/s), drafts accepted 187 of 272, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 117111 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.90% of 65443590 block reads hit VRAM, 265.3 MiB read from RAM
+strata serve: suffix drafts: 19 windows, 38 of 76 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 26423)
+strata serve: conversation cache: parked 26423 tokens in 75.9 ms; parked=4 bytes=2557472780 evictions=13 snapshot_bytes=741240596 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 100 ms (39.9 tok/s), 15 generated in 95 ms (157.3 tok/s), drafts accepted 8 of 14, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 117111 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.90% of 65471710 block reads hit VRAM, 265.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 4 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.3 ms; parked=4 bytes=2097288912 evictions=14 snapshot_bytes=137557732 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 19.8 ms; parked=4 bytes=2097288912 borrowed=17
+strata serve: prompt 505 tokens = 501 reused + 4 read in 56 ms (70.9 tok/s), 132 generated in 516 ms (256.0 tok/s), drafts accepted 97 of 102, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 117111 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.20% of 199820 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 17 windows, 65 of 68 drafts accepted
+strata serve: conversation cache: spilled 12781 tokens to the SSD tier (evicted from RAM, written in the background) in 4479.7 ms; on SSD 14, 8224 MiB
+strata serve: prompt 13672 tokens = 636 reused + 13036 read in 11265 ms (1157.2 tok/s), 27 generated in 145 ms (185.9 tok/s), drafts accepted 17 of 20, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 123635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 95.94% of 369280 block reads hit VRAM, 60.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 4 drafts accepted
+strata serve: prompt 13736 tokens = 13698 reused + 38 read in 200 ms (189.8 tok/s), 366 generated in 1673 ms (218.8 tok/s), drafts accepted 256 of 318, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 1311 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 123635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.85% of 2757030 block reads hit VRAM, 128.0 MiB read from RAM
+strata serve: suffix drafts: 50 windows, 158 of 200 drafts accepted
+strata serve: prompt 14128 tokens = 14101 reused + 27 read in 91 ms (295.1 tok/s), 16 generated in 74 ms (217.5 tok/s), drafts accepted 11 of 14, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 123635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.93% of 2988110 block reads hit VRAM, 128.9 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 9 of 12 drafts accepted
+strata serve: prompt 14162 tokens = 14143 reused + 19 read in 66 ms (288.2 tok/s), 140 generated in 843 ms (166.0 tok/s), drafts accepted 82 of 132, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 123635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 4056210 block reads hit VRAM, 133.0 MiB read from RAM
+strata serve: suffix drafts: 9 windows, 10 of 36 drafts accepted
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 14301)
+strata serve: conversation cache: parked 14301 tokens in 62.5 ms; parked=4 bytes=2573524800 evictions=14 snapshot_bytes=613793620 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 87 ms (46.0 tok/s), 15 generated in 96 ms (156.9 tok/s), drafts accepted 8 of 14, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 123635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.19% of 4084330 block reads hit VRAM, 133.0 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 4 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.1 ms; parked=4 bytes=2096890464 evictions=15 snapshot_bytes=137469704 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 18.4 ms; parked=4 bytes=2096890464 borrowed=18
+strata serve: prompt 505 tokens = 501 reused + 4 read in 55 ms (72.7 tok/s), 132 generated in 517 ms (255.4 tok/s), drafts accepted 97 of 102, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 123635 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.20% of 199820 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 17 windows, 65 of 68 drafts accepted
+strata serve: conversation cache: spilled 14334 tokens to the SSD tier (evicted from RAM, written in the background) in 4726.0 ms; on SSD 15, 8809 MiB
+strata serve: prompt 12802 tokens = 636 reused + 12166 read in 10568 ms (1151.2 tok/s), 27 generated in 159 ms (169.4 tok/s), drafts accepted 16 of 22, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 129807 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.11% of 384690 block reads hit VRAM, 60.2 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 4 drafts accepted
+strata serve: prompt 12879 tokens = 12828 reused + 51 read in 171 ms (297.4 tok/s), 351 generated in 1603 ms (218.9 tok/s), drafts accepted 244 of 286, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 129807 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 98.82% of 2659490 block reads hit VRAM, 126.2 MiB read from RAM
+strata serve: suffix drafts: 37 windows, 119 of 148 drafts accepted
+strata serve: prompt 13268 tokens = 13229 reused + 39 read in 123 ms (317.5 tok/s), 76 generated in 307 ms (247.6 tok/s), drafts accepted 56 of 66, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 129807 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.04% of 3296220 block reads hit VRAM, 128.0 MiB read from RAM
+strata serve: suffix drafts: 14 windows, 46 of 56 drafts accepted
+strata serve: prompt 13356 tokens = 13343 reused + 13 read in 49 ms (263.3 tok/s), 16 generated in 73 ms (217.9 tok/s), drafts accepted 11 of 14, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 129807 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.08% of 3455410 block reads hit VRAM, 128.3 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 9 of 12 drafts accepted
+strata serve: prompt 13390 tokens = 13371 reused + 19 read in 66 ms (286.8 tok/s), 114 generated in 625 ms (182.3 tok/s), drafts accepted 70 of 86, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 129807 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.23% of 4215390 block reads hit VRAM, 130.4 MiB read from RAM
+strata serve: conversation cache: dropped 1 superseded copy of this conversation; parked=3
+strata serve: conversation cache: dropped superseded snapshot 474 tokens (extended by 13503)
+strata serve: conversation cache: parked 13503 tokens in 61.0 ms; parked=4 bytes=2564789192 evictions=15 snapshot_bytes=605368432 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 89 ms (45.0 tok/s), 15 generated in 95 ms (157.6 tok/s), drafts accepted 8 of 14, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 129807 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.24% of 4243510 block reads hit VRAM, 130.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 4 drafts accepted
+strata serve: conversation cache: parked 474 tokens in 14.0 ms; parked=4 bytes=2097867392 evictions=16 snapshot_bytes=137464744 reused_kv_bytes=0
+strata serve: conversation cache: borrowed 501 tokens from a parked conversation, which stays parked, in 19.0 ms; parked=4 bytes=2097867392 borrowed=19
+strata serve: prompt 505 tokens = 501 reused + 4 read in 55 ms (72.4 tok/s), 132 generated in 517 ms (255.3 tok/s), drafts accepted 97 of 102, 2 checkpoints
+strata serve: checkpoint pool: this request took 2 checkpoints ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 129807 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.20% of 199820 block reads hit VRAM, 6.4 MiB read from RAM
+strata serve: suffix drafts: 17 windows, 65 of 68 drafts accepted
+strata serve: conversation cache: spilled 13414 tokens to the SSD tier (evicted from RAM, written in the background) in 4747.8 ms; on SSD 16, 9386 MiB
+strata serve: prompt 11872 tokens = 636 reused + 11236 read in 9804 ms (1146.1 tok/s), 27 generated in 159 ms (170.0 tok/s), drafts accepted 16 of 22, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 135711 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 96.15% of 384670 block reads hit VRAM, 59.6 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 4 drafts accepted
+strata serve: prompt 11938 tokens = 11898 reused + 40 read in 143 ms (279.3 tok/s), 507 generated in 2492 ms (203.5 tok/s), drafts accepted 338 of 422, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 135711 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.16% of 3619690 block reads hit VRAM, 123.0 MiB read from RAM
+strata serve: suffix drafts: 43 windows, 129 of 172 drafts accepted
+strata serve: prompt 12471 tokens = 12444 reused + 27 read in 91 ms (296.3 tok/s), 16 generated in 73 ms (218.3 tok/s), drafts accepted 11 of 14, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 135711 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.20% of 3850770 block reads hit VRAM, 123.6 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 9 of 12 drafts accepted
+strata serve: prompt 12505 tokens = 12486 reused + 19 read in 66 ms (288.8 tok/s), 143 generated in 770 ms (185.7 tok/s), drafts accepted 89 of 110, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: resident RAM: 8.82 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 135711 blobs, files 0 blobs 12466.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads
+strata serve: KV streaming: 99.35% of 4785300 block reads hit VRAM, 125.5 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 5 of 8 drafts accepted

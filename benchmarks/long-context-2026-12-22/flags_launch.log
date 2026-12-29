@@ -1,0 +1,57 @@
+firing at 13:18:31 AEDT
+2026-12-23 13:18:32 flags: preflight ok: 24 runs to go; container_running=True
+2026-12-23 13:18:32 flags: stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-23 13:18:37 flags: GPU free; running 24 A/B runs
+2026-12-23 13:21:38 OK  F_Q3_128k_base_r1                  slots=7482 prefill=   1247 decode= 124.8 acc=0.78 wall=180.6s rc=0
+2026-12-23 13:24:34 OK  F_Q3_128k_mk_r1                    slots=7473 prefill=   1252 decode= 130.1 acc=0.79 wall=176.1s rc=0
+2026-12-23 13:27:29 OK  F_Q3_128k_qf_r1                    slots=7482 prefill=   1255 decode= 122.1 acc=0.78 wall=175.5s rc=0
+2026-12-23 13:31:01 OK  F_Q3_128k_lf_r1                    slots=7482 prefill=    845 decode= 126.5 acc=0.78 wall=211.5s rc=0
+2026-12-23 13:33:49 OK  F_Q3_128k_oc_r1                    slots=7473 prefill=   1265 decode= 119.1 acc=0.78 wall=168.4s rc=0
+2026-12-23 13:33:49 flags: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-23 13:33:50 flags: window complete
+Traceback (most recent call last):
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/run_flags.py", line 197, in <module>
+    main()
+    ~~~~^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/run_flags.py", line 186, in main
+    rm.run_case(label, "Q3", 128, cfg)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/run_matrix.py", line 166, in run_case
+    cmd, env = build_cmd(q, ctx_k, cfg)
+               ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/run_matrix.py", line 158, in build_cmd
+    env = dict(os.environ, **COMMON_ENV, **cfg["env"])
+TypeError: dict() got multiple values for keyword argument 'STRATA_ROUTE_WIN'
+resume firing at 14:45:24 AEDT (19 runs)
+2026-12-23 14:45:25 flags: preflight ok: 19 runs to go; container_running=True
+2026-12-23 14:45:25 flags: stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-23 14:45:28 flags: GPU free; running 19 A/B runs
+2026-12-23 14:48:37 OK  F_Q3_128k_nowin_r1                 slots=7482 prefill=   1263 decode= 114.6 acc=0.79 wall=189.3s rc=0
+2026-12-23 14:51:21 OK  F_Q3_128k_base_r2                  slots=7482 prefill=   1233 decode= 115.2 acc=0.80 wall=163.8s rc=0
+2026-12-23 14:54:10 OK  F_Q3_128k_qf_r2                    slots=7482 prefill=   1234 decode= 127.3 acc=0.80 wall=169.5s rc=0
+2026-12-23 14:56:49 OK  F_Q3_128k_lf_r2                    slots=7482 prefill=   1239 decode= 130.4 acc=0.80 wall=158.8s rc=0
+2026-12-23 14:59:53 OK  F_Q3_128k_oc_r2                    slots=7482 prefill=   1103 decode= 123.8 acc=0.78 wall=183.7s rc=0
+2026-12-23 15:02:42 OK  F_Q3_128k_nowin_r2                 slots=7482 prefill=   1231 decode= 110.5 acc=0.80 wall=168.9s rc=0
+2026-12-23 15:05:46 OK  F_Q3_128k_mk_r2                    slots=7482 prefill=   1197 decode=  27.8 acc=0.71 wall=183.8s rc=0
+2026-12-23 15:08:39 OK  F_Q3_128k_base_r3                  slots=7482 prefill=   1266 decode= 123.0 acc=0.80 wall=173.1s rc=0
+2026-12-23 15:11:23 OK  F_Q3_128k_lf_r3                    slots=7482 prefill=   1224 decode= 113.5 acc=0.80 wall=164.1s rc=0
+2026-12-23 15:14:09 OK  F_Q3_128k_oc_r3                    slots=7482 prefill=   1180 decode= 138.6 acc=0.76 wall=166.7s rc=0
+2026-12-23 15:16:57 OK  F_Q3_128k_nowin_r3                 slots=7482 prefill=   1266 decode= 105.8 acc=0.80 wall=167.4s rc=0
+2026-12-23 15:20:12 OK  F_Q3_128k_mk_r3                    slots=7482 prefill=   1196 decode=  21.0 acc=0.72 wall=194.9s rc=0
+2026-12-23 15:23:00 OK  F_Q3_128k_qf_r3                    slots=7482 prefill=   1251 decode= 129.8 acc=0.79 wall=168.1s rc=0
+2026-12-23 15:25:50 OK  F_Q3_128k_base_r4                  slots=7482 prefill=   1242 decode=  81.7 acc=0.78 wall=169.8s rc=0
+2026-12-23 15:28:55 OK  F_Q3_128k_oc_r4                    slots=7482 prefill=   1160 decode=  54.2 acc=0.73 wall=185.2s rc=0
+2026-12-23 15:32:05 OK  F_Q3_128k_nowin_r4                 slots=7482 prefill=   1213 decode= 120.7 acc=0.80 wall=190.4s rc=0
+2026-12-23 15:34:59 OK  F_Q3_128k_mk_r4                    slots=7482 prefill=   1252 decode= 134.6 acc=0.79 wall=173.5s rc=0
+2026-12-23 15:37:41 OK  F_Q3_128k_qf_r4                    slots=7482 prefill=   1240 decode= 128.1 acc=0.80 wall=161.7s rc=0
+2026-12-23 15:40:21 OK  F_Q3_128k_lf_r4                    slots=7473 prefill=   1229 decode= 121.1 acc=0.80 wall=160.8s rc=0
+2026-12-23 15:40:21 flags: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-23 15:40:22 flags: window complete

@@ -1,0 +1,5 @@
+20:27:41 doc    52.3 s free 310 MiB 
+20:27:46 doc     5.5 s free 310 MiB 
+20:27:48 same    2.3 s free 310 MiB 
+20:28:14 doc    25.7 s free 790 MiB BAD <HTTPError 503: 'Service Unavailable'>
+20:28:14 doc     0.0 s free 1038 MiB 

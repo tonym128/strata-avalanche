@@ -1,0 +1,42 @@
+Write a self-contained Python 3 script `levels.py` (standard library only) that generates `levels.inc` for ca65 containing 10 handcrafted, escalating, FUN, PLAYABLE levels for "MIRAGE: Echo of the Glass Citadel" (NES, CNROM Mapper 3).
+
+Exact specification:
+- Every level is a 16-column x 11-row grid of metatile bytes (each metatile is 16x16 px = 2x2 hardware 8x8 tiles? No, simpler and super crisp: each level is a **32-column x 24-row**? NO — use **16 columns x 12 rows** of 16x16 metatiles covering Y=32..223 (192 px), with a 32-px HUD on top (Y=0..31) and 16-px bedrock floor border (Y=224..239). That's exactly **192 bytes per level**, so 10 levels = only 1,920 bytes of ROM!).
+- Valid metatile byte values:
+  - `0` = air (tile `$00`)
+  - `1` = always-solid stone (`$01`)
+  - `2` = Amber-solid block (`$02`, solid in phase 0, pass-through in phase 1)
+  - `3` = Cobalt-solid block (`$03`, pass-through in phase 0, solid in phase 1)
+  - `4` = Amber spike (`$04`, deadly in phase 0, safe in phase 1)
+  - `5` = Cobalt spike (`$05`, safe in phase 0, deadly in phase 1)
+  - `6` = Shard collectible (`$06`)
+  - `7` = Citadel Gate exit (`$07`, opens when all shards in level collected)
+  - `8` = Decorative pillar (`$09`, passable)
+  - `9` = Lantern sconce (`$0B`, passable)
+  - `10` = Boss Core crystal target (`$0A`, Level 10 only: 3 crystals, hit them in matching phase!)
+- Design **10 distinct, exciting, fair, verified-solvable levels** (every jump max 2 tiles vertically or 3 tiles horizontally, NO impossible jumps, NO trapped spawns, solid outer walls `col 0` and `col 15` and floor `row 11` except decorative openings/spike pits with safe landing!):
+  1. `AWAKENING HALL` — teaches jump & first Amber->Cobalt Phase Shift (3 shards)
+  2. `SPLIT GALLERY` — alternating Amber/Cobalt stepping bridges (4 shards)
+  3. `LANTERN SHAFT` — vertical climb swapping phases mid-ascent (4 shards)
+  4. `WHISPERING SPIKES` — Amber/Cobalt spike beds that retract when shifted (4 shards)
+  5. `BRASS PENDULUM` — first Wisp Sentinels (2 patrolling enemies, phase-tied!) (4 shards)
+  6. `ECHO VAULTS` — symmetric twin vaults requiring backtracking across timelines (5 shards)
+  7. `FRACTURE RUN` — fast horizontal gauntlet with alternating spikes & bridges (5 shards)
+  8. `TWIN SPIRES` — dual towers with phase-gated crossing (5 shards)
+  9. `GLASS GAUNTLET` — climactic all-mechanics challenge (3 enemies, 6 shards)
+  10. `THE GLASS CORE` — Boss arena! Open hall with raised Amber/Cobalt ledges, 3 Boss Core crystals (`10`), 2 patrolling Wisp Sentinels!
+- Emit valid **ca65 assembly** into `levels.inc` with:
+  - `NUM_LEVELS = 10`
+  - `LEVEL_W = 16`
+  - `LEVEL_H = 12`
+  - `level_ptrs_lo:` and `level_ptrs_hi:` (10 entries pointing to `lvl_0` .. `lvl_9`)
+  - `level_meta_spawn_x:` (10 bytes, pixel X = col*16)
+  - `level_meta_spawn_y:` (10 bytes, pixel Y = 32 + row*16)
+  - `level_meta_shards:` (10 bytes, exact count of `6` tiles — or `3` for level 10 boss crystals)
+  - `level_meta_pal_a:` (10 bytes, Amber background primary hue color index, NES palette e.g. `$27`, `$28`, `$16`, `$26`, `$27`, `$17`, `$15`, `$2A`, `$16`, `$27`)
+  - `level_meta_pal_c:` (10 bytes, Cobalt background primary hue color index, NES palette e.g. `$11`, `$12`, `$21`, `$1C`, `$13`, `$02`, `$11`, `$1C`, `$03`, `$12`)
+  - `level_meta_e1_x:`, `level_meta_e1_y:`, `level_meta_e1_min:`, `level_meta_e1_max:`, `level_meta_e1_phase:` (10 bytes each; `e1_x = 0` means disabled; `phase` 0 = Amber enemy, 1 = Cobalt enemy, 2 = always active)
+  - `level_meta_e2_x:`, `level_meta_e2_y:`, `level_meta_e2_min:`, `level_meta_e2_max:`, `level_meta_e2_phase:` (10 bytes each; `e2_x = 0` means disabled)
+  - `level_names_lo:` / `level_names_hi:` pointing to fixed 16-byte uppercase ASCII strings padded with spaces (`$20`), mapped to our font indices (`' '`=`$20`, `'A'-'Z'`=`$21-$3A`, `'0'-'9'`=`$10-$19`) — emit raw `.byte` values using that exact tile mapping!
+  - `lvl_0:` .. `lvl_9:` each containing 12 lines of `.byte` with 16 values.
+- At the end of `levels.py`, include assertions verifying every level is 16x12, spawn is in air with solid/phase support underneath (or within 1 row), gate `7` exists on levels 0..8, exactly 3 `10` core crystals exist on level 9, and print a summary table of all 10 levels.

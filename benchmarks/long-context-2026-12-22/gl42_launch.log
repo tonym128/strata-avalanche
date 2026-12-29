@@ -1,0 +1,10 @@
+2026-12-26 01:21:45 clean: stage gl42: waiting for an idle CPU and 10m without chat
+2026-12-26 01:21:56 clean: stage gl42: 3 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-26 01:22:07 waiting for an idle CPU: 1.02 cores used by {'strata-42lean': 0.63, 'strata-host': 0.32, 'claude': 0.02}
+2026-12-26 01:22:58 OK  GL42_I2M_32k_lean_r1               slots=10240 prefill=   3753 decode= 206.4 acc=0.55 wall=20.7s rc=0
+2026-12-26 01:23:31 OK  GL42_I2M_32k_lean2_r1              slots=10240 prefill=   3757 decode= 202.6 acc=0.55 wall=20.2s rc=0
+2026-12-26 01:24:02 OK  GL42_I2M_32k_lean1_r1              slots=10240 prefill=   3751 decode= 201.5 acc=0.54 wall=20.4s rc=0
+2026-12-26 01:24:02 clean: starting the live strata container again
+2026-12-26 01:24:02 clean: window complete; power profile back to performance

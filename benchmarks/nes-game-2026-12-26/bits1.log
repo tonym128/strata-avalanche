@@ -1,0 +1,10 @@
+ Container strata-avalanche-strata-1 Running 
+{"label": "v0.2.42q3", "turns": 82, "tokens": 153701, "calls": {"run": 47, "write_file": 4, "edit_file": 22, "look": 8, "read_file": 2}, "errors": 20, "cut_off": 1, "shortened": 19, "repeats": 5, "end": "http 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it said: Queue error: HSA_STATUS_ERROR_INVALID_PACKET_FORMAT: The AQL packet is malformed. | GPU coredump'", "wait_model_s": 1208.2684788703918, "wait_tools_s": 280.9191327095032, "minutes": 26.9}
+ Container strata-avalanche-strata-1 Recreate 
+ Container strata-avalanche-strata-1 Recreated 
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+ Container strata-avalanche-strata-1 Recreate 
+ Container strata-avalanche-strata-1 Recreated 
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 

@@ -1,0 +1,42 @@
+loading the model (the first start takes a minute or two) ...
+[strata] conversation cache: 10752 MiB of this PC's 63 GiB of RAM (the engine alone stops at 8192 MiB); the engine still keeps its RAM floor free. `--conversation-cache-mib N` in the run config's args sets it, 0 turns it off
+[strata] starting the engine: reading the model's weights ...
+[strata] still starting (20 s) - please wait ...
+[strata] loading the most-used experts into RAM (up to 19 GiB; the rest are read from the model files as needed) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 11.61 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] note: 696 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.8 GB less, a few % of speed)
+ready: http://127.0.0.1:8191/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens, API key required)
+       open http://127.0.0.1:8191/ in a browser to chat; close this window to stop the model
+[strata] done: 8 tokens in 0 s (238.8 tok/s) (stop, cancel=False) [request 5c1710ceb332, 2026-12-27 11:03:42]
+[strata] answering: 351 of max 900 tokens, 386.2 tok/s, 1 s
+[strata] answering: 780 of max 900 tokens, 406.3 tok/s, 2 s
+[strata] done: 900 tokens in 2 s (414.4 tok/s) (length, cancel=False) [request 64aef2709972, 2026-12-27 11:03:44]
+[strata] answering: 192 of max 900 tokens, 213.5 tok/s, 1 s
+[strata] answering: 420 of max 900 tokens, 220.6 tok/s, 2 s
+[strata] answering: 604 of max 900 tokens, 207.4 tok/s, 3 s
+[strata] done: 709 tokens in 4 s (201.2 tok/s) (stop, cancel=False) [request f8e24499d171, 2026-12-27 11:03:48]
+[strata] answering: 289 of max 900 tokens, 327.8 tok/s, 1 s
+[strata] answering: 663 of max 900 tokens, 351.5 tok/s, 2 s
+[strata] done: 900 tokens in 3 s (342.5 tok/s) (length, cancel=False) [request 8e5e1f7c5ff1, 2026-12-27 11:03:51]
+[strata] answering: 271 of max 900 tokens, 310.9 tok/s, 1 s
+[strata] answering: 564 of max 900 tokens, 299.7 tok/s, 2 s
+[strata] done: 624 tokens in 2 s (304.0 tok/s) (stop, cancel=False) [request df536f9c76f3, 2026-12-27 11:03:53]
+[strata] answering: 362 of max 900 tokens, 393.2 tok/s, 1 s
+[strata] answering: 815 of max 900 tokens, 422.8 tok/s, 2 s
+[strata] done: 900 tokens in 2 s (424.4 tok/s) (length, cancel=False) [request b86311199666, 2026-12-27 11:03:55]
+[strata] answering: 202 of max 900 tokens, 215.9 tok/s, 1 s
+[strata] answering: 420 of max 900 tokens, 216.1 tok/s, 2 s
+[strata] answering: 619 of max 900 tokens, 210.3 tok/s, 3 s
+[strata] done: 688 tokens in 3 s (205.0 tok/s) (stop, cancel=False) [request e05f3befc056, 2026-12-27 11:03:59]
+[strata] answering: 307 of max 900 tokens, 328.2 tok/s, 1 s
+[strata] answering: 673 of max 900 tokens, 346.6 tok/s, 2 s
+[strata] done: 900 tokens in 3 s (336.8 tok/s) (length, cancel=False) [request 0fb93d1ec5bd, 2026-12-27 11:04:01]
+[strata] answering: 291 of max 900 tokens, 314.8 tok/s, 1 s
+[strata] answering: 592 of max 900 tokens, 306.6 tok/s, 2 s
+[strata] done: 624 tokens in 2 s (304.2 tok/s) (stop, cancel=False) [request 31a6b610e7db, 2026-12-27 11:04:03]
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

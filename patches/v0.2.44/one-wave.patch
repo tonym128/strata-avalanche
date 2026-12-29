@@ -1,0 +1,83 @@
+diff --git a/engine/src/kernels/cuda/native_mmvq.cu b/engine/src/kernels/cuda/native_mmvq.cu
+index a03b78f..c8b2d0d 100644
+--- a/engine/src/kernels/cuda/native_mmvq.cu
++++ b/engine/src/kernels/cuda/native_mmvq.cu
+@@ -1976,11 +1976,70 @@ bool q8_v70_pair_launch(const Q80Block* w1, const Q80Block* w2, const Q81Block*
+     return true;
+ }
+ #endif
++int g_onewave_test = -1;   // tests: overrides STRATA_MMVQ_ONEWAVE
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++// STRATA_MMVQ_ONEWAVE=R (2, 4, 8 or 16 rows per block; 0 = off): the multi-column GEMV for rows so short that only the first of the
++// default layout's four warps has a block to read (n_in / DIV * T <= 32 threads: K-quants with n_in <= 512, such as Qwen4-35B's
++// shared expert down projection, 512 -> 2048). One 32-lane wave per block; each lane's value, the three idle warps' + 0.0f and
++// the warp tree are native_mmvq_multi_kernel's, so every output is bitwise the same.
++template<typename F, int NCOLS, int ROWS>
++__launch_bounds__(WARP)
++__global__ void mmvq_onewave_kernel(const typename F::Block* __restrict__ w, const Q81Block* __restrict__ x, float* __restrict__ y,
++                                    int n_in, int n_out) {
++    const int tid = int(threadIdx.x);
++    const int row0 = ROWS * int(blockIdx.x);
++    if (row0 >= n_out) return;   // grid_pad blocks
++    const int blocks_per_row = n_in / F::DIV, x_stride = n_in / Q8K;
++    const int kbx = tid / F::T, kqs = F::kqs(tid);
++    float tmp[NCOLS][ROWS] = {};
++    if (kbx < blocks_per_row) {
++        typename F::W wv[ROWS];
++#pragma unroll
++        for (int i = 0; i < ROWS; ++i) wv[i] = F::load(w + std::size_t(row0 + i) * blocks_per_row + kbx, kqs);
++#pragma unroll
++        for (int j = 0; j < NCOLS; ++j) {
++            const Q81Block* xj = x + std::size_t(j) * x_stride + kbx * F::KBY;
++#pragma unroll
++            for (int i = 0; i < ROWS; ++i) tmp[j][i] += F::apply(wv[i], xj, kqs);
++        }
++    }
++#pragma unroll
++    for (int j = 0; j < NCOLS; ++j) {
++#pragma unroll
++        for (int i = 0; i < ROWS; ++i) {
++            const float v = warp_sum(tmp[j][i] + 0.0f);
++            if (tid == i) y[std::size_t(j) * n_out + row0 + i] = v;
++        }
++    }
++}
++int mmvq_onewave_rows() {
++    static const int r = [] { const char* v = std::getenv("STRATA_MMVQ_ONEWAVE"); return v ? std::atoi(v) : 0; }();
++    return r;
++}
++template<typename F, int NCOLS>
++bool mmvq_onewave_launch(const typename F::Block* w, const Q81Block* x, float* y, int n_in, int n_out, cudaStream_t s, int rows) {
++    if constexpr (F::DIV != QK || NCOLS > 8) return false;
++    else {
++        if (rows <= 0 || n_out % 16 != 0 || n_in / F::DIV * F::T > WARP) return false;
++        switch (rows) {
++            case 2:  mmvq_onewave_kernel<F, NCOLS, 2><<<grid_pad(unsigned(n_out / 2), WARP), WARP, 0, s>>>(w, x, y, n_in, n_out); return true;
++            case 4:  mmvq_onewave_kernel<F, NCOLS, 4><<<grid_pad(unsigned(n_out / 4), WARP), WARP, 0, s>>>(w, x, y, n_in, n_out); return true;
++            case 8:  mmvq_onewave_kernel<F, NCOLS, 8><<<grid_pad(unsigned(n_out / 8), WARP), WARP, 0, s>>>(w, x, y, n_in, n_out); return true;
++            case 16: mmvq_onewave_kernel<F, NCOLS, 16><<<grid_pad(unsigned(n_out / 16), WARP), WARP, 0, s>>>(w, x, y, n_in, n_out); return true;
++            default: return false;
++        }
++    }
++}
++#endif
++
+ template<typename F, int NCOLS>
+ void launch_multi_n(const void* weights, const void* x_q8_1, float* y, int n_in, int n_out, cudaStream_t s) {
+     const auto* w = static_cast<const typename F::Block*>(weights);
+     const auto* x = static_cast<const Q81Block*>(x_q8_1);
+     if (b6_launch<F, NCOLS>(w, x, y, n_in, n_out, s)) return;   // STRATA_B6_MMVQ_ROWS
++#if defined(__HIPCC__) && !defined(STRATA_HIP_GFX906)
++    if (mmvq_onewave_launch<F, NCOLS>(w, x, y, n_in, n_out, s, g_onewave_test >= 0 ? g_onewave_test : mmvq_onewave_rows())) return;
++#endif
+ #if !defined(__HIPCC__)
+     if (q8_v70_launch<F, NCOLS>(w, x, y, n_in, n_out, s)) return;   // STRATA_Q8_V70
+ #endif
+@@ -5483,6 +5542,7 @@ void native_q45_k_packed_unregister(const void* gguf_weights) {
+ 
+ void native_mmvq_set_multi_exact(bool exact) { g_multi_exact = exact; }
+ bool native_mmvq_multi_exact() { return g_multi_exact; }
++void native_mmvq_set_onewave(int rows) { g_onewave_test = rows; }
+ void native_mmvq_set_b6_rows(int mode) { g_b6_rows = mode; }
+ int native_mmvq_b6_rows() { return b6_rows_mode(); }
+ 

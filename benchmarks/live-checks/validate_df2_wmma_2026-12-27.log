@@ -1,0 +1,12 @@
+=== 1. BASE (v0.2.42f) ===
+KINDS base             chat=176.2(t=1.9,ms=10.77) code=356.9(t=4.44,ms=12.45) edit=511.9(t=7.49,ms=14.63) think=421.3(t=5.11,ms=12.13) json=356.5(t=4.47,ms=12.55) digest=261.5(t=3.0,ms=11.47) story=147.4(t=1.48,ms=10.06)
+MEAN  base             geomean_tps=293.2 mean_ms/r=12.01
+base: solved 20/20, fixed 60/60, broke 0, turns 131, tokens 35798, calls 228, errors {}, time 296.8s (14.8s/task)
+=== 2. DF2_WMMA (16G=7, extras=0) ===
+KINDS df2_wmma         chat=174.0(t=1.83,ms=10.49) code=341.9(t=4.26,ms=12.45) edit=534.1(t=7.57,ms=14.17) think=394.4(t=5.07,ms=12.86) json=354.0(t=4.46,ms=12.6) digest=264.2(t=3.03,ms=11.47) story=141.7(t=1.43,ms=10.06)
+MEAN  df2_wmma         geomean_tps=288.4 mean_ms/r=12.01
+df2_wmma: solved 20/20, fixed 60/60, broke 0, turns 134, tokens 51887, calls 233, errors {'edit_mismatch': 1}, time 334.2s (16.7s/task)
+=== 3. DF2_WMMA + NO_GEMM ===
+KINDS df2_wmma_nogemm  chat=185.3(t=1.84,ms=9.94) code=368.7(t=4.27,ms=11.58) edit=543.9(t=7.45,ms=13.69) think=406.5(t=4.71,ms=11.6) json=381.2(t=4.43,ms=11.62) digest=269.0(t=2.98,ms=11.08) story=148.9(t=1.43,ms=9.57)
+MEAN  df2_wmma_nogemm  geomean_tps=302.3 mean_ms/r=11.30
+=== VALIDATE DONE ===

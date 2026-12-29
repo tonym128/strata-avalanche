@@ -1,0 +1,19 @@
+{
+ "label": "v0.2.42r",
+ "turns": 681,
+ "tokens": 263708,
+ "calls": {
+  "run": 645,
+  "write_file": 14,
+  "edit_file": 33,
+  "look": 7,
+  "read_file": 1
+ },
+ "errors": 1,
+ "cut_off": 0,
+ "shortened": 283,
+ "end": "http 400: b'{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"request exceeds the context window: the prompt (130151 tokens) leaves 913 of the 131072-token context, fewer than the 1024 an answer needs; Strata never truncates requests. Shorten the conversation, or send max_tokens 913 or less\"}}'",
+ "wait_model_s": 2873.354067802429,
+ "wait_tools_s": 101.14258074760437,
+ "minutes": 49.6
+}

@@ -1,0 +1,52 @@
+Write a COMPLETE, COMPACT, ASSEMBLE-CLEAN **pure NMOS 6502 ca65** file `main.s` for "MIRAGE: Echo of the Glass Citadel" (NES CNROM Mapper 3: 32 KB PRG, 32 KB CHR = 4 switchable 8 KB banks).
+
+CRITICAL PURE 6502 RULES (ca65 will reject violations!):
+- NEVER use 65C02 opcodes: NO `stz`, NO `bra`, NO `phx`/`phy`/`plx`/`ply`, NO `ina`/`dea`, NO `trb`/`tsb`. To zero memory, ALWAYS use `lda #0 / sta addr`.
+- Keep the entire file between **450 and 750 lines** so it fits cleanly without truncation and every label is defined exactly once!
+- Use anonymous labels (`:` / `:+` / `:-`) sparingly or use clear unique labels — no duplicate label names!
+- For long branches (over 127 bytes), use `beq :+ / jmp target / :`!
+- Avoid `bne`/`beq` with indirect addressing or invalid addressing modes.
+- Every variable used MUST be declared in `ZEROPAGE` or `BSS`.
+- Do NOT write duplicate `.segment` blocks or redefine `read_controller`.
+
+Linker layout (`cnrom.cfg`):
+- `ZEROPAGE` ($0000-$00FF), `BSS` ($0300-$07FF), `HEADER` (16 B), `CODE` ($8000), `RODATA` ($8000), `VECTORS` ($FFFA), `CHARS` (`.incbin "chr.bin"`).
+- Header (16 bytes): `.byte "NES",$1A, 2, 4, $31, $00, 0,0,0,0,0,0,0,0`
+- Inside `RODATA`: `.include "levels.inc"` which provides:
+  `NUM_LEVELS=10`, `LEVEL_W=16`, `LEVEL_H=12`, `level_ptrs_lo/hi`, `level_meta_spawn_x/y`, `level_meta_shards`, `level_meta_pal_a/c`, `level_meta_e1_x/y/min/max/phase`, `level_meta_e2_x/y/min/max/phase`, `level_names_lo/hi` (16-byte tile-mapped strings), `lvl_0..lvl_9` (192 bytes each, values 0..10).
+
+Tile & Sprite IDs (already verified in `chr.bin`!):
+- BG tiles: `$00` air, `$01` stone, `$02` Amber-solid, `$03` Cobalt-solid, `$04` Amber spike, `$05` Cobalt spike, `$06` Shard, `$07` Closed Gate, `$08` Open Gate, `$09` Pillar, `$0A` Boss Core crystal, `$0B` Lantern sconce.
+- Font/HUD: `$10-$19` = `0-9`, `$1A` heart full, `$1B` heart empty, `$1C` mini shard, `$1D` Amber gem, `$1E` Cobalt gem, `$1F` dash, `$20` space, `$21-$3A` = `A-Z`, `$3B` `:`, `$3C` `-`, `$3D` `!`, `$3E` `.`, `$3F` `/`.
+- Sprites (pattern table `$1000`, `PPUCTRL = %10001000`):
+  - KILN 16x16 (4 sprites TL,TR,BL,BR): `$80-$83` idle, `$84-$87` run1, `$88-$8B` run2, `$8C-$8F` jump, `$90-$93` hurt.
+  - `$94` lantern spark, `$95/$96` Wisp Sentinel, `$97` boss orb, `$98` phase ring, `$99` shard sparkle.
+
+CNROM Bus-conflict-safe bank switch:
+```asm
+bank_tbl: .byte 0, 1, 2, 3
+; switch_chr: A = bank (0..3)
+switch_chr:
+    tax
+    sta bank_tbl, x
+    rts
+```
+- Bank 0 = Amber (`phase=0`), Bank 1 = Cobalt (`phase=1`), Bank 2 = Title/Story/Victory!
+
+Game States (`game_state`):
+- `0` TITLE: CHR bank 2, dark indigo/gold palette, centered `MIRAGE`, `ECHO OF CITADEL`, `PRESS START` (blinking), drifting lantern spark sprites (`$94`). `START` -> state `1` (level 0, hp 3, score 0).
+- `1` SECTOR CARD: shows `LEVEL` + 2 digits, level name from `level_names_lo/hi`, timer 90 frames (or `START`/`A` skips) -> load level -> state `2`.
+- `2` PLAYING:
+  - Copy 192 bytes of active level into `cur_map` ($0300-$03BF).
+  - Render rows 4..27 as 2x2 identical 8x8 tiles per metatile, rows 0..3 HUD (`LV:01`, hearts `$1A`/`$1B`, shard `$1C` + got/need, phase gem `$1D`/`$1E`), rows 28..29 solid stone `$01`.
+  - **Controls:** Left/Right move (2 px/frame), **A** jump (variable height, coyote time 6 frames, jump buffer 6 frames), **B or SELECT** instant **Phase Shift** (`phase ^= 1`, switch CNROM bank 0/1, swap Amber/Cobalt BG palette via NMI, 4-frame hitstop, 6-frame shake, phase SFX!).
+  - **Collisions:** tile `1` always solid; `2` solid only when `phase==0`; `3` solid only when `phase==1`; `4` deadly when `phase==0`; `5` deadly when `phase==1`. Gently eject up if phase-shifted inside a solid block.
+  - **Shards (`6`) & Boss Core (`10`):** overlap clears tile in `cur_map` AND updates 2x2 PPU tiles via NMI queue, plays chime, increments `shards_got`. When `shards_got == shards_need`: on levels 0..8 open gate (`7 -> 8`); on level 9 go to state `4` (VICTORY!).
+  - **Open Gate (`8`):** touching advances level (0..8 -> next state `1`; level 9 -> state `4` VICTORY).
+  - **2 Wisp Sentinels:** patrol `e*_min..e*_max`, drawn with `$95/$96`, harmful only when `e*_phase==2` or `e*_phase==phase`.
+  - **Hurt:** decrement HP (3), 60-frame invuln blink, hurt SFX; at 0 HP -> state `3` (GAME OVER).
+- `3` GAME OVER: `GAME OVER` / `PRESS START` -> restart level 0, 3 HP.
+- `4` VICTORY: CHR bank 2, `CITADEL RESTORED` / `KILN IS FREE` / `PRESS START`.
+- **APU:** `$4015 = $0F`; looping Pulse 1 + Triangle bassline (transpose on `phase=1`!) + SFX for jump, phase shift, shard, hurt, gate.
+- **OAM DMA:** `$0200-$02FF` cleared to `$FE` every frame, `$4014 = $02` in NMI.
+- Note: Do NOT use invalid `.byte "TEXT"` directly for custom font; emit tile byte helper or `.byte` tile indices (`$21`='A' .. `$3A`='Z', `$20`=' ', `$10`='0'..`$19`='9')!

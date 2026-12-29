@@ -1,0 +1,188 @@
+== atune Fri 25 Dec 2026 02:44:05 AEDT
+2026-12-25 02:44:06 clean: stage atune: waiting for an idle CPU and 10m without chat
+2026-12-25 02:44:16 clean: stage atune: 6 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+I2M+res256 {'task': 0, 'turns': 6, 'tokens': 671, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13475, 'fixed': 3, 'broke': 0, 's': 19.8, 'solved': True}
+I2M+res256 {'task': 1, 'turns': 8, 'tokens': 7069, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 19947, 'fixed': 3, 'broke': 0, 's': 53.1, 'solved': True}
+I2M+res256 {'task': 2, 'turns': 6, 'tokens': 758, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12667, 'fixed': 3, 'broke': 0, 's': 19.0, 'solved': True}
+I2M+res256 {'task': 3, 'turns': 6, 'tokens': 855, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13928, 'fixed': 3, 'broke': 0, 's': 19.5, 'solved': True}
+I2M+res256 {'task': 4, 'turns': 6, 'tokens': 670, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12771, 'fixed': 3, 'broke': 0, 's': 17.4, 'solved': True}
+I2M+res256 {'task': 5, 'turns': 6, 'tokens': 777, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15013, 'fixed': 3, 'broke': 0, 's': 21.2, 'solved': True}
+I2M+res256 {'task': 6, 'turns': 6, 'tokens': 1151, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14089, 'fixed': 3, 'broke': 0, 's': 24.6, 'solved': True}
+I2M+res256 {'task': 7, 'turns': 6, 'tokens': 1067, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12823, 'fixed': 3, 'broke': 0, 's': 29.5, 'solved': True}
+I2M+res256 {'task': 8, 'turns': 6, 'tokens': 780, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13353, 'fixed': 3, 'broke': 0, 's': 18.9, 'solved': True}
+I2M+res256 {'task': 9, 'turns': 6, 'tokens': 703, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12435, 'fixed': 3, 'broke': 0, 's': 18.0, 'solved': True}
+I2M+res256 {'task': 10, 'turns': 7, 'tokens': 6138, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 19419, 'fixed': 3, 'broke': 0, 's': 53.8, 'solved': True}
+I2M+res256 {'task': 11, 'turns': 6, 'tokens': 4677, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 17053, 'fixed': 3, 'broke': 0, 's': 46.9, 'solved': True}
+I2M+res256 {'task': 12, 'turns': 6, 'tokens': 818, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13550, 'fixed': 3, 'broke': 0, 's': 24.9, 'solved': True}
+I2M+res256 {'task': 13, 'turns': 6, 'tokens': 774, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12782, 'fixed': 3, 'broke': 0, 's': 17.9, 'solved': True}
+I2M+res256 {'task': 14, 'turns': 7, 'tokens': 1852, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14335, 'fixed': 3, 'broke': 0, 's': 27.7, 'solved': True}
+I2M+res256 {'task': 15, 'turns': 6, 'tokens': 832, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13415, 'fixed': 3, 'broke': 0, 's': 20.0, 'solved': True}
+I2M+res256 {'task': 16, 'turns': 11, 'tokens': 10881, 'calls': 16, 'errors': {}, 'end': 'stopped', 'context': 26424, 'fixed': 3, 'broke': 0, 's': 72.9, 'solved': True}
+I2M+res256 {'task': 17, 'turns': 6, 'tokens': 696, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14302, 'fixed': 3, 'broke': 0, 's': 18.7, 'solved': True}
+I2M+res256 {'task': 18, 'turns': 7, 'tokens': 731, 'calls': 12, 'errors': {'edit_mismatch': 1}, 'end': 'stopped', 'context': 13504, 'fixed': 3, 'broke': 0, 's': 18.7, 'solved': True}
+I2M+res256 {'task': 19, 'turns': 6, 'tokens': 840, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12648, 'fixed': 3, 'broke': 0, 's': 18.4, 'solved': True}
+2026-12-25 02:54:02 agent_eval I2M+res256: solved 20/20, bugs fixed 60/60
+Q3+clean {'task': 0, 'turns': 6, 'tokens': 630, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13434, 'fixed': 3, 'broke': 0, 's': 21.1, 'solved': True}
+Q3+clean {'task': 1, 'turns': 6, 'tokens': 2561, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15404, 'fixed': 3, 'broke': 0, 's': 31.8, 'solved': True}
+Q3+clean {'task': 2, 'turns': 6, 'tokens': 795, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12704, 'fixed': 3, 'broke': 0, 's': 20.6, 'solved': True}
+Q3+clean {'task': 3, 'turns': 6, 'tokens': 843, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13916, 'fixed': 3, 'broke': 0, 's': 21.3, 'solved': True}
+Q3+clean {'task': 4, 'turns': 6, 'tokens': 656, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12757, 'fixed': 3, 'broke': 0, 's': 20.4, 'solved': True}
+Q3+clean {'task': 5, 'turns': 6, 'tokens': 792, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15028, 'fixed': 3, 'broke': 0, 's': 21.8, 'solved': True}
+Q3+clean {'task': 6, 'turns': 6, 'tokens': 1065, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14003, 'fixed': 3, 'broke': 0, 's': 21.8, 'solved': True}
+Q3+clean {'task': 7, 'turns': 6, 'tokens': 1496, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13252, 'fixed': 3, 'broke': 0, 's': 23.0, 'solved': True}
+Q3+clean {'task': 8, 'turns': 6, 'tokens': 754, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13327, 'fixed': 3, 'broke': 0, 's': 18.9, 'solved': True}
+Q3+clean {'task': 9, 'turns': 6, 'tokens': 677, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12409, 'fixed': 3, 'broke': 0, 's': 19.2, 'solved': True}
+Q3+clean {'task': 10, 'turns': 9, 'tokens': 7922, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 21240, 'fixed': 3, 'broke': 0, 's': 67.7, 'solved': True}
+Q3+clean {'task': 11, 'turns': 6, 'tokens': 5464, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 17838, 'fixed': 3, 'broke': 0, 's': 46.4, 'solved': True}
+Q3+clean {'task': 12, 'turns': 6, 'tokens': 785, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13517, 'fixed': 3, 'broke': 0, 's': 20.0, 'solved': True}
+Q3+clean {'task': 13, 'turns': 6, 'tokens': 885, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12893, 'fixed': 3, 'broke': 0, 's': 19.9, 'solved': True}
+Q3+clean {'task': 14, 'turns': 8, 'tokens': 1603, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14091, 'fixed': 3, 'broke': 0, 's': 25.4, 'solved': True}
+Q3+clean {'task': 15, 'turns': 7, 'tokens': 2484, 'calls': 14, 'errors': {}, 'end': 'stopped', 'context': 15080, 'fixed': 3, 'broke': 0, 's': 29.9, 'solved': True}
+Q3+clean {'task': 16, 'turns': 6, 'tokens': 1068, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13559, 'fixed': 3, 'broke': 0, 's': 23.3, 'solved': True}
+Q3+clean {'task': 17, 'turns': 6, 'tokens': 734, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14340, 'fixed': 3, 'broke': 0, 's': 19.8, 'solved': True}
+Q3+clean {'task': 18, 'turns': 6, 'tokens': 3934, 'calls': 12, 'errors': {}, 'end': 'stopped', 'context': 16690, 'fixed': 3, 'broke': 0, 's': 43.9, 'solved': True}
+Q3+clean {'task': 19, 'turns': 8, 'tokens': 3355, 'calls': 14, 'errors': {}, 'end': 'stopped', 'context': 15217, 'fixed': 3, 'broke': 0, 's': 38.3, 'solved': True}
+2026-12-25 03:04:39 agent_eval Q3+clean: solved 20/20, bugs fixed 60/60
+I2M+lookup12 {'task': 0, 'turns': 6, 'tokens': 671, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13475, 'fixed': 3, 'broke': 0, 's': 19.4, 'solved': True}
+I2M+lookup12 {'task': 1, 'turns': 8, 'tokens': 7069, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 19947, 'fixed': 3, 'broke': 0, 's': 49.1, 'solved': True}
+I2M+lookup12 {'task': 2, 'turns': 6, 'tokens': 758, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12667, 'fixed': 3, 'broke': 0, 's': 18.7, 'solved': True}
+I2M+lookup12 {'task': 3, 'turns': 6, 'tokens': 855, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13928, 'fixed': 3, 'broke': 0, 's': 19.9, 'solved': True}
+I2M+lookup12 {'task': 4, 'turns': 6, 'tokens': 670, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12771, 'fixed': 3, 'broke': 0, 's': 17.9, 'solved': True}
+I2M+lookup12 {'task': 5, 'turns': 6, 'tokens': 777, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15013, 'fixed': 3, 'broke': 0, 's': 20.2, 'solved': True}
+I2M+lookup12 {'task': 6, 'turns': 6, 'tokens': 1151, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14089, 'fixed': 3, 'broke': 0, 's': 20.9, 'solved': True}
+I2M+lookup12 {'task': 7, 'turns': 6, 'tokens': 1067, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12823, 'fixed': 3, 'broke': 0, 's': 19.4, 'solved': True}
+I2M+lookup12 {'task': 8, 'turns': 6, 'tokens': 780, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13353, 'fixed': 3, 'broke': 0, 's': 19.6, 'solved': True}
+I2M+lookup12 {'task': 9, 'turns': 6, 'tokens': 703, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12435, 'fixed': 3, 'broke': 0, 's': 23.2, 'solved': True}
+I2M+lookup12 {'task': 10, 'turns': 7, 'tokens': 6138, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 19419, 'fixed': 3, 'broke': 0, 's': 52.8, 'solved': True}
+I2M+lookup12 {'task': 11, 'turns': 6, 'tokens': 4677, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 17053, 'fixed': 3, 'broke': 0, 's': 40.4, 'solved': True}
+I2M+lookup12 {'task': 12, 'turns': 6, 'tokens': 818, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13550, 'fixed': 3, 'broke': 0, 's': 19.0, 'solved': True}
+I2M+lookup12 {'task': 13, 'turns': 6, 'tokens': 774, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12782, 'fixed': 3, 'broke': 0, 's': 18.1, 'solved': True}
+I2M+lookup12 {'task': 14, 'turns': 7, 'tokens': 1852, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14335, 'fixed': 3, 'broke': 0, 's': 27.8, 'solved': True}
+I2M+lookup12 {'task': 15, 'turns': 6, 'tokens': 832, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13415, 'fixed': 3, 'broke': 0, 's': 20.8, 'solved': True}
+I2M+lookup12 {'task': 16, 'turns': 11, 'tokens': 10881, 'calls': 16, 'errors': {}, 'end': 'stopped', 'context': 26424, 'fixed': 3, 'broke': 0, 's': 72.8, 'solved': True}
+I2M+lookup12 {'task': 17, 'turns': 6, 'tokens': 696, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14302, 'fixed': 3, 'broke': 0, 's': 18.7, 'solved': True}
+I2M+lookup12 {'task': 18, 'turns': 7, 'tokens': 731, 'calls': 12, 'errors': {'edit_mismatch': 1}, 'end': 'stopped', 'context': 13504, 'fixed': 3, 'broke': 0, 's': 20.1, 'solved': True}
+I2M+lookup12 {'task': 19, 'turns': 6, 'tokens': 840, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12648, 'fixed': 3, 'broke': 0, 's': 20.6, 'solved': True}
+2026-12-25 03:14:31 agent_eval I2M+lookup12: solved 20/20, bugs fixed 60/60
+I2M+spec4 {'task': 0, 'turns': 6, 'tokens': 671, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13475, 'fixed': 3, 'broke': 0, 's': 19.0, 'solved': True}
+I2M+spec4 {'task': 1, 'turns': 8, 'tokens': 7069, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 19947, 'fixed': 3, 'broke': 0, 's': 52.0, 'solved': True}
+I2M+spec4 {'task': 2, 'turns': 6, 'tokens': 758, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12667, 'fixed': 3, 'broke': 0, 's': 34.7, 'solved': True}
+I2M+spec4 {'task': 3, 'turns': 6, 'tokens': 855, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13928, 'fixed': 3, 'broke': 0, 's': 19.6, 'solved': True}
+I2M+spec4 {'task': 4, 'turns': 6, 'tokens': 670, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12771, 'fixed': 3, 'broke': 0, 's': 17.8, 'solved': True}
+I2M+spec4 {'task': 5, 'turns': 6, 'tokens': 777, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15013, 'fixed': 3, 'broke': 0, 's': 20.3, 'solved': True}
+I2M+spec4 {'task': 6, 'turns': 6, 'tokens': 1151, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14089, 'fixed': 3, 'broke': 0, 's': 21.4, 'solved': True}
+I2M+spec4 {'task': 7, 'turns': 6, 'tokens': 1067, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12823, 'fixed': 3, 'broke': 0, 's': 18.6, 'solved': True}
+I2M+spec4 {'task': 8, 'turns': 6, 'tokens': 780, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13353, 'fixed': 3, 'broke': 0, 's': 18.6, 'solved': True}
+I2M+spec4 {'task': 9, 'turns': 6, 'tokens': 703, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12435, 'fixed': 3, 'broke': 0, 's': 18.9, 'solved': True}
+I2M+spec4 {'task': 10, 'turns': 7, 'tokens': 6138, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 19419, 'fixed': 3, 'broke': 0, 's': 53.1, 'solved': True}
+I2M+spec4 {'task': 11, 'turns': 6, 'tokens': 4677, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 17053, 'fixed': 3, 'broke': 0, 's': 39.9, 'solved': True}
+I2M+spec4 {'task': 12, 'turns': 6, 'tokens': 818, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13550, 'fixed': 3, 'broke': 0, 's': 39.2, 'solved': True}
+I2M+spec4 {'task': 13, 'turns': 6, 'tokens': 774, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12782, 'fixed': 3, 'broke': 0, 's': 17.8, 'solved': True}
+I2M+spec4 {'task': 14, 'turns': 7, 'tokens': 1852, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14335, 'fixed': 3, 'broke': 0, 's': 24.8, 'solved': True}
+I2M+spec4 {'task': 15, 'turns': 6, 'tokens': 832, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13415, 'fixed': 3, 'broke': 0, 's': 18.9, 'solved': True}
+I2M+spec4 {'task': 16, 'turns': 11, 'tokens': 10881, 'calls': 16, 'errors': {}, 'end': 'stopped', 'context': 26424, 'fixed': 3, 'broke': 0, 's': 71.3, 'solved': True}
+I2M+spec4 {'task': 17, 'turns': 6, 'tokens': 696, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14302, 'fixed': 3, 'broke': 0, 's': 22.7, 'solved': True}
+I2M+spec4 {'task': 18, 'turns': 7, 'tokens': 731, 'calls': 12, 'errors': {'edit_mismatch': 1}, 'end': 'stopped', 'context': 13504, 'fixed': 3, 'broke': 0, 's': 20.1, 'solved': True}
+I2M+spec4 {'task': 19, 'turns': 6, 'tokens': 840, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12648, 'fixed': 3, 'broke': 0, 's': 20.3, 'solved': True}
+2026-12-25 03:24:28 agent_eval I2M+spec4: solved 20/20, bugs fixed 60/60
+I2M+spec4lookup12 {'task': 0, 'turns': 6, 'tokens': 671, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13475, 'fixed': 3, 'broke': 0, 's': 20.5, 'solved': True}
+I2M+spec4lookup12 {'task': 1, 'turns': 8, 'tokens': 7069, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 19947, 'fixed': 3, 'broke': 0, 's': 48.5, 'solved': True}
+I2M+spec4lookup12 {'task': 2, 'turns': 6, 'tokens': 758, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12667, 'fixed': 3, 'broke': 0, 's': 19.0, 'solved': True}
+I2M+spec4lookup12 {'task': 3, 'turns': 6, 'tokens': 855, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13928, 'fixed': 3, 'broke': 0, 's': 19.7, 'solved': True}
+I2M+spec4lookup12 {'task': 4, 'turns': 6, 'tokens': 670, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12771, 'fixed': 3, 'broke': 0, 's': 18.6, 'solved': True}
+I2M+spec4lookup12 {'task': 5, 'turns': 6, 'tokens': 777, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15013, 'fixed': 3, 'broke': 0, 's': 20.4, 'solved': True}
+I2M+spec4lookup12 {'task': 6, 'turns': 6, 'tokens': 1151, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14089, 'fixed': 3, 'broke': 0, 's': 23.5, 'solved': True}
+I2M+spec4lookup12 {'task': 7, 'turns': 6, 'tokens': 1067, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12823, 'fixed': 3, 'broke': 0, 's': 21.2, 'solved': True}
+I2M+spec4lookup12 {'task': 8, 'turns': 6, 'tokens': 780, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13353, 'fixed': 3, 'broke': 0, 's': 19.2, 'solved': True}
+I2M+spec4lookup12 {'task': 9, 'turns': 6, 'tokens': 703, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12435, 'fixed': 3, 'broke': 0, 's': 18.7, 'solved': True}
+I2M+spec4lookup12 {'task': 10, 'turns': 7, 'tokens': 6138, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 19419, 'fixed': 3, 'broke': 0, 's': 53.3, 'solved': True}
+I2M+spec4lookup12 {'task': 11, 'turns': 6, 'tokens': 4677, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 17053, 'fixed': 3, 'broke': 0, 's': 43.2, 'solved': True}
+I2M+spec4lookup12 {'task': 12, 'turns': 6, 'tokens': 818, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13550, 'fixed': 3, 'broke': 0, 's': 19.8, 'solved': True}
+I2M+spec4lookup12 {'task': 13, 'turns': 6, 'tokens': 774, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12782, 'fixed': 3, 'broke': 0, 's': 18.9, 'solved': True}
+I2M+spec4lookup12 {'task': 14, 'turns': 7, 'tokens': 1852, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14335, 'fixed': 3, 'broke': 0, 's': 26.2, 'solved': True}
+I2M+spec4lookup12 {'task': 15, 'turns': 6, 'tokens': 832, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13415, 'fixed': 3, 'broke': 0, 's': 20.4, 'solved': True}
+I2M+spec4lookup12 {'task': 16, 'turns': 11, 'tokens': 10881, 'calls': 16, 'errors': {}, 'end': 'stopped', 'context': 26424, 'fixed': 3, 'broke': 0, 's': 76.8, 'solved': True}
+I2M+spec4lookup12 {'task': 17, 'turns': 6, 'tokens': 696, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14302, 'fixed': 3, 'broke': 0, 's': 20.5, 'solved': True}
+I2M+spec4lookup12 {'task': 18, 'turns': 7, 'tokens': 731, 'calls': 12, 'errors': {'edit_mismatch': 1}, 'end': 'stopped', 'context': 13504, 'fixed': 3, 'broke': 0, 's': 27.7, 'solved': True}
+I2M+spec4lookup12 {'task': 19, 'turns': 6, 'tokens': 840, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12648, 'fixed': 3, 'broke': 0, 's': 18.9, 'solved': True}
+2026-12-25 03:34:30 agent_eval I2M+spec4lookup12: solved 20/20, bugs fixed 60/60
+I2M+spec2 {'task': 0, 'turns': 6, 'tokens': 671, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13475, 'fixed': 3, 'broke': 0, 's': 20.2, 'solved': True}
+I2M+spec2 {'task': 1, 'turns': 8, 'tokens': 7069, 'calls': 13, 'errors': {}, 'end': 'stopped', 'context': 19947, 'fixed': 3, 'broke': 0, 's': 53.9, 'solved': True}
+I2M+spec2 {'task': 2, 'turns': 6, 'tokens': 758, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12667, 'fixed': 3, 'broke': 0, 's': 19.1, 'solved': True}
+I2M+spec2 {'task': 3, 'turns': 6, 'tokens': 855, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13928, 'fixed': 3, 'broke': 0, 's': 20.2, 'solved': True}
+I2M+spec2 {'task': 4, 'turns': 6, 'tokens': 670, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12771, 'fixed': 3, 'broke': 0, 's': 17.9, 'solved': True}
+I2M+spec2 {'task': 5, 'turns': 6, 'tokens': 777, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 15013, 'fixed': 3, 'broke': 0, 's': 27.0, 'solved': True}
+I2M+spec2 {'task': 6, 'turns': 6, 'tokens': 1151, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14089, 'fixed': 3, 'broke': 0, 's': 25.7, 'solved': True}
+I2M+spec2 {'task': 7, 'turns': 6, 'tokens': 1067, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12823, 'fixed': 3, 'broke': 0, 's': 21.8, 'solved': True}
+I2M+spec2 {'task': 8, 'turns': 6, 'tokens': 780, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13353, 'fixed': 3, 'broke': 0, 's': 19.5, 'solved': True}
+I2M+spec2 {'task': 9, 'turns': 6, 'tokens': 703, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12435, 'fixed': 3, 'broke': 0, 's': 18.0, 'solved': True}
+I2M+spec2 {'task': 10, 'turns': 7, 'tokens': 6138, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 19419, 'fixed': 3, 'broke': 0, 's': 56.3, 'solved': True}
+I2M+spec2 {'task': 11, 'turns': 6, 'tokens': 4677, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 17053, 'fixed': 3, 'broke': 0, 's': 44.3, 'solved': True}
+I2M+spec2 {'task': 12, 'turns': 6, 'tokens': 818, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13550, 'fixed': 3, 'broke': 0, 's': 20.2, 'solved': True}
+I2M+spec2 {'task': 13, 'turns': 6, 'tokens': 774, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12782, 'fixed': 3, 'broke': 0, 's': 18.5, 'solved': True}
+I2M+spec2 {'task': 14, 'turns': 7, 'tokens': 1852, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14335, 'fixed': 3, 'broke': 0, 's': 25.8, 'solved': True}
+I2M+spec2 {'task': 15, 'turns': 6, 'tokens': 832, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 13415, 'fixed': 3, 'broke': 0, 's': 19.7, 'solved': True}
+I2M+spec2 {'task': 16, 'turns': 11, 'tokens': 10881, 'calls': 16, 'errors': {}, 'end': 'stopped', 'context': 26424, 'fixed': 3, 'broke': 0, 's': 76.8, 'solved': True}
+I2M+spec2 {'task': 17, 'turns': 6, 'tokens': 696, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 14302, 'fixed': 3, 'broke': 0, 's': 19.1, 'solved': True}
+I2M+spec2 {'task': 18, 'turns': 7, 'tokens': 731, 'calls': 12, 'errors': {'edit_mismatch': 1}, 'end': 'stopped', 'context': 13504, 'fixed': 3, 'broke': 0, 's': 20.3, 'solved': True}
+I2M+spec2 {'task': 19, 'turns': 6, 'tokens': 840, 'calls': 11, 'errors': {}, 'end': 'stopped', 'context': 12648, 'fixed': 3, 'broke': 0, 's': 20.6, 'solved': True}
+2026-12-25 03:44:44 agent_eval I2M+spec2: solved 20/20, bugs fixed 60/60
+2026-12-25 03:44:44 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 03:44:48 clean: window complete; power profile back to power-saver
+== recall Fri 25 Dec 2026 03:44:48 AEDT
+2026-12-25 03:44:49 clean: stage recall: waiting for 10m without chat
+2026-12-25 03:44:49 clean: stage recall: 2 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+Traceback (most recent call last):
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/recall_eval.py", line 40, in run
+    ce.wait_ready(srv, q)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/code_eval.py", line 78, in wait_ready
+    sys.exit(f"server ended early, see {OUT}/{q}.server.log")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SystemExit: server ended early, see /home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/code_eval/I2M.server.log
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/recall_eval.py", line 68, in <module>
+    run(a[1]) if a[:1] == ["run"] and len(a) == 2 else report() if a == ["report"] else sys.exit(__doc__)
+    ~~~^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/recall_eval.py", line 56, in run
+    ce.stop(srv, q)
+    ~~~~~~~^^^^^^^^
+  File "/home/tonym/Projects/strata/benchmarks/long-context-2026-12-22/code_eval.py", line 88, in stop
+    os.killpg(srv.pid, signal.SIGTERM)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+ProcessLookupError: [Errno 3] No such process
+Q3 0 102473 tokens, 20 of 20
+Q3 1 104939 tokens, 20 of 20
+Q3 2 104148 tokens, 20 of 20
+2026-12-25 03:50:44 clean: starting the live strata container again
+2026-12-25 03:50:47 clean: window complete; power profile back to power-saver
+== host Fri 25 Dec 2026 03:50:47 AEDT
+2026-12-25 03:50:47 clean: stage host: waiting for an idle CPU and 10m without chat
+2026-12-25 03:50:58 clean: stage host: 12 runs; stopping the live strata container
+ Container strata-avalanche-strata-1 Stopping 
+ Container strata-avalanche-strata-1 Stopped 
+2026-12-25 03:54:02 OK  H_Q3_128k_powersave_r1             slots=7498 prefill=   1276 decode= 140.8 acc=0.76 wall=173.4s rc=0
+2026-12-25 03:57:02 OK  H_Q3_128k_busy6_r1                 slots=7498 prefill=   1278 decode= 110.5 acc=0.78 wall=166.6s rc=0
+2026-12-25 03:59:25 OK  H_I2M_128k_powersave_r1            slots=10240 prefill=   1275 decode= 131.9 acc=0.56 wall=130.3s rc=0
+2026-12-25 04:01:42 OK  H_I2M_128k_busy6_r1                slots=10240 prefill=   1269 decode= 131.8 acc=0.56 wall=123.6s rc=0
+2026-12-25 04:03:57 OK  H_I2M_128k_busy6_r2                slots=10240 prefill=   1275 decode= 131.6 acc=0.56 wall=124.7s rc=0
+2026-12-25 04:06:14 OK  H_I2M_128k_powersave_r2            slots=10240 prefill=   1275 decode= 131.9 acc=0.56 wall=124.3s rc=0
+2026-12-25 04:09:13 OK  H_Q3_128k_busy6_r2                 slots=7498 prefill=   1278 decode= 110.8 acc=0.78 wall=165.9s rc=0
+2026-12-25 04:12:04 OK  H_Q3_128k_powersave_r2             slots=7498 prefill=   1280 decode= 139.6 acc=0.75 wall=157.8s rc=0
+2026-12-25 04:15:01 OK  H_Q3_128k_powersave_r3             slots=7498 prefill=   1276 decode= 140.9 acc=0.76 wall=166.5s rc=0
+2026-12-25 04:17:56 OK  H_Q3_128k_busy6_r3                 slots=7498 prefill=   1279 decode=  86.1 acc=0.70 wall=162.3s rc=0
+2026-12-25 04:20:19 OK  H_I2M_128k_powersave_r3            slots=10240 prefill=   1275 decode= 131.7 acc=0.56 wall=130.2s rc=0
+2026-12-25 04:22:35 OK  H_I2M_128k_busy6_r3                slots=10240 prefill=   1274 decode= 131.8 acc=0.56 wall=122.8s rc=0
+2026-12-25 04:22:35 clean: starting the live strata container again
+ Container strata-avalanche-strata-1 Starting 
+ Container strata-avalanche-strata-1 Started 
+2026-12-25 04:22:38 clean: window complete; power profile back to power-saver

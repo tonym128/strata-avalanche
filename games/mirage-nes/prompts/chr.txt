@@ -1,0 +1,47 @@
+Write a self-contained Python 3 script `chr.py` (standard library only, zero external dependencies) that generates `chr.bin` for the NES CNROM (Mapper 3) game "MIRAGE: Echo of the Glass Citadel".
+
+Exact specification:
+- Output file: `chr.bin`, EXACTLY 32,768 bytes = 4 banks x 8,192 bytes each (each bank has 512 2bpp 8x8 tiles: indices $00-$FF for background, $100-$1FF for sprites, where tile $00-$FF of the second half are accessed via PPUCTRL bit 3 = $1000).
+- Write a clean helper `def encode_tile(rows):` where `rows` is a list of 8 strings of length 8 using characters `.` (0), `1` (1), `2` (2), `3` (3) and returns 16 bytes (NES 2bpp planar format: 8 bytes plane 0, 8 bytes plane 1).
+- Each bank must define these exact background tile indices ($00-$FF):
+  - `$00`: empty sky/air (all zeros)
+  - `$01`: solid carved stone block (rich beveled brickwork, colors 1/2/3)
+  - `$02`: Amber-Solid block (Bank 0: ornate solid sunlit brass/stone block; Bank 1: hollow dashed ghost outline using color 1; Banks 2-3: solid cracked glass)
+  - `$03`: Cobalt-Solid block (Bank 0: hollow dashed crystal ghost outline using color 1; Bank 1: glowing solid faceted crystal prism; Banks 2-3: glowing solid crystal)
+  - `$04`: Amber Spike (Bank 0: sharp upward double-spike hazard; Bank 1: flat harmless retracted plate on bottom row)
+  - `$05`: Cobalt Rift Spike (Bank 0: flat harmless retracted plate on bottom row; Bank 1: jagged shimmering astral rift spikes)
+  - `$06`: Shard collectible (faceted diamond crystal, colors 2 & 3 with sparkle)
+  - `$07`: Citadel Gate closed (locked ornate archway with horizontal bars)
+  - `$08`: Citadel Gate OPEN (glowing open portal archway)
+  - `$09`: Decorative cracked glass pillar / background depth tile (subtle color 1)
+  - `$0A`: Boss Core / Phase Crystal tile (large ornate hexagonal crystal sigil)
+  - `$0B`: Lantern Sconce (small hanging lamp on a bracket)
+  - `$10`..`$19`: Crisp bold uppercase 8x8 pixel digits `0` through `9`
+  - `$1A`: Heart icon (full)
+  - `$1B`: Heart icon (empty outline)
+  - `$1C`: Mini Shard icon
+  - `$1D`: Phase Gem Amber icon (solid diamond)
+  - `$1E`: Phase Gem Cobalt icon (hollow diamond with center dot)
+  - `$1F`: Solid white bar/dash
+  - `$20`: Space (blank)
+  - `$21`..`$3A`: Crisp bold uppercase 8x8 bitmap font `A` through `Z` (every letter readable and distinct!)
+  - `$3B`: `:` colon
+  - `$3C`: `-` hyphen
+  - `$3D`: `!` exclamation mark
+  - `$3E`: `.` period
+  - `$3F`: `/` slash
+- Each bank must ALSO define these sprite tile indices ($100 + $80..$9F, i.e., pattern table $1000 tile IDs `$80`..`$9F`):
+  - KILN (our cracked porcelain automaton hero with a glowing brass lantern heart), drawn as a 16x16 meta-sprite using 4 tiles (TL, TR, BL, BR):
+    - `$80-$83`: idle frame
+    - `$84-$87`: run frame 1
+    - `$88-$8B`: run frame 2
+    - `$8C-$8F`: jump frame (arms up, lantern flaring)
+    - `$90-$93`: hurt/flash frame
+  - `$94`: Floating Lantern Spark / phase particle
+  - `$95`: Wisp Sentinel frame 1 (glowing hooded skull/eye orb)
+  - `$96`: Wisp Sentinel frame 2 (pulsing aura/wings)
+  - `$97`: Boss Core projectile / energy orb
+  - `$98`: Phase-shift ring sparkle
+  - `$99`: Shard sparkle sprite
+- Use Bank 2 background tiles `$40-$4F` for an ornate decorative border/crest motif for the Title & Ending screens, and Bank 3 for fractured glass crack overlays.
+- Verify `len(data) == 32768` before writing `chr.bin`, and print `wrote chr.bin: 32768 bytes`.

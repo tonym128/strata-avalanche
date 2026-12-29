@@ -1,0 +1,22 @@
+--- a/engine/src/kernels/cuda/megakernel_gdn.cu
++++ b/engine/src/kernels/cuda/megakernel_gdn.cu
+@@ -525,8 +525,18 @@
+ #endif
+         const PersistentGridPlan plan = compute_safe_persistent_grid(cus, per > 0 ? per : 1, 0, kWin);
+         g_grid_n = plan.safe_blocks > 0 ? plan.safe_blocks : 8;
++        std::fprintf(stderr, "strata mk probe: grid sizing dev %d map %d ncols %d: CUs %d, occupancy %d blk/CU, safe grid %d\n",
++                     dev, (int) MAP, NCOLS, cus, per, g_grid_n);
+     }
+-    mk_gdn_kernel<NCOLS, MAP><<<a.grid > 0 ? a.grid : g_grid_n, TH, 0, s>>>(a);
++    int grid = a.grid;
++    if (grid <= 0) {
++        static const int env_grid = [] {
++            const char* v = std::getenv("STRATA_MK_GRID");
++            return v != nullptr ? std::atoi(v) : 0;
++        }();
++        grid = env_grid;
++    }
++    mk_gdn_kernel<NCOLS, MAP><<<grid > 0 ? grid : g_grid_n, TH, 0, s>>>(a);
+ }
+ 
+ template <int NCOLS>

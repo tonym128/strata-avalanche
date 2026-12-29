@@ -1,0 +1,789 @@
+[strata] 2026-12-25 16:55:11 engine started: /home/tonym/Projects/strata/build-exp/bin/strata-upstream --serve --pack /home/tonym/Projects/strata/docker/strata-qwen4/data/packs/Qwen4-35B-A3B-UD-IQ2_M --native /home/tonym/Projects/strata/docker/strata-qwen4/data/mix/UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf --expert-cache auto --prefill auto --max-context 131072 --kv int8 --kv-resident 32768 --resident-budget-gib 19 --expert-profile /home/tonym/Projects/strata-avalanche/patches/qwen4-35b-neutral-profile.bin --mtp /home/tonym/Projects/strata/docker/strata-qwen4/data/mtp/Qwen4-35B-A3B-UD-IQ2_M --spec 4 --spec-min-p 0.5 --conversation-cache-mib 11008
+strata generate: opened 2 GPU queues in a fixed order (STRATA_HIP_QUEUE_PRIME=0 turns it off)
+strata: gfx12 (RDNA4): exact extra switches on by default (STRATA_GFX12_DEFAULTS=0 turns them off; a switch you set is kept): HEAD_MIX_MULTI
+strata: gfx12 (RDNA4): a model with K-quant experts (Unsloth UD-Q4/Q5/Q6_K_XL) reads its prompt on Strata's own kernels; the 'prompt kernels' line below gives the counts
+strata: gfx12 (RDNA4): the matrix-core QSA block scorer is on once a prompt is past 28,672 tokens (+5.7% prompt speed at 98K on an R9700, shorter prompts unchanged; the first-token KL against the warp kernel is 0.002 on average above 30K; STRATA_SELECT_WMMA=0 or STRATA_GFX12_DEFAULTS=0 turns it off)
+strata: gfx12 (RDNA4): 12 exact speed switches on by default (STRATA_GFX12_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE ATTN_LANECELL ATTN_MERGE_V2 TSUM EXPDEC SMALL_UNR GR_Q32_G GR_Q8_PFS
+strata generate: gfx12: --prefill auto may take chunks up to 32768 (STRATA_GFX12_CHUNK=16 keeps 16384, =0 keeps 8192)
+strata generate: memory guard: limit 62.7 GiB (source: meminfo), current 15.3 GiB, reclaimable cache credited 0.0 GiB; available 47.4 GiB (MemAvailable 47.4 GiB), floor 2560 MiB
+strata generate: PCIe probe: 12.7 GB/s host->device (best of 12.6 12.7 12.7 12.7) -> pcie_frac 0.09 (default 0.15)
+strata generate: CPU expert kernels: AVX-2
+strata generate: native pack: /home/tonym/Projects/strata/docker/strata-qwen4/data/packs/Qwen4-35B-A3B-UD-IQ2_M experts (largest blob 1.25 MB), token embedding IQ4_NL in mapped host memory (273 MiB, 0.1 s)
+strata: gfx12 (RDNA4): the hyper-connection projections are read as Q8_0 (quantized at load, decode faster, answers differ slightly); STRATA_HC_Q8=0 keeps the bf16 read
+strata generate: 132 MiB of weights loaded from /home/tonym/Projects/strata/docker/strata-qwen4/data/packs/Qwen4-35B-A3B-UD-IQ2_M in 0.0 s (412 canonical tensors skipped: served natively)
+strata: STRATA_HC_Q8=1: 0.34 GiB of Q8_0 hyper-connection projections for the verify read
+strata generate: 416 native projection matrices, 1304.88 MiB of weights, in 0.6 s
+strata: the PLE table (10.7 GiB) was not locked in RAM: this program may lock only 0.0 GiB (RLIMIT_MEMLOCK). It still works, with the table's pages faulted in but reclaimable; the lock was measured up to 6% faster in decode (#4671). In a systemd service set LimitMEMLOCK=infinity, elsewhere run `ulimit -l unlimited`
+strata generate: --ple-io ram chosen by the residency policy (the table is 10.7 GiB, the expert arena still to fill 11.6 GiB and 47.0 GiB of RAM is available; STRATA_PLE_AUTO_RAM=0 keeps the direct reads, --ple-io direct forces them)
+strata generate: PLE table loaded (not locked) (--ple-io ram chosen by the residency policy) in 0.0 s
+strata generate: profile /home/tonym/Projects/strata-avalanche/patches/qwen4-35b-neutral-profile.bin: 10240 ranked pairs, built for 10240 slots
+strata generate: KV streaming: 32768 of 131072 cells per QSA layer in VRAM, the K/V in 1.29 GiB of pinned RAM
+strata generate: PLE on, table 160003584 rows of /home/tonym/Projects/strata/docker/strata-qwen4/data/mix/UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf
+strata mtp: draft layer loaded (native Q4_K/Q4_K), 543 MiB of VRAM (experts 432, dense 66), files read in 0.13 s (3774 MiB/s)
+strata generate: experimental native Q5_K head, 349634560 bytes, in 0.3 s
+strata generate: GPU 0: AMD Radeon RX 9070 XT (gfx1201)
+strata generate: experts via mmap (--mmap-experts; the GGUF shards in place, no experts.bin)
+strata generate: the file tier reads through the file cache (45.5 GiB available, 11.6 GiB of it still to be taken by the RAM copy, 0.0 GiB of experts read from the files: the file cache can keep the ones that come back)
+strata generate: file tier (Linux defaults, the GGUF read in place): page-cached experts computed from the mapping (STRATA_COLD_OVERLAP=4), io prefetch with whole-blob preads on 8 I/O threads, the decode's read-ahead only while the page cache has room for it and it pays (STRATA_IO_PF_GATE=1); off: STRATA_COLD_OVERLAP=0, STRATA_IO_PREFETCH=0, STRATA_IO_PF_GATE=0
+strata generate: GPU host-callback thread started before host-core pinning
+strata generate: CPU pool tasks/phase: 18 (automatic), participating threads: 6
+strata generate: CPU pool: 5 workers by default (6 physical cores, 12 logical processors; bounded by every physical core but the host's)
+strata generate: 5 pool workers on logical processors 1,2,3,4,5, the host thread on 0 (draining too) (--host-core first)
+strata generate: CPU workers on logical processors 1-5 (5 workers, one per physical core; host on 0)
+strata aux cpus: threads that are neither pool workers nor the host go to CPUs 6 (off at start; a request's aux_cpus=1 turns it on)
+strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 26 ms (STRATA_PREFILL_WARM=0 skips)
+strata: the prompt attention on matrix cores on (gfx1201) by default; STRATA_HIP_WMMA=0 turns it off
+strata generate: expert cache auto: 12.35 GiB free, 700 MiB reserved (+5 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 10061 slots
+strata generate: expert cache 10059 slots, 11.40 GiB of VRAM; policy is
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: the profile fill asks for 256 pairs ahead (STRATA_FILL_AHEAD)
+strata generate: pre-filled 10059 of 10059 slots from the profile in 3.7 s (3297 MB/s); slot 0 verified
+strata generate: routing-aware prefetch on (the next layer's router, file tier)
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 5 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.73)
+strata generate: token graph hit path: 10059 resident experts, decided on the device
+prefill: the CPU share is ON by default for prompt chunks up to 2304 tokens on this gfx12 card (the idle CPU takes some of the experts the GPU would stream; answers can differ slightly: first-token KL ~0.02 at 1K tokens, prompts of 500-1,000 tokens +18..+31%, 2K and up unchanged). STRATA_PREFILL_CPU_SHARE=0 or STRATA_GFX12_DEFAULTS=0 turns it off, STRATA_PREFILL_CPU_SHARE_MAX=1024 keeps a 1,024 limit.
+strata: prompt kernels: every chunk runs 40 of 40 layers on the FP16 path.
+FileExpertSource: RAM budget 19.00 GiB: 181 of the 0.21 GiB of experts the GPU cache does not hold, by profile rank; the rest are read from the files
+FileExpertSource: the prompt path's lend region: 7801 of its 7801 slots keep their experts in RAM too (8.84 GiB of the budget's remaining 18.79 GiB)
+FileExpertSource: allocating 9.05 GiB page-locked cache complement
+FileExpertSource: copied cache complement through layer 8/40 (2.31 GiB, 0 s)
+FileExpertSource: copied cache complement through layer 16/40 (3.99 GiB, 0 s)
+FileExpertSource: copied cache complement through layer 24/40 (5.47 GiB, 1 s)
+FileExpertSource: copied cache complement through layer 32/40 (7.87 GiB, 1 s)
+FileExpertSource: copied cache complement through layer 40/40 (9.05 GiB, 1 s)
+FileExpertSource: mapped pinned cache complement ready: resident 9.05 GiB, pinned 9.05 GiB in 2 s; page-locked and mapped
+FileExpertSource: 7801 of the prompt path's 7801 lendable slots keep their experts in RAM too
+strata generate: resident RAM mode: 9.05 GiB of experts in RAM (page-locked), 10059 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)
+strata generate: the file tier reads through the file cache (re-checked with the RAM copy built (9.05 GiB): 36.0 GiB available, 0.0 GiB of it still to be taken by the RAM copy, 2.6 GiB of experts read from the files: the file cache can keep the ones that come back)
+strata: prefill plan: chunk 32768, ring 96 kept: file set 0.3 GiB fits the page cache 34.8 GiB -> about 0.0 GB read from the drive per 32768-token prompt (1 chunks)
+strata: prefill plan inputs: 11.6 GiB experts, 11.4 GiB in the GPU caches, 9.1 GiB RAM copy (7801 lend slots kept), file tier 0.0 GiB; 34.8 GiB available for the page cache; PCIe 12.7 GB/s; drive 1.50 GB/s (assumed); a 32768-token prompt
+strata serve: prompt chunk auto: 32768 tokens, a 96-slot ring
+strata serve: the prompt path borrows 7801 CUDA0 cache slots (8.84 GiB)
+prefill: the GGUF experts are 100% in the page cache; the stager takes the RAM profile
+strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata verify: window up to 6 tokens, 44.7 MiB of device buffers
+strata serve: conversation cache: SSD tier in /home/tonym/Projects/strata/docker/strata-qwen4/data/conversation-spill/376756-c4bd71426eb00a3a, up to 25161 MiB
+strata serve: adaptive overlap: off: not in the resident RAM mode unless STRATA_ADAPT_OVERLAP_RESIDENT=1
+strata serve: 904 MiB of VRAM free with everything loaded
+strata serve: after the expert cache was written 962 MiB were free; 58 MiB were taken since (priced: 5 MiB of draft head and buffers + 256 MiB for the rest), 53 MiB of it for the rest
+strata verify: capturing the 1-token window (904 MiB of VRAM free)
+strata expdec: CUDA0 gate/up type 22 (n_embd 2048, n_ff 512) not covered: the default kernel runs
+strata expdec: CUDA0 down type 18 (n_embd 2048, n_ff 512) not covered: the default kernel runs
+strata expdec: CUDA0 gate/up type 18 (n_embd 2048, n_ff 512) not covered: the default kernel runs
+strata expdec: CUDA0 down type 21 (n_embd 2048, n_ff 512) not covered: the default kernel runs
+strata verify: captured the 1-token window (upload no error, sync no error) in 131.0 ms
+strata verify: capturing the 2-token window (848 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error) in 6.4 ms
+strata verify: capturing the 3-token window (844 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error) in 6.9 ms
+strata verify: capturing the 4-token window (840 MiB of VRAM free)
+strata verify: captured the 4-token window (upload no error, sync no error) in 7.1 ms
+strata verify: capturing the 5-token window (836 MiB of VRAM free)
+strata verify: captured the 5-token window (upload no error, sync no error) in 7.6 ms
+strata verify: capturing the 6-token window (832 MiB of VRAM free)
+strata verify: captured the 6-token window (upload no error, sync no error) in 8.4 ms
+strata serve: window warm-up: ms per width 1:14 2:14 3:16 4:18 5:20 6:23, total 273 ms
+strata prefill: QSA layers: norm + rope in one pass on, attention gate in the attention epilogue on
+strata serve: prompt 460 tokens = 0 reused + 460 read in 1116 ms (412.2 tok/s), 24 generated in 168 ms (142.6 tok/s), drafts accepted 16 of 23, 1 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 98.6% (9781 hits / 9920 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 23 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9781 hits this request; since the start RAM 995 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 368.5 MB from storage (13 major faults) for 12245.5 MB of expert reads; page cache held 21963.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 1536.9 ms in 10060 fetches; decode gate: cache room 2.85 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), open, closed in 0 windows so far, 0 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 96.98% of 40340 block reads hit VRAM, 4.9 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 5 drafts accepted
+strata serve: prompt 514 tokens = 483 reused + 31 read in 129 ms (240.2 tok/s), 54 generated in 307 ms (175.6 tok/s), drafts accepted 39 of 44, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.7% (18824 hits / 18880 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 68 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18824 hits this request; since the start RAM 1128 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.84 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 19 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.10% of 157500 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 5 drafts accepted
+strata serve: prompt 5417 tokens = 567 reused + 4850 read in 4159 ms (1166.1 tok/s), 54 generated in 287 ms (187.9 tok/s), drafts accepted 41 of 42, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.7% (17545 hits / 17600 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 78 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17545 hits this request; since the start RAM 4547 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.83 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 33 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 97.33% of 455330 block reads hit VRAM, 49.0 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 14 of 15 drafts accepted
+strata serve: prompt 10450 tokens = 5470 reused + 4980 read in 4308 ms (1156.0 tok/s), 28 generated in 153 ms (183.5 tok/s), drafts accepted 21 of 22, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.8% (9266 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 83 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9266 hits this request; since the start RAM 8042 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.83 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 41 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 96.95% of 619650 block reads hit VRAM, 76.1 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 9 of 10 drafts accepted
+strata serve: prompt 12894 tokens = 10477 reused + 2417 read in 2562 ms (943.4 tok/s), 41 generated in 286 ms (143.5 tok/s), drafts accepted 26 of 30, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.6% (14348 hits / 14400 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 94 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 14348 hits this request; since the start RAM 10410 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.82 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 57 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 97.30% of 866130 block reads hit VRAM, 94.4 MiB read from RAM
+strata serve: PCIe share: the CPU pool takes 99 us per missed expert (12.3 GB/s of expert bytes), the link 12.7 GB/s -> pcie_frac 0.55 (was 0.09; --pcie-frac N fixes it, STRATA_PCIE_FRAC_DEFAULT=old keeps the start-up rule)
+strata serve: prompt 12971 tokens = 12934 reused + 37 read in 158 ms (234.3 tok/s), 425 generated in 2609 ms (162.9 tok/s), drafts accepted 299 of 349, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.8% (151629 hits / 151993 lookups); 7 more read by the GPU over PCIe or from another GPU (0.0% of all 152000 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 164 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 151629 hits this request; since the start RAM 10838 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.82 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 190 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.07% of 3490100 block reads hit VRAM, 130.1 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 2 of 5 drafts accepted
+strata serve: prompt 13422 tokens = 13395 reused + 27 read in 113 ms (239.8 tok/s), 16 generated in 97 ms (164.7 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.9% (5434 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 167 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5434 hits this request; since the start RAM 10856 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.81 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 200 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.13% of 3710910 block reads hit VRAM, 130.6 MiB read from RAM
+strata serve: prompt 13456 tokens = 13437 reused + 19 read in 87 ms (218.1 tok/s), 130 generated in 844 ms (154.0 tok/s), drafts accepted 87 of 105, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.8% (47284 hits / 47358 lookups); 2 more read by the GPU over PCIe or from another GPU (0.0% of all 47360 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 181 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 47284 hits this request; since the start RAM 10945 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.81 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 247 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.28% of 4563310 block reads hit VRAM, 132.7 MiB read from RAM
+strata serve: conversation cache: parked 13585 tokens in 64.2 ms; parked=1 bytes=638799008 evictions=0 snapshot_bytes=638799008 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 96 ms (41.8 tok/s), 24 generated in 152 ms (158.0 tok/s), drafts accepted 16 of 21, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.9% (9272 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 181 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9272 hits this request; since the start RAM 10953 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.81 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 256 windows so far, 1 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.28% of 4601210 block reads hit VRAM, 132.7 MiB read from RAM
+strata serve: prompt 514 tokens = 483 reused + 31 read in 123 ms (251.7 tok/s), 54 generated in 293 ms (184.3 tok/s), drafts accepted 39 of 42, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (18234 hits / 18240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 182 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18234 hits this request; since the start RAM 10962 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.80 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 261 windows so far, 3 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.30% of 4715770 block reads hit VRAM, 132.7 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: prompt 4972 tokens = 567 reused + 4405 read in 4347 ms (1013.4 tok/s), 54 generated in 310 ms (174.4 tok/s), drafts accepted 39 of 42, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.9% (18224 hits / 18239 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 18240 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 182 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18224 hits this request; since the start RAM 14220 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.79 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 277 windows so far, 3 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.34% of 5023870 block reads hit VRAM, 133.3 MiB read from RAM
+strata serve: prompt 10137 tokens = 5025 reused + 5112 read in 4857 ms (1052.6 tok/s), 28 generated in 163 ms (172.2 tok/s), drafts accepted 20 of 21, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.9% (9273 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 185 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9273 hits this request; since the start RAM 17707 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.79 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 286 windows so far, 3 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.36% of 5188190 block reads hit VRAM, 134.5 MiB read from RAM
+strata serve: prompt 12929 tokens = 10164 reused + 2765 read in 3235 ms (854.7 tok/s), 42 generated in 284 ms (147.9 tok/s), drafts accepted 27 of 32, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.9% (15030 hits / 15040 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 186 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 15030 hits this request; since the start RAM 20141 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.78 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 302 windows so far, 3 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.38% of 5444950 block reads hit VRAM, 135.2 MiB read from RAM
+strata serve: PCIe share: the CPU pool takes 112 us per missed expert (10.9 GB/s of expert bytes), the link 12.7 GB/s -> pcie_frac 0.60 (was 0.55; --pcie-frac N fixes it, STRATA_PCIE_FRAC_DEFAULT=old keeps the start-up rule)
+strata serve: prompt 13011 tokens = 12970 reused + 41 read in 176 ms (233.0 tok/s), 2094 generated in 13400 ms (156.3 tok/s), drafts accepted 1407 of 1701, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 99.9% (763714 hits / 764156 lookups); 4 more read by the GPU over PCIe or from another GPU (0.0% of all 764160 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 248 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 763714 hits this request; since the start RAM 20628 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.78 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 965 windows so far, 7 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.79% of 17912760 block reads hit VRAM, 152.1 MiB read from RAM
+strata serve: suffix drafts: 37 windows, 157 of 181 drafts accepted
+strata serve: prompt 15131 tokens = 15104 reused + 27 read in 113 ms (238.2 tok/s), 16 generated in 96 ms (166.5 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (5439 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 248 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5439 hits this request; since the start RAM 20629 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.78 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 975 windows so far, 7 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.79% of 18133570 block reads hit VRAM, 152.5 MiB read from RAM
+strata serve: prompt 15165 tokens = 15146 reused + 19 read in 87 ms (218.7 tok/s), 352 generated in 2366 ms (148.8 tok/s), drafts accepted 230 of 296, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (133700 hits / 133759 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 133760 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 256 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 133700 hits this request; since the start RAM 20696 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.77 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1085 windows so far, 9 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.81% of 20372450 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: conversation cache: parked 15516 tokens in 77.9 ms; parked=2 bytes=1302548140 evictions=0 snapshot_bytes=663749132 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 109 ms (36.8 tok/s), 24 generated in 153 ms (157.3 tok/s), drafts accepted 16 of 21, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 256 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 20697 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.76 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1094 windows so far, 9 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.81% of 20410350 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: prompt 514 tokens = 483 reused + 31 read in 123 ms (252.4 tok/s), 54 generated in 290 ms (186.4 tok/s), drafts accepted 39 of 41, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17919 hits / 17920 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 256 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17919 hits this request; since the start RAM 20698 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.76 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1115 windows so far, 9 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.81% of 20523610 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 2 drafts accepted
+strata serve: prompt 4959 tokens = 567 reused + 4392 read in 4336 ms (1012.9 tok/s), 54 generated in 309 ms (174.7 tok/s), drafts accepted 39 of 42, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (18233 hits / 18240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 256 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18233 hits this request; since the start RAM 23949 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.76 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1131 windows so far, 9 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.81% of 20831710 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: prompt 9505 tokens = 5012 reused + 4493 read in 4447 ms (1010.4 tok/s), 28 generated in 162 ms (172.4 tok/s), drafts accepted 20 of 21, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 256 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 27193 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.76 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1140 windows so far, 9 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.82% of 20996030 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: prompt 11986 tokens = 9532 reused + 2454 read in 3025 ms (811.2 tok/s), 42 generated in 315 ms (133.5 tok/s), drafts accepted 26 of 40, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17920 hits / 17920 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 256 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17920 hits this request; since the start RAM 29500 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.75 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1157 windows so far, 9 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.82% of 21299000 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 5 drafts accepted
+strata serve: prompt 12077 tokens = 12027 reused + 50 read in 202 ms (247.7 tok/s), 1814 generated in 11911 ms (152.3 tok/s), drafts accepted 1187 of 1438, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (660631 hits / 660798 lookups); 2 more read by the GPU over PCIe or from another GPU (0.0% of all 660800 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 273 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 660631 hits this request; since the start RAM 29684 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.75 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1761 windows so far, 13 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.88% of 32154290 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: suffix drafts: 10 windows, 29 of 41 drafts accepted
+strata serve: prompt 13917 tokens = 13890 reused + 27 read in 113 ms (238.6 tok/s), 47 generated in 428 ms (109.8 tok/s), drafts accepted 26 of 41, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (19838 hits / 19840 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 274 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 19838 hits this request; since the start RAM 29686 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.74 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1787 windows so far, 13 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.88% of 32606170 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: prompt 13982 tokens = 13963 reused + 19 read in 87 ms (217.6 tok/s), 339 generated in 2085 ms (162.6 tok/s), drafts accepted 231 of 264, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (119018 hits / 119040 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 274 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 119018 hits this request; since the start RAM 29710 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.74 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1883 windows so far, 15 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.89% of 34608820 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 2 of 6 drafts accepted
+strata serve: prompt 14340 tokens = 14320 reused + 20 read in 86 ms (232.8 tok/s), 16 generated in 96 ms (166.7 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (5439 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 275 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5439 hits this request; since the start RAM 29715 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.74 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1892 windows so far, 15 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.89% of 34793680 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: prompt 14374 tokens = 14355 reused + 19 read in 87 ms (218.7 tok/s), 262 generated in 1668 ms (157.0 tok/s), drafts accepted 177 of 219, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (97260 hits / 97280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 276 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 97260 hits this request; since the start RAM 29736 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.74 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1981 windows so far, 15 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.89% of 36447160 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: conversation cache: parked 14635 tokens in 118.5 ms; parked=3 bytes=1954941956 evictions=0 snapshot_bytes=652393816 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 148 ms (27.0 tok/s), 24 generated in 152 ms (158.3 tok/s), drafts accepted 16 of 21, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 276 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 29737 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.74 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 1990 windows so far, 15 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.89% of 36485060 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: prompt 514 tokens = 483 reused + 31 read in 123 ms (252.2 tok/s), 54 generated in 288 ms (187.4 tok/s), drafts accepted 39 of 40, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17599 hits / 17600 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 276 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17599 hits this request; since the start RAM 29738 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.74 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 2011 windows so far, 15 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.89% of 36597020 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: prompt 5428 tokens = 567 reused + 4861 read in 4498 ms (1080.6 tok/s), 54 generated in 309 ms (174.7 tok/s), drafts accepted 39 of 42, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (18238 hits / 18240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 276 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18238 hits this request; since the start RAM 33101 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.73 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 2027 windows so far, 15 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.89% of 36905120 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: prompt 10516 tokens = 5481 reused + 5035 read in 4401 ms (1144.2 tok/s), 28 generated in 163 ms (172.0 tok/s), drafts accepted 20 of 21, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9277 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 276 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9277 hits this request; since the start RAM 36581 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.72 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 2036 windows so far, 15 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.90% of 37069440 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: prompt 13149 tokens = 10543 reused + 2606 read in 2719 ms (958.3 tok/s), 42 generated in 274 ms (153.5 tok/s), drafts accepted 28 of 33, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (15038 hits / 15040 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 276 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 15038 hits this request; since the start RAM 39006 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.72 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), open, closed in 2048 windows so far, 16 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.90% of 37326200 block reads hit VRAM, 156.3 MiB read from RAM
+strata serve: the graphics driver paused the GPU for 143 ms between requests while Linux moved memory the GPU uses
+strata serve: prompt 13241 tokens = 13190 reused + 51 read in 207 ms (246.7 tok/s), 4046 generated in 26699 ms (151.5 tok/s), drafts accepted 2648 of 3244, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (1485225 hits / 1485433 lookups); 7 more read by the GPU over PCIe or from another GPU (0.0% of all 1485440 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 1485225 hits this request; since the start RAM 39233 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.71 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 3362 windows so far, 27 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.93% of 61419600 block reads hit VRAM, 174.1 MiB read from RAM
+strata serve: suffix drafts: 44 windows, 175 of 206 drafts accepted
+strata serve: prompt 17320 tokens = 17286 reused + 34 read in 1087 ms (31.3 tok/s), 16 generated in 97 ms (165.6 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: the graphics driver paused the GPU for 951 ms during this request while Linux moved memory the GPU uses; the request was slower by up to that much
+strata serve: decode expert cache hit rate: 100.0% (5440 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5440 hits this request; since the start RAM 39234 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.5 MB from storage (1 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.71 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 3373 windows so far, 27 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.93% of 61676340 block reads hit VRAM, 174.6 MiB read from RAM
+strata serve: prompt 17354 tokens = 17335 reused + 19 read in 88 ms (216.3 tok/s), 324 generated in 2141 ms (151.3 tok/s), drafts accepted 215 of 273, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (122222 hits / 122240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 122222 hits this request; since the start RAM 39255 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.71 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 3486 windows so far, 27 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.93% of 63730310 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: conversation cache: parked 17677 tokens in 117.4 ms; parked=4 bytes=2646633600 evictions=0 snapshot_bytes=691691644 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 148 ms (27.1 tok/s), 24 generated in 152 ms (157.7 tok/s), drafts accepted 16 of 21, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 39256 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.70 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 3495 windows so far, 27 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.93% of 63768210 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: prompt 514 tokens = 483 reused + 31 read in 122 ms (253.1 tok/s), 54 generated in 287 ms (187.9 tok/s), drafts accepted 39 of 40, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17599 hits / 17600 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17599 hits this request; since the start RAM 39257 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.70 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 3516 windows so far, 27 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.93% of 63880170 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: prompt 5295 tokens = 567 reused + 4728 read in 4559 ms (1037.0 tok/s), 54 generated in 310 ms (174.1 tok/s), drafts accepted 39 of 42, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (18238 hits / 18240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18238 hits this request; since the start RAM 42620 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.69 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 3532 windows so far, 27 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.93% of 64188270 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: prompt 9547 tokens = 5348 reused + 4199 read in 4214 ms (996.4 tok/s), 28 generated in 162 ms (172.4 tok/s), drafts accepted 20 of 21, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 45748 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 3541 windows so far, 27 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.93% of 64352590 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: prompt 12188 tokens = 9574 reused + 2614 read in 3119 ms (838.1 tok/s), 51 generated in 340 ms (150.0 tok/s), drafts accepted 33 of 38, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17915 hits / 17920 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17915 hits this request; since the start RAM 48176 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 3560 windows so far, 27 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.93% of 64655550 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: prompt 12278 tokens = 12238 reused + 40 read in 161 ms (248.8 tok/s), 1752 generated in 11481 ms (152.6 tok/s), drafts accepted 1146 of 1393, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (639638 hits / 639680 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 639638 hits this request; since the start RAM 48221 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4125 windows so far, 33 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.94% of 75120710 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: suffix drafts: 7 windows, 11 of 21 drafts accepted
+strata serve: prompt 14056 tokens = 14029 reused + 27 read in 112 ms (240.4 tok/s), 121 generated in 690 ms (175.3 tok/s), drafts accepted 87 of 97, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (41916 hits / 41920 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 41916 hits this request; since the start RAM 48225 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4164 windows so far, 33 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.94% of 75926900 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: prompt 14189 tokens = 14176 reused + 13 read in 62 ms (208.5 tok/s), 16 generated in 96 ms (167.0 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (5438 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5438 hits this request; since the start RAM 48227 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4172 windows so far, 33 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.94% of 76075820 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: prompt 14240 tokens = 14204 reused + 36 read in 151 ms (238.8 tok/s), 139 generated in 941 ms (147.7 tok/s), drafts accepted 87 of 101, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (48951 hits / 48959 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 48960 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 48951 hits this request; since the start RAM 48241 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4231 windows so far, 33 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.94% of 77041200 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: prompt 16892 tokens = 14378 reused + 2514 read in 3087 ms (814.3 tok/s), 434 generated in 3194 ms (135.9 tok/s), drafts accepted 257 of 330, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (162228 hits / 162239 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 162240 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 162228 hits this request; since the start RAM 50561 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4393 windows so far, 35 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.94% of 79660070 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 5 of 9 drafts accepted
+strata serve: prompt 17338 tokens = 17325 reused + 13 read in 63 ms (206.1 tok/s), 16 generated in 88 ms (181.3 tok/s), drafts accepted 12 of 15, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (6079 hits / 6080 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 6079 hits this request; since the start RAM 50562 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4400 windows so far, 35 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.94% of 79819250 block reads hit VRAM, 178.1 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 12 of 15 drafts accepted
+strata serve: prompt 17372 tokens = 17353 reused + 19 read in 87 ms (218.6 tok/s), 341 generated in 2403 ms (141.9 tok/s), drafts accepted 213 of 282, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (131190 hits / 131200 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 131190 hits this request; since the start RAM 50575 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4532 windows so far, 35 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 82017010 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 2 of 3 drafts accepted
+strata serve: conversation cache: parked 17712 tokens in 121.7 ms; parked=4 bytes=2699956440 evictions=1 snapshot_bytes=692121848 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 171 ms (23.4 tok/s), 24 generated in 158 ms (152.0 tok/s), drafts accepted 16 of 21, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 50576 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 9.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4541 windows so far, 35 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 82054910 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 514 tokens = 483 reused + 31 read in 128 ms (242.8 tok/s), 54 generated in 297 ms (181.9 tok/s), drafts accepted 39 of 40, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17599 hits / 17600 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17599 hits this request; since the start RAM 50577 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4562 windows so far, 35 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 82166870 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: conversation cache: spilled 13585 tokens to the SSD tier (evicted from RAM, written in the background) in 5079.6 ms; on SSD 1, 609 MiB
+strata serve: prompt 5340 tokens = 567 reused + 4773 read in 4637 ms (1029.3 tok/s), 54 generated in 310 ms (174.3 tok/s), drafts accepted 39 of 42, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (18238 hits / 18240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18238 hits this request; since the start RAM 53940 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4578 windows so far, 35 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 82474970 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 11245 tokens = 5393 reused + 5852 read in 5078 ms (1152.4 tok/s), 28 generated in 163 ms (171.9 tok/s), drafts accepted 20 of 21, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9278 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9278 hits this request; since the start RAM 57771 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 92.1 MB from storage (191 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4587 windows so far, 35 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 82639290 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 14294 tokens = 11272 reused + 3022 read in 2974 ms (1016.3 tok/s), 42 generated in 299 ms (140.6 tok/s), drafts accepted 27 of 34, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (15679 hits / 15680 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 15679 hits this request; since the start RAM 60313 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 20.5 MB from storage (46 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.69 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4603 windows so far, 35 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 82906310 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 14404 tokens = 14335 reused + 69 read in 656 ms (105.1 tok/s), 469 generated in 2842 ms (165.0 tok/s), drafts accepted 328 of 369, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (163174 hits / 163200 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 163174 hits this request; since the start RAM 60830 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.1 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4729 windows so far, 37 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 85540530 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 5 of 5 drafts accepted
+strata serve: prompt 14899 tokens = 14872 reused + 27 read in 111 ms (243.0 tok/s), 16 generated in 96 ms (166.5 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (5440 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5440 hits this request; since the start RAM 60831 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4739 windows so far, 37 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 85761340 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 14933 tokens = 14914 reused + 19 read in 86 ms (220.2 tok/s), 598 generated in 4305 ms (138.9 tok/s), drafts accepted 366 of 461, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (221751 hits / 221760 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 221751 hits this request; since the start RAM 60840 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.3 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4959 windows so far, 39 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 89412300 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 1 of 3 drafts accepted
+strata serve: conversation cache: parked 15530 tokens in 72.7 ms; parked=4 bytes=2700195100 evictions=2 snapshot_bytes=663987792 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 105 ms (38.1 tok/s), 24 generated in 158 ms (151.4 tok/s), drafts accepted 16 of 21, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 60841 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4968 windows so far, 39 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 89450200 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 514 tokens = 483 reused + 31 read in 127 ms (244.7 tok/s), 54 generated in 298 ms (181.2 tok/s), drafts accepted 39 of 40, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17599 hits / 17600 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17599 hits this request; since the start RAM 60842 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 4989 windows so far, 39 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 89562160 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: conversation cache: spilled 15516 tokens to the SSD tier (evicted from RAM, written in the background) in 5399.0 ms; on SSD 2, 1242 MiB
+strata serve: prompt 5216 tokens = 567 reused + 4649 read in 4519 ms (1028.8 tok/s), 54 generated in 314 ms (172.0 tok/s), drafts accepted 39 of 42, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (18236 hits / 18240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18236 hits this request; since the start RAM 64207 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 4.4 MB from storage (11 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.65 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5005 windows so far, 39 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 89870260 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 10463 tokens = 5269 reused + 5194 read in 4468 ms (1162.5 tok/s), 28 generated in 163 ms (171.7 tok/s), drafts accepted 20 of 21, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 67803 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 17.7 MB from storage (49 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.69 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5014 windows so far, 39 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 90034580 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 13011 tokens = 10490 reused + 2521 read in 2639 ms (955.1 tok/s), 41 generated in 273 ms (150.4 tok/s), drafts accepted 27 of 32, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (14719 hits / 14720 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 291 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 14719 hits this request; since the start RAM 70111 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 3.0 MB from storage (9 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5029 windows so far, 39 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 90286190 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 13105 tokens = 13051 reused + 54 read in 224 ms (241.5 tok/s), 884 generated in 5672 ms (155.9 tok/s), drafts accepted 598 of 730, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (325083 hits / 325120 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 292 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 325083 hits this request; since the start RAM 70152 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.2 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5309 windows so far, 41 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 95775470 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 4 windows, 14 of 20 drafts accepted
+strata serve: prompt 14008 tokens = 13988 reused + 20 read in 88 ms (228.0 tok/s), 154 generated in 804 ms (191.5 tok/s), drafts accepted 116 of 119, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (50225 hits / 50240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 292 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 50225 hits this request; since the start RAM 70168 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5351 windows so far, 41 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 96679230 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 4 windows, 17 of 20 drafts accepted
+strata serve: prompt 14174 tokens = 14161 reused + 13 read in 63 ms (206.6 tok/s), 16 generated in 96 ms (167.2 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (5439 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 292 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5439 hits this request; since the start RAM 70169 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5359 windows so far, 41 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.95% of 96828150 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 14208 tokens = 14189 reused + 19 read in 86 ms (220.9 tok/s), 323 generated in 2136 ms (151.2 tok/s), drafts accepted 215 of 266, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (119669 hits / 119680 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 292 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 119669 hits this request; since the start RAM 70180 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.1 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5455 windows so far, 43 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 98841090 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: conversation cache: parked 14530 tokens in 70.4 ms; parked=4 bytes=2698860056 evictions=3 snapshot_bytes=651058772 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 102 ms (39.1 tok/s), 24 generated in 152 ms (157.8 tok/s), drafts accepted 16 of 21, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 292 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 70181 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5464 windows so far, 43 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 98878990 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 514 tokens = 483 reused + 31 read in 129 ms (240.8 tok/s), 54 generated in 295 ms (183.2 tok/s), drafts accepted 39 of 40, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17599 hits / 17600 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 292 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17599 hits this request; since the start RAM 70182 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5485 windows so far, 43 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 98990950 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: prompt 5007 tokens = 567 reused + 4440 read in 4434 ms (1001.4 tok/s), 54 generated in 312 ms (173.0 tok/s), drafts accepted 39 of 42, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (18238 hits / 18240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 292 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18238 hits this request; since the start RAM 73427 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 5.4 MB from storage (18 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5501 windows so far, 43 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 99299050 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: conversation cache: spilled 14635 tokens to the SSD tier (evicted from RAM, written in the background) in 9524.9 ms; on SSD 3, 1864 MiB
+strata serve: prompt 9757 tokens = 5060 reused + 4697 read in 4623 ms (1015.9 tok/s), 28 generated in 163 ms (171.7 tok/s), drafts accepted 20 of 21, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 292 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 76789 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 4.4 MB from storage (16 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.65 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5510 windows so far, 43 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 99463370 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 11837 tokens = 9784 reused + 2053 read in 2761 ms (743.5 tok/s), 42 generated in 279 ms (150.8 tok/s), drafts accepted 27 of 32, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (15039 hits / 15040 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 292 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 15039 hits this request; since the start RAM 78299 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 2.0 MB from storage (7 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 5526 windows so far, 43 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 99720130 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 11924 tokens = 11878 reused + 46 read in 183 ms (250.7 tok/s), 3119 generated in 21789 ms (143.1 tok/s), drafts accepted 1963 of 2504, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (1171131 hits / 1171198 lookups); 2 more read by the GPU over PCIe or from another GPU (0.0% of all 1171200 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 294 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 1171131 hits this request; since the start RAM 78370 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.5 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 6626 windows so far, 51 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 118745220 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 11 windows, 32 of 44 drafts accepted
+strata serve: prompt 15069 tokens = 15042 reused + 27 read in 112 ms (240.4 tok/s), 16 generated in 96 ms (166.8 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (5440 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 294 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5440 hits this request; since the start RAM 78370 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 6636 windows so far, 51 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 118966020 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 15103 tokens = 15084 reused + 19 read in 87 ms (219.5 tok/s), 412 generated in 2583 ms (159.5 tok/s), drafts accepted 281 of 329, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (147177 hits / 147199 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 147200 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 295 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 147177 hits this request; since the start RAM 78393 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 6755 windows so far, 53 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 121420540 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: conversation cache: parked 15514 tokens in 104.8 ms; parked=4 bytes=2670908196 evictions=4 snapshot_bytes=663739784 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 135 ms (29.6 tok/s), 24 generated in 152 ms (157.5 tok/s), drafts accepted 16 of 21, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 295 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 78394 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 6764 windows so far, 53 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 121458440 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 514 tokens = 483 reused + 31 read in 127 ms (244.2 tok/s), 54 generated in 298 ms (181.4 tok/s), drafts accepted 39 of 40, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17599 hits / 17600 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 295 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17599 hits this request; since the start RAM 78395 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 6785 windows so far, 53 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 121570400 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: prompt 5275 tokens = 567 reused + 4708 read in 4560 ms (1032.6 tok/s), 54 generated in 317 ms (170.3 tok/s), drafts accepted 39 of 42, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (18237 hits / 18240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 295 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 18237 hits this request; since the start RAM 81759 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 6801 windows so far, 53 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 121878500 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: conversation cache: spilled 17677 tokens to the SSD tier (evicted from RAM, written in the background) in 5608.4 ms; on SSD 4, 2523 MiB
+strata serve: prompt 9873 tokens = 5328 reused + 4545 read in 4497 ms (1010.7 tok/s), 28 generated in 162 ms (172.8 tok/s), drafts accepted 20 of 21, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9280 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 295 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9280 hits this request; since the start RAM 85002 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 3.8 MB from storage (12 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 6810 windows so far, 53 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 122042820 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 12659 tokens = 9900 reused + 2759 read in 3250 ms (848.8 tok/s), 42 generated in 301 ms (139.5 tok/s), drafts accepted 26 of 33, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (15679 hits / 15680 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 295 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 15679 hits this request; since the start RAM 87426 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.69 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 6827 windows so far, 53 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.96% of 122309840 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: prompt 12741 tokens = 12700 reused + 41 read in 178 ms (230.5 tok/s), 4608 generated in 32705 ms (140.9 tok/s), drafts accepted 2884 of 3838, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (1779762 hits / 1779840 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 297 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 1779762 hits this request; since the start RAM 87507 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.6 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), open, closed in 8448 windows so far, 66 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 151076190 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 17 windows, 43 of 63 drafts accepted
+strata serve: prompt 17367 tokens = 17348 reused + 19 read in 68 ms (280.8 tok/s), 341 generated in 1844 ms (184.9 tok/s), drafts accepted 253 of 267, 6 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (113584 hits / 113600 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 113584 hits this request; since the start RAM 87528 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 8538 windows so far, 67 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 152991580 block reads hit VRAM, 178.4 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 26 of 30 drafts accepted
+strata serve: conversation cache: the reply this request replaces is not parked (4970 tokens past the turn checkpoint at 12737)
+strata serve: prompt 17730 tokens = 12737 reused + 4993 read in 4827 ms (1034.4 tok/s), 16 generated in 99 ms (161.9 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (5440 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5440 hits this request; since the start RAM 91005 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 8544 windows so far, 67 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 153094280 block reads hit VRAM, 178.7 MiB read from RAM
+strata serve: prompt 17764 tokens = 17745 reused + 19 read in 88 ms (215.8 tok/s), 271 generated in 1951 ms (138.9 tok/s), drafts accepted 172 of 236, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (107189 hits / 107200 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 107189 hits this request; since the start RAM 91016 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 8647 windows so far, 67 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 154906940 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: conversation cache: parked 18034 tokens in 108.4 ms; parked=4 bytes=2675048568 evictions=5 snapshot_bytes=696262220 reused_kv_bytes=0
+strata serve: prompt 460 tokens = 456 reused + 4 read in 141 ms (28.3 tok/s), 24 generated in 153 ms (156.9 tok/s), drafts accepted 16 of 21, 1 checkpoints
+strata serve: checkpoint pool: this request took 4 checkpoints ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (9279 hits / 9280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 9279 hits this request; since the start RAM 91017 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 8656 windows so far, 67 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 154944840 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: prompt 514 tokens = 483 reused + 31 read in 127 ms (243.2 tok/s), 54 generated in 295 ms (182.9 tok/s), drafts accepted 39 of 40, 2 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (17599 hits / 17600 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 17599 hits this request; since the start RAM 91018 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.67 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 8677 windows so far, 67 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 155056800 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: prompt 5091 tokens = 567 reused + 4524 read in 4409 ms (1026.2 tok/s), 289 generated in 2013 ms (143.6 tok/s), drafts accepted 183 of 223, 3 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (105279 hits / 105280 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 105279 hits this request; since the start RAM 94262 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.1 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 8768 windows so far, 69 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 156761610 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: conversation cache: spilled 17712 tokens to the SSD tier (evicted from RAM, written in the background) in 7780.1 ms; on SSD 5, 3183 MiB
+strata serve: prompt 9902 tokens = 5379 reused + 4523 read in 4473 ms (1011.2 tok/s), 420 generated in 2734 ms (153.6 tok/s), drafts accepted 278 of 336, 4 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (152955 hits / 152960 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 152955 hits this request; since the start RAM 97510 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.9 MB from storage (4 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.66 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 8911 windows so far, 69 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 159231560 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: prompt 12443 tokens = 10321 reused + 2122 read in 2898 ms (732.2 tok/s), 353 generated in 2253 ms (156.7 tok/s), drafts accepted 235 of 272, 5 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (124797 hits / 124800 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 124797 hits this request; since the start RAM 99044 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.3 MB from storage (1 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.69 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 9014 windows so far, 71 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 161249610 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: prompt 12838 tokens = 12795 reused + 43 read in 183 ms (234.7 tok/s), 847 generated in 5776 ms (146.6 tok/s), drafts accepted 535 of 645, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (306216 hits / 306240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 306216 hits this request; since the start RAM 99068 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.1 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.69 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 9318 windows so far, 73 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 166379470 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: suffix drafts: 5 windows, 17 of 23 drafts accepted
+strata serve: prompt 13711 tokens = 13684 reused + 27 read in 112 ms (242.1 tok/s), 420 generated in 2340 ms (179.5 tok/s), drafts accepted 305 of 324, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (140461 hits / 140480 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 298 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 140461 hits this request; since the start RAM 99087 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 9438 windows so far, 73 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 168767250 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: suffix drafts: 4 windows, 15 of 20 drafts accepted
+strata serve: prompt 14164 tokens = 14130 reused + 34 read in 136 ms (250.9 tok/s), 255 generated in 1307 ms (195.1 tok/s), drafts accepted 194 of 196, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (82214 hits / 82239 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 82240 routed)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 299 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 82214 hits this request; since the start RAM 99116 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 9489 windows so far, 75 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 170256390 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: suffix drafts: 8 windows, 40 of 40 drafts accepted
+strata serve: prompt 14431 tokens = 14418 reused + 13 read in 63 ms (207.8 tok/s), 16 generated in 96 ms (167.0 tok/s), drafts accepted 11 of 12, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (5439 hits / 5440 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 299 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 5439 hits this request; since the start RAM 99117 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.68 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 9497 windows so far, 75 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 170405300 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: the graphics driver paused the GPU for 224 ms between requests while Linux moved memory the GPU uses
+strata serve: prompt 14470 tokens = 14446 reused + 24 read in 107 ms (223.6 tok/s), 487 generated in 3435 ms (141.8 tok/s), drafts accepted 299 of 369, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (178231 hits / 178240 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 299 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 178231 hits this request; since the start RAM 99127 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.1 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.69 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 9690 windows so far, 75 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 173383600 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: suffix drafts: 9 windows, 41 of 43 drafts accepted
+strata serve: prompt 14969 tokens = 14956 reused + 13 read in 63 ms (206.9 tok/s), 16 generated in 88 ms (181.1 tok/s), drafts accepted 12 of 15, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (6080 hits / 6080 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 299 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 6080 hits this request; since the start RAM 99131 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.0 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.69 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 9697 windows so far, 75 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 173542790 block reads hit VRAM, 181.6 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 12 of 15 drafts accepted
+strata serve: prompt 15003 tokens = 14984 reused + 19 read in 87 ms (219.1 tok/s), 456 generated in 3109 ms (146.7 tok/s), drafts accepted 295 of 374, 6 checkpoints
+strata serve: checkpoint pool: this request took 1 checkpoint ready from the pool and allocated 0 fresh
+strata serve: decode expert cache hit rate: 100.0% (171190 hits / 171200 lookups)
+strata serve: resident RAM: 9.05 GiB of experts in RAM, 299 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 171190 hits this request; since the start RAM 99141 blobs, files 0 blobs 12245.5 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 0.1 MB from storage (0 major faults) for 0.0 MB of expert reads; page cache held 0.0 MB at the read, not 0.0 MB; io prefetch: 0 read ahead (0.0 MB by pread), 0 used, 0 unused, 0 skipped (cached), 0 dropped; decode waited 0.0 ms in 0 fetches; decode gate: cache room 2.69 of the experts, read-ahead used 100%, page cache held 0% of the decode's reads (EWMA), closed, closed in 9846 windows so far, 77 flips; read ahead 0.0 MB, 0.0 MB of it used; 0 late, 0 not admitted (confidence), 0 (budget 0 MB/window)
+strata serve: KV streaming: 99.97% of 176382450 block reads hit VRAM, 181.6 MiB read from RAM
