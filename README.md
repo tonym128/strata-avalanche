@@ -17,6 +17,36 @@ sessions locally when a subscription limit is hit — see `docker/strata-qwen4/C
 | `benchmarks/` | Benchmark matrices; see `long-context-2026-12-22/run_matrix.py`. |
 | `install.sh` | Reference copy of the upstream Strata Terminal one-line installer. |
 
+## Get the model
+
+Everything here runs on public downloads. The live stack serves the **2-bit UD-IQ2_M** build (the one the
+284 tok/s numbers come from): two GGUF shards from
+[unsloth/Qwen4-35B-A3B-GGUF → UD-IQ2_M](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ2_M)
+(~27 GB; Unsloth builds embed the MTP head — ggml-org files need a separate MTP sidecar):
+
+- `Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf`
+- `Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf`
+
+Put both under `$MODELS_DIR/UD-IQ2_M/` (default `/mnt/storage/models`), then set in `.env`:
+
+```sh
+MODEL_GGUF=UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf
+```
+
+Prefer 3-bit quality over speed? Use `UD-Q3_K_XL` the same way — it needs a bigger RAM/VRAM split
+(expert offload); see `reports/Qwen 35B A3B on RX 9070 XT.md`.
+
+## Reproduce the video in 4 steps
+
+1. **Download** both UD-IQ2_M shards above into `$MODELS_DIR/UD-IQ2_M/`.
+2. **Configure:** `cd docker/avalanche && cp .env.example .env` — everything is pre-filled for the 2-bit
+   build; set `API_KEY` (`openssl rand -hex 24`) and check `VIDEO_GID`/`RENDER_GID`/`MODELS_DIR` for your machine.
+3. **Build & serve:** `docker compose build && docker compose up -d`, then
+   `curl -s http://127.0.0.1:8090/health` (first start packs the model; the health check allows 30 min).
+4. **Benchmark:** `cd ../../benchmarks/strata-bench && python3 run_suite.py --quick --only 2bit-live --yes`
+   for a ~15-minute sanity check, or `python3 camera_run.py --both` for the ~3-minute on-camera
+   2-bit vs 3-bit comparison from the video.
+
 ## Running the stack
 
 Prereqs: models under `/mnt/storage/models` (override with `MODELS_DIR`), Docker, and your user in the
